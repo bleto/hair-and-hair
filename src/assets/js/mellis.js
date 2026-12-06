@@ -834,10 +834,12 @@
 
   // window load event
 
+  // ukryj preloader gdy DOM gotowy - nie czekaj na obrazki/iframe/analytics
+  $(function () {
+    $('.preloader').fadeOut();
+  });
+
   $(window).on('load', function () {
-    if ($('.preloader').length) {
-      $('.preloader').fadeOut();
-    }
     thmSwiperInit();
     thmOwlInit();
     projectMasonaryLayout();

@@ -1,0 +1,66 @@
+---
+pagination:
+  data: translations.locales
+  size: 1
+  alias: locale
+permalink: "{% if locale == 'en' %}/en/training/{% else %}/training/{% endif %}"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ 'training.title' | t(locale) }}"
+  description: "{{ 'training.description' | t(locale) }}"
+---
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'training.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li>{{ 'training.breadcrumb.current' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'training.title' | t(locale) }}</h1>
+        </div>
+    </div> 
+</section>
+<!--Page Header End-->
+
+   <!--Services Page Start-->
+        <section class="services-page">
+            <div class="container">
+                <div class="row">
+                    <!--Services One Single Start-->
+                    <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="100ms">
+                        <div class="services-one__single">
+                            <div class="services-one__single-inner">
+                                <div class="services-one__shape-1">
+                                    <img src="/assets/images/shapes/services-one-shape-1.png" alt="">
+                                </div>
+                                <div class="services-one__shape-2">
+                                    <img src="/assets/images/shapes/services-one-shape-2.png" alt="">
+                                </div>
+                                <div class="services-one__img-box">
+                                    <div class="services-one__img">
+                                        <img src="/assets/images/services/services-1-1.jpg" alt="">
+                                    </div>
+                                    <div class="services-one__icon">
+                                        <span class="icon-facial-mask"></span>
+                                    </div>
+                                </div>
+                                <h3 class="services-one__title"><a href="spa-facials.html">Facial Care</a></h3>
+                                <p class="services-one__text">I was impresed by the moling services, not lorem ipsum is
+                                    simply free text.</p>
+                                <div class="services-one__btn-box">
+                                    <a href="spa-facials.html" class="services-one__btn">Book now<i
+                                            class="icon-right-arrow"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Services One Single End-->
+                </div>
+            </div>
+        </section>
+        <!--Services Page End-->

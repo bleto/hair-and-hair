@@ -36,6 +36,7 @@ jobs:
             exit 1
           fi
 
+          echo "::add-mask::$NEW_TOKEN"
           echo "✅ Token refreshed successfully!"
           echo "📅 Expires in: $(($EXPIRES_IN / 86400)) days"
 
@@ -48,13 +49,6 @@ jobs:
         with:
           name: INSTAGRAM_ACCESS_TOKEN
           value: ${{ steps.refresh.outputs.new_token }}
-          pa_token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
-
-      - name: 📝 Update last refresh date
-        uses: gliech/create-github-secret-action@v1
-        with:
-          name: INSTAGRAM_TOKEN_LAST_REFRESH
-          value: ${{ steps.refresh.outputs.expires_in_days }}
           pa_token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
 
       - name: 🚀 Trigger GitHub Pages Deploy

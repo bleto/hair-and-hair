@@ -188,9 +188,9 @@ eleventyComputed:
                     </div>
                     <div class="counter-one__content-box">
                         <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="8">00</h3>
+                            <h3 class="odometer" data-count="{{ counters.experience }}">00</h3>
                         </div>
-                        <p class="counter-one__text">{{ 'home.counter.experience' | t(locale) }}</p>
+                        <p class="counter-one__text">{{ ('home.counter.experience' + ('Few' if locale == 'pl' and (counters.experience | plFew) else '')) | t(locale) }}</p>
                     </div>
                 </div>
             </div>
@@ -203,9 +203,9 @@ eleventyComputed:
                     </div>
                     <div class="counter-one__content-box">
                         <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="4">00</h3>
+                            <h3 class="odometer" data-count="{{ counters.yearsInHH }}">00</h3>
                         </div>
-                        <p class="counter-one__text">{{ 'home.counter.years' | t(locale) }}</p>
+                        <p class="counter-one__text">{{ ('home.counter.years' + ('Few' if locale == 'pl' and (counters.yearsInHH | plFew) else '')) | t(locale) }}</p>
                     </div>
                 </div>
             </div>
@@ -218,7 +218,7 @@ eleventyComputed:
                     </div>
                     <div class="counter-one__content-box">
                         <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="150">00</h3>
+                            <h3 class="odometer" data-count="{{ counters.headSpa }}">00</h3>
                         </div>
                         <p class="counter-one__text">{{ 'home.counter.treatments' | t(locale) }}</p>
                     </div>
@@ -233,7 +233,7 @@ eleventyComputed:
                     </div>
                     <div class="counter-one__content-box">
                         <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="4000">00</h3>
+                            <h3 class="odometer" data-count="{{ counters.consultations }}">00</h3>
                         </div>
                         <p class="counter-one__text">{{ 'home.counter.consultations' | t(locale) }}</p>
                     </div>
@@ -589,7 +589,7 @@ eleventyComputed:
                 <div class="instagram__single">
                     <div class="instagram__img">
                         <a class="instagram__link" href="{{ post.permalink }}" target="_blank" rel="noopener noreferrer" aria-label="Zobacz post na Instagramie">
-                            <img src="{{ post.media_url }}" alt="{{ post.caption | truncate(50) }}" loading="lazy">
+                            <img src="{{ post.media_url }}" alt="{{ post.caption | truncate(50) }}" loading="lazy" onerror="this.onerror=null;this.src='/assets/images/resources/instagram_1.jpg'">
                             <div class="instagram__img-icon">
                                 <span class="fab fa-instagram"></span>
                             </div>

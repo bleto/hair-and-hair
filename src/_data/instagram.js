@@ -1,74 +1,29 @@
 // Instagram Feed Data Fetcher for 11ty
-// Pobiera najnowsze posty z Instagram Basic Display API
+// Pobiera najnowsze posty z Instagram API.
+// Token odświeża workflow .github/workflows/refresh-instagram-token.yml (sekret w GitHub).
+// Lokalnie: wklej aktualny token do .env.
+// Obrazki są pobierane do dist/ przy buildzie, bo linki z CDN Instagrama wygasają po kilku dniach.
 
-/**
- * Odświeża Instagram Access Token
- * Long-lived tokeny są ważne przez 60 dni i mogą być odświeżone przed wygaśnięciem
- */
-async function refreshInstagramToken(currentToken) {
+import { mkdir, writeFile } from 'node:fs/promises';
+
+const IMG_DIR = 'dist/assets/instagram'; // musi pasować do output dir w .eleventy.js
+const PLACEHOLDER = '/assets/images/resources/instagram_1.jpg';
+
+async function saveLocally(post) {
   try {
-    const response = await fetch(
-      `https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${currentToken}`
-    );
-
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(
-        `Token refresh failed: ${error.error?.message || response.status}`
-      );
-    }
-
-    const data = await response.json();
-
-    if (data.access_token) {
-      console.log('🔄 Instagram token odświeżony pomyślnie!');
-      console.log('📝 NOWY TOKEN (ważny przez ~60 dni):');
-      console.log('─'.repeat(80));
-      console.log(data.access_token);
-      console.log('─'.repeat(80));
-      console.log('💡 Skopiuj powyższy token i zaktualizuj go w pliku .env');
-      console.log(
-        `   Wygasa za: ${data.expires_in ? Math.floor(data.expires_in / 86400) : '~60'} dni`
-      );
-
-      return data.access_token;
-    }
-
-    return currentToken;
+    const res = await fetch(post.media_url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await writeFile(`${IMG_DIR}/${post.id}.jpg`, Buffer.from(await res.arrayBuffer()));
+    return { ...post, media_url: `/assets/instagram/${post.id}.jpg` };
   } catch (error) {
-    console.warn('⚠️  Nie udało się odświeżyć tokena:', error.message);
-    console.warn('   Używam istniejącego tokena...');
-    return currentToken;
-  }
-}
-
-/**
- * Sprawdza czy warto odświeżyć token (co ~30-45 dni)
- * Instagram pozwala odświeżać token wielokrotnie przed wygaśnięciem
- */
-function shouldRefreshToken() {
-  const lastRefreshDate = process.env.INSTAGRAM_TOKEN_LAST_REFRESH;
-
-  if (!lastRefreshDate) {
-    // Pierwszy raz - spróbuj odświeżyć
-    return true;
-  }
-
-  try {
-    const lastRefresh = new Date(lastRefreshDate);
-    const daysSinceRefresh =
-      (Date.now() - lastRefresh.getTime()) / (1000 * 60 * 60 * 24);
-
-    // Odświeżaj co 30 dni (zostaje 30 dni zapasu przed wygaśnięciem)
-    return daysSinceRefresh >= 30;
-  } catch {
-    return true;
+    console.warn(`⚠️  Instagram: nie pobrano obrazka ${post.id} (${error.message}), wstawiam placeholder`);
+    return { ...post, media_url: PLACEHOLDER };
   }
 }
 
 export default async function () {
   // Instagram Access Token - ustaw w zmiennych środowiskowych
-  let accessToken = process.env.INSTAGRAM_ACCESS_TOKEN;
+  const accessToken = process.env.INSTAGRAM_ACCESS_TOKEN;
 
   // Jeśli nie ma tokena, zwróć przykładowe dane
   if (!accessToken) {
@@ -80,25 +35,19 @@ export default async function () {
         {
           id: '1',
           permalink: 'https://www.instagram.com/p/DCe5wOforMk/',
-          media_url: '/assets/images/resources/instagram_1.jpg',
+          media_url: PLACEHOLDER,
           caption: 'Hair & Hair - Trychologia',
           media_type: 'IMAGE',
         },
         {
           id: '2',
           permalink: 'https://www.instagram.com/hair.and.hair.trychologia/',
-          media_url: '/assets/images/resources/instagram_1.jpg',
+          media_url: PLACEHOLDER,
           caption: 'Gabinet Hair & Hair Kraków',
           media_type: 'IMAGE',
         },
       ],
     };
-  }
-
-  // Automatyczne odświeżanie tokena (co ~30 dni)
-  if (shouldRefreshToken()) {
-    console.log('🔍 Sprawdzam czy token wymaga odświeżenia...');
-    accessToken = await refreshInstagramToken(accessToken);
   }
 
   try {
@@ -112,7 +61,10 @@ export default async function () {
     );
 
     if (!response.ok) {
-      throw new Error(`Instagram API error: ${response.status}`);
+      const body = await response.json().catch(() => ({}));
+      throw new Error(
+        `Instagram API error ${response.status}: ${body.error?.message || ''}`
+      );
     }
 
     const data = await response.json();
@@ -130,9 +82,12 @@ export default async function () {
       }))
       .slice(0, 6); // Bierz tylko 6 najnowszych
 
-    console.log(`✅ Instagram: Fetched ${posts.length} posts`);
+    await mkdir(IMG_DIR, { recursive: true });
+    const localPosts = await Promise.all(posts.map(saveLocally));
 
-    return { posts };
+    console.log(`✅ Instagram: Fetched ${localPosts.length} posts`);
+
+    return { posts: localPosts };
   } catch (error) {
     console.error('❌ Instagram API Error:', error.message);
 
@@ -142,7 +97,7 @@ export default async function () {
         {
           id: '1',
           permalink: 'https://www.instagram.com/hair.and.hair.trychologia/',
-          media_url: '/assets/images/resources/instagram_1.jpg',
+          media_url: PLACEHOLDER,
           caption: 'Hair & Hair',
           media_type: 'IMAGE',
         },

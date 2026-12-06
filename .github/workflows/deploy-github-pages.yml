@@ -16,6 +16,7 @@ on:
 # Permissions dla GitHub Pages
 permissions:
   contents: read
+  actions: write # keepalive: ponowne włączanie workflowów
   pages: write
   id-token: write
 
@@ -32,6 +33,16 @@ jobs:
       - name: 📥 Checkout
         uses: actions/checkout@v4
 
+      # GitHub wyłącza crony po 60 dniach bez aktywności w repo (tak padł Instagram w 2026).
+      # Ponowne włączenie przez API powinno resetować licznik (na tym opiera się akcja keepalive-workflow).
+      - name: ♻️ Keep scheduled workflows alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in deploy-github-pages.yml refresh-instagram-token.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable"
+          done
+
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -44,7 +55,6 @@ jobs:
       - name: 🔨 Build site
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          INSTAGRAM_TOKEN_LAST_REFRESH: ${{ secrets.INSTAGRAM_TOKEN_LAST_REFRESH }}
         run: npm run build
 
       - name: 📤 Upload artifact
