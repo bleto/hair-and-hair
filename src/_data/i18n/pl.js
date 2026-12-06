@@ -25,6 +25,7 @@ export default {
     contact: 'Kontakt',
     booking: 'Rezerwacja',
     pricing: 'Cennik',
+    training: 'Szkolenia',
   },
 
   // Header
@@ -99,6 +100,18 @@ export default {
     breadcrumb: {
       home: 'Strona główna',
       current: 'Rezerwacja',
+    },
+  },
+
+  // Training Page
+  training: {
+    title: 'Szkolenia – Hair & Hair | Trycholog Kraków',
+    subtitle: 'Umów się na szkolenie trychologiczne',
+    description:
+      'Rezerwacja szkolenia trychologicznego w Krakowie. ',
+    breadcrumb: {
+      home: 'Strona główna',
+      current: 'Szkolenia',
     },
   },
 

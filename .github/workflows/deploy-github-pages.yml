@@ -44,7 +44,6 @@ jobs:
       - name: 🔨 Build site
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-          INSTAGRAM_TOKEN_LAST_REFRESH: ${{ secrets.INSTAGRAM_TOKEN_LAST_REFRESH }}
         run: npm run build
 
       - name: 📤 Upload artifact

@@ -23,6 +23,7 @@ export default {
     contact: 'Contact',
     booking: 'Booking',
     pricing: 'Pricing',
+    training: 'Training',
   },
 
   // Header
@@ -97,6 +98,18 @@ export default {
     breadcrumb: {
       home: 'Home',
       current: 'Booking',
+    },
+  },
+
+  // Training Page
+  training: {
+    title: 'Training – Hair & Hair Trichology Clinic',
+    subtitle: 'Schedule Your Trichology Training',
+    description:
+      'Book a trichology training in Krakow.',
+    breadcrumb: {
+      home: 'Home',
+      current: 'Training',
     },
   },
 
