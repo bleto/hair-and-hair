@@ -32,6 +32,11 @@ export default function (eleventyConfig) {
     return value || key;
   });
 
+  // Polska odmiana: true dla 2-4, 22-24... ("4 lata"), false dla reszty ("5 lat")
+  eleventyConfig.addFilter('plFew', function (n) {
+    return [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100);
+  });
+
   // URL encode filter for mailto params, etc.
   eleventyConfig.addFilter('urlencode', function (value) {
     return encodeURIComponent(value ?? '');

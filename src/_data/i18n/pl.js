@@ -447,7 +447,9 @@ export default {
     },
     counter: {
       experience: 'Lat doświadczenia',
-      years: 'Lata w HAIR & HAIR',
+      experienceFew: 'Lata doświadczenia',
+      years: 'Lat w HAIR & HAIR',
+      yearsFew: 'Lata w HAIR & HAIR',
       treatments: 'Zabiegów Head Spa',
       consultations: 'Konsultacji',
     },

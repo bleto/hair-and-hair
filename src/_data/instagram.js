@@ -2,6 +2,24 @@
 // Pobiera najnowsze posty z Instagram API.
 // Token odświeża workflow .github/workflows/refresh-instagram-token.yml (sekret w GitHub).
 // Lokalnie: wklej aktualny token do .env.
+// Obrazki są pobierane do dist/ przy buildzie, bo linki z CDN Instagrama wygasają po kilku dniach.
+
+import { mkdir, writeFile } from 'node:fs/promises';
+
+const IMG_DIR = 'dist/assets/instagram'; // musi pasować do output dir w .eleventy.js
+const PLACEHOLDER = '/assets/images/resources/instagram_1.jpg';
+
+async function saveLocally(post) {
+  try {
+    const res = await fetch(post.media_url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await writeFile(`${IMG_DIR}/${post.id}.jpg`, Buffer.from(await res.arrayBuffer()));
+    return { ...post, media_url: `/assets/instagram/${post.id}.jpg` };
+  } catch (error) {
+    console.warn(`⚠️  Instagram: nie pobrano obrazka ${post.id} (${error.message}), wstawiam placeholder`);
+    return { ...post, media_url: PLACEHOLDER };
+  }
+}
 
 export default async function () {
   // Instagram Access Token - ustaw w zmiennych środowiskowych
@@ -17,14 +35,14 @@ export default async function () {
         {
           id: '1',
           permalink: 'https://www.instagram.com/p/DCe5wOforMk/',
-          media_url: '/assets/images/resources/instagram_1.jpg',
+          media_url: PLACEHOLDER,
           caption: 'Hair & Hair - Trychologia',
           media_type: 'IMAGE',
         },
         {
           id: '2',
           permalink: 'https://www.instagram.com/hair.and.hair.trychologia/',
-          media_url: '/assets/images/resources/instagram_1.jpg',
+          media_url: PLACEHOLDER,
           caption: 'Gabinet Hair & Hair Kraków',
           media_type: 'IMAGE',
         },
@@ -64,9 +82,12 @@ export default async function () {
       }))
       .slice(0, 6); // Bierz tylko 6 najnowszych
 
-    console.log(`✅ Instagram: Fetched ${posts.length} posts`);
+    await mkdir(IMG_DIR, { recursive: true });
+    const localPosts = await Promise.all(posts.map(saveLocally));
 
-    return { posts };
+    console.log(`✅ Instagram: Fetched ${localPosts.length} posts`);
+
+    return { posts: localPosts };
   } catch (error) {
     console.error('❌ Instagram API Error:', error.message);
 
@@ -76,7 +97,7 @@ export default async function () {
         {
           id: '1',
           permalink: 'https://www.instagram.com/hair.and.hair.trychologia/',
-          media_url: '/assets/images/resources/instagram_1.jpg',
+          media_url: PLACEHOLDER,
           caption: 'Hair & Hair',
           media_type: 'IMAGE',
         },
