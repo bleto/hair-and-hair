@@ -13,9 +13,10 @@
   },
   "scripts": {
     "dev": "npx @11ty/eleventy --serve",
-    "build": "npx @11ty/eleventy",
+    "build": "npx @11ty/eleventy --quiet",
     "clean": "rimraf .cache dist",
-    "format": "prettier --write '**/*.js'"
+    "format": "prettier --write '**/*.js'",
+    "test": "node --test"
   },
   "keywords": [
     "hair-and-hair",

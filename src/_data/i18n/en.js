@@ -22,6 +22,7 @@ export default {
     training: 'Training',
     contact: 'Contact',
     booking: 'Booking',
+    guides: 'Guides',
     pricing: 'Pricing',
     training: 'Training',
   },
@@ -39,6 +40,7 @@ export default {
     pricing: 'Pricing',
     faq: 'FAQ',
     privacy: 'Privacy Policy',
+    terms: 'Terms',
     copyright: '© Copyright',
   },
 
@@ -332,6 +334,41 @@ export default {
   },
 
   // Pricing Page
+  guides: {
+    title: 'PDF Guides | Hair & Hair',
+    description: 'Downloadable trichology guides: hair and scalp care at home. Pay by card or BLIK and get the file right after purchase.',
+    breadcrumb: {
+      home: 'Home',
+      current: 'Guides',
+    },
+    tagline: 'PDF Guides',
+    heading: 'Trichologist know-how to download',
+    intro: 'Buy online, pay by card or BLIK and download the PDF right away.',
+    buy: 'Buy',
+    soon: 'Coming soon',
+    empty: 'Guides will be available here soon.',
+    priceSuffix: 'PLN',
+    more: "See what's inside",
+    contents: "What's inside",
+  },
+
+  guidesThanks: {
+    title: 'Thank you for your purchase!',
+    lead: 'Your guide:',
+    download: 'Download PDF',
+    save: 'Save the file on your device. You can open this link again at any time.',
+    help: 'Trouble downloading? Email us:',
+  },
+
+  terms: {
+    title: 'Shop Terms | Hair & Hair',
+    description: 'Terms of sale for PDF guides from the Hair & Hair trichology clinic.',
+    breadcrumb: {
+      home: 'Home',
+      current: 'Terms',
+    },
+  },
+
   pricing: {
     title: 'Pricing for Trichology Services | Hair & Hair',
     subtitle: 'Schedule Your Trichology Consultation',

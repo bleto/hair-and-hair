@@ -1,0 +1,83 @@
+---
+pagination:
+  data: translations.locales
+  size: 1
+  alias: locale
+permalink: "{% if locale == 'en' %}/en/terms/{% else %}/terms/{% endif %}"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ 'terms.title' | t(locale) }}"
+  description: "{{ 'terms.description' | t(locale) }}"
+---
+{# SZKIC: treść wymaga uzupełnienia danych firmy i weryfikacji prawnej przed rozpoczęciem sprzedaży (SHOP_SETUP.md). #}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li>
+                    <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'terms.breadcrumb.home' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>{{ 'terms.breadcrumb.current' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'terms.breadcrumb.current' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page">
+    <div class="container" style="max-width: 860px;">
+        <div style="border: 2px dashed #c9a27e; padding: 16px 20px; margin-bottom: 40px; text-align: center;">
+            <strong>{% if locale == 'en' %}DRAFT – requires legal review{% else %}SZKIC – wymaga weryfikacji prawnej{% endif %}</strong>
+        </div>
+
+        {% if locale == 'en' %}
+        <h3>1. Seller</h3>
+        <p>The seller is [COMPANY NAME], [ADDRESS], tax ID (NIP) [NIP], e-mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>, phone: {{ site.phone }}.</p>
+
+        <h3>2. Products and delivery</h3>
+        <p>The shop sells digital content (PDF guides) not supplied on a tangible medium. The agreement is concluded once the payment is completed. Right after payment the buyer is redirected to a page with a download link. The file can be opened on any device with a PDF reader.</p>
+
+        <h3>3. Prices and payment</h3>
+        <p>Prices are given in Polish zloty (PLN) and are final prices. Payments are handled by Stripe Payments Europe, Ltd. Available methods: BLIK, payment card and other methods shown on the payment page.</p>
+
+        <h3>4. Right of withdrawal</h3>
+        <p>Before payment the buyer expressly consents to the immediate supply of the digital content, before the 14-day withdrawal period expires, and acknowledges that they thereby lose the right to withdraw from the agreement (Art. 38(1)(13) of the Polish Consumer Rights Act). The buyer receives a confirmation of this consent by e-mail together with the proof of purchase. The consent is given by ticking the checkbox on the payment page.</p>
+
+        <h3>5. Complaints</h3>
+        <p>Complaints (e.g. a file that cannot be downloaded or opened) can be sent to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. We respond within 14 days.</p>
+
+        <h3>6. Personal data</h3>
+        <p>Personal data is processed in accordance with the <a href="/assets/files/privacy_en.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. Payment data is processed by Stripe as an independent payment service provider.</p>
+
+        <h3>7. Copyright</h3>
+        <p>The guides are protected by copyright. They are for the buyer's personal use only; sharing or reselling them is not permitted.</p>
+        {% else %}
+        <h3>1. Sprzedawca</h3>
+        <p>Sprzedawcą jest [NAZWA FIRMY], [ADRES], NIP [NIP], e-mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>, tel.: {{ site.phone }}.</p>
+
+        <h3>2. Produkty i sposób dostarczenia</h3>
+        <p>Sklep sprzedaje treści cyfrowe (poradniki w formacie PDF) niedostarczane na nośniku materialnym. Umowa zostaje zawarta z chwilą opłacenia zamówienia. Bezpośrednio po płatności kupujący zostaje przekierowany na stronę z linkiem do pobrania pliku. Plik można otworzyć na dowolnym urządzeniu z czytnikiem PDF.</p>
+
+        <h3>3. Ceny i płatności</h3>
+        <p>Ceny podane są w złotych polskich (PLN) i są cenami końcowymi. Płatności obsługuje Stripe Payments Europe, Ltd. Dostępne metody: BLIK, karta płatnicza oraz inne metody widoczne na stronie płatności.</p>
+
+        <h3>4. Prawo odstąpienia od umowy</h3>
+        <p>Przed płatnością kupujący wyraża wyraźną zgodę na natychmiastowe dostarczenie treści cyfrowej przed upływem 14-dniowego terminu do odstąpienia od umowy i przyjmuje do wiadomości, że traci w ten sposób prawo odstąpienia od umowy (art. 38 ust. 1 pkt 13 ustawy z dnia 30 maja 2014 r. o prawach konsumenta). Potwierdzenie zgody kupujący otrzymuje e-mailem razem z dowodem zakupu. Zgoda jest wyrażana przez zaznaczenie pola na stronie płatności.</p>
+
+        <h3>5. Reklamacje</h3>
+        <p>Reklamacje (np. brak możliwości pobrania lub otwarcia pliku) można zgłaszać na adres <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Odpowiadamy w ciągu 14 dni. Konsument może skorzystać z pozasądowych sposobów rozpatrywania sporów, np. pomocy miejskiego lub powiatowego rzecznika konsumentów.</p>
+
+        <h3>6. Dane osobowe</h3>
+        <p>Dane osobowe są przetwarzane zgodnie z <a href="/assets/files/privacy_pl.pdf" target="_blank" rel="noopener noreferrer">Polityką prywatności</a>. Dane płatnicze przetwarza Stripe jako niezależny dostawca usług płatniczych.</p>
+
+        <h3>7. Prawa autorskie</h3>
+        <p>Poradniki są chronione prawem autorskim. Są przeznaczone wyłącznie do osobistego użytku kupującego; ich udostępnianie i odsprzedaż są zabronione.</p>
+        {% endif %}
+    </div>
+</section>

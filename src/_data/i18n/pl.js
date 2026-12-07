@@ -24,6 +24,7 @@ export default {
     training: 'Szkolenia',
     contact: 'Kontakt',
     booking: 'Rezerwacja',
+    guides: 'Poradniki',
     pricing: 'Cennik',
     training: 'Szkolenia',
   },
@@ -41,6 +42,7 @@ export default {
     pricing: 'Cennik',
     faq: 'FAQ',
     privacy: 'Polityka prywatności',
+    terms: 'Regulamin',
     copyright: '© Copyright',
   },
 
@@ -334,6 +336,41 @@ export default {
   },
 
   // Pricing Page
+  guides: {
+    title: 'Poradniki PDF | Hair & Hair',
+    description: 'Poradniki trychologiczne do pobrania: pielęgnacja włosów i skóry głowy w domu. Płatność BLIK lub kartą, plik od razu po zakupie.',
+    breadcrumb: {
+      home: 'Strona główna',
+      current: 'Poradniki',
+    },
+    tagline: 'Poradniki PDF',
+    heading: 'Wiedza trychologa do pobrania',
+    intro: 'Kupujesz online, płacisz BLIK-iem lub kartą i od razu pobierasz plik PDF.',
+    buy: 'Kup',
+    soon: 'Wkrótce',
+    empty: 'Poradniki pojawią się tu wkrótce.',
+    priceSuffix: 'zł',
+    more: "Zobacz, co zawiera",
+    contents: "Co zawiera poradnik",
+  },
+
+  guidesThanks: {
+    title: 'Dziękujemy za zakup!',
+    lead: 'Twój poradnik:',
+    download: 'Pobierz PDF',
+    save: 'Zapisz plik na swoim urządzeniu. Ten link możesz otworzyć ponownie w dowolnym momencie.',
+    help: 'Problem z pobraniem? Napisz do nas:',
+  },
+
+  terms: {
+    title: 'Regulamin sklepu | Hair & Hair',
+    description: 'Regulamin sprzedaży poradników PDF w gabinecie trychologicznym Hair & Hair.',
+    breadcrumb: {
+      home: 'Strona główna',
+      current: 'Regulamin',
+    },
+  },
+
   pricing: {
     title: 'Cennik usług trychologicznych | Hair & Hair',
     subtitle: 'Umów się na konsultację trychologiczną',

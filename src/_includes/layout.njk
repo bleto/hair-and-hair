@@ -28,14 +28,16 @@
   <meta name="author" content="{{ 'siteTitle' | t(locale) }}" />
   <link rel="canonical" href="{{ site.siteUrl }}{{ page.url }}" />
 
-  {% if page.url and '404' in page.url %}
+  {% if noindex or (page.url and '404' in page.url) %}
   <meta name="robots" content="noindex,follow" />
   {% endif %}
   
   <!-- Alternate language versions -->
+  {% if not noindex %}
   <link rel="alternate" hreflang="pl" href="{{ site.siteUrl }}{{ page.url | alternateUrl('pl') }}" />
   <link rel="alternate" hreflang="en" href="{{ site.siteUrl }}{{ page.url | alternateUrl('en') }}" />
   <link rel="alternate" hreflang="x-default" href="{{ site.siteUrl }}{{ page.url | alternateUrl('pl') }}" />
+  {% endif %}
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />

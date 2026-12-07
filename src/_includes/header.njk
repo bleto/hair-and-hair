@@ -63,6 +63,9 @@
             <li class="{% if page.url == '/head-spa/' or page.url == '/en/head-spa/' %}current{% endif %}">
               <a href="{% if locale == 'en' %}/en/head-spa/{% else %}/head-spa/{% endif %}" data-route="head-spa">{{ 'nav.headSpa' | t(locale) }}</a>
             </li>
+            <li class="{% if '/guides' in page.url %}current{% endif %}">
+              <a href="{% if locale == 'en' %}/en/guides/{% else %}/guides/{% endif %}" data-route="guides">{{ 'nav.guides' | t(locale) }}</a>
+            </li>
             <li class="{% if page.url == '/pricing/' or page.url == '/en/pricing/' %}current{% endif %}">
               <a href="{% if locale == 'en' %}/en/pricing/{% else %}/pricing/{% endif %}" data-route="pricing">{{ 'nav.pricing' | t(locale) }}</a>
             </li>

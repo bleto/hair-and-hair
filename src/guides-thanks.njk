@@ -1,0 +1,40 @@
+---
+# Ukryte strony z podziękowaniem po płatności w Stripe (przekierowanie z Payment Link).
+# Poza sitemapą i kolekcjami, noindex; adres zna tylko Stripe i kupujący.
+pagination:
+  data: guides.thankYouPages
+  size: 1
+  alias: thanks
+permalink: "{% if thanks.locale == 'en' %}/en{% endif %}/guides/thanks-{{ thanks.thankYouToken }}/"
+layout: layout.njk
+eleventyExcludeFromCollections: true
+noindex: true
+eleventyComputed:
+  locale: "{{ thanks.locale }}"
+  title: "{{ 'guidesThanks.title' | t(thanks.locale) }}"
+  description: "{{ thanks.title }}"
+---
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <h1 style="color: #fff">{{ 'guidesThanks.title' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page">
+    <div class="container text-center">
+        <p class="section-title__text">{{ 'guidesThanks.lead' | t(locale) }}</p>
+        <h2 class="section-title__title">{{ thanks.title }}</h2>
+        <p style="margin: 30px 0;">
+            <a href="{{ thanks.downloadUrl }}" class="thm-btn" target="_blank" rel="noopener">{{ 'guidesThanks.download' | t(locale) }}</a>
+        </p>
+        <p>{{ 'guidesThanks.save' | t(locale) }}</p>
+        <p>{{ 'guidesThanks.help' | t(locale) }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+</section>

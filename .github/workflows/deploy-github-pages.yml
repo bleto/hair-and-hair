@@ -55,7 +55,17 @@ jobs:
       - name: 🔨 Build site
         env:
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
-        run: npm run build
+          GUIDES_SECRETS: ${{ secrets.GUIDES_SECRETS }} # linki do PDF + tokeny stron z podziękowaniem (SHOP_SETUP.md)
+        # Repo i logi Actions są publiczne. GitHub maskuje tylko cały sekret (cały JSON), a nie pojedyncze
+        # tokeny – maskujemy każdą wartość osobno, zanim cokolwiek może ją wypisać (build i tak jest --quiet).
+        run: |
+          node -e '
+            let s = {};
+            try { s = JSON.parse(process.env.GUIDES_SECRETS || "{}"); } catch {}
+            for (const g of Object.values(s)) for (const v of Object.values(g || {}))
+              for (const val of [v?.thankYouToken, v?.downloadUrl]) if (val) console.log("::add-mask::" + val);
+          '
+          npm run build
 
       - name: 📤 Upload artifact
         uses: actions/upload-pages-artifact@v3

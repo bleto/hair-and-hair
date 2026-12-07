@@ -1,0 +1,64 @@
+---
+pagination:
+  data: guides.pages
+  size: 1
+  alias: guide
+permalink: "{% if guide.locale == 'en' %}/en{% endif %}/guides/{{ guide.slug }}/"
+layout: layout.njk
+eleventyComputed:
+  locale: "{{ guide.locale }}"
+  title: "{{ guide.title }} | Hair & Hair"
+  description: "{{ guide.description }}"
+---
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li>
+                    <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'guides.breadcrumb.home' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>
+                    <a href="{% if locale == 'en' %}/en/guides/{% else %}/guides/{% endif %}">{{ 'guides.breadcrumb.current' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>{{ guide.title }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ guide.title }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5">
+                <img src="{{ guide.cover }}" alt="{{ guide.title }}" style="width: 100%; border-radius: 20px; margin-bottom: 30px;">
+            </div>
+            <div class="col-lg-7">
+                <span class="section-title__tagline">{{ 'guides.tagline' | t(locale) }}</span>
+                <h2 class="section-title__title">{{ guide.title }}</h2>
+                <p>{{ guide.description }}</p>
+                {% if guide.contents %}
+                <h4 style="margin: 25px 0 15px;">{{ 'guides.contents' | t(locale) }}</h4>
+                <ul>
+                    {% for line in guide.contents %}
+                    <li>{{ line }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+                <p style="font-size: 24px; margin: 25px 0;"><strong>{{ guide.price }} {{ 'guides.priceSuffix' | t(locale) }}</strong></p>
+                {% if guide.paymentLink %}
+                <a href="{{ guide.paymentLink }}" class="thm-btn" rel="noopener">{{ 'guides.buy' | t(locale) }}</a>
+                {% else %}
+                <span class="thm-btn" aria-disabled="true" style="cursor: default; opacity: .6;">{{ 'guides.soon' | t(locale) }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>

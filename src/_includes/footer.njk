@@ -70,6 +70,9 @@
                   rel="noopener noreferrer"
                 >{{ 'footer.privacy' | t(locale) }}</a>
               </li>
+              <li>
+                <a href="{% if locale == 'en' %}/en/terms/{% else %}/terms/{% endif %}">{{ 'footer.terms' | t(locale) }}</a>
+              </li>
             </ul>
           </div>
         </div>
@@ -128,11 +131,9 @@
 <script src="/assets/vendors/jquery/jquery-3.6.0.min.js"></script>
 <script src="/assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="/assets/vendors/jarallax/jarallax.min.js"></script>
-<script src="/assets/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
 <script src="/assets/vendors/jquery-appear/jquery.appear.min.js"></script>
 <script src="/assets/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
 <script src="/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
-<script src="/assets/vendors/jquery-validate/jquery.validate.min.js"></script>
 <script src="/assets/vendors/nouislider/nouislider.min.js"></script>
 <script src="/assets/vendors/odometer/odometer.min.js"></script>
 <script src="/assets/vendors/swiper/swiper.min.js"></script>
