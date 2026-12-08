@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/terms/{% else %}/terms/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -13,7 +14,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -57,6 +58,9 @@ eleventyComputed:
 
         <h3>7. Copyright</h3>
         <p>The guides are protected by copyright. They are for the buyer's personal use only; sharing or reselling them is not permitted.</p>
+
+        <h3>8. Gift vouchers</h3>
+        <p>A gift voucher entitles the holder to the services listed on it or to services up to the amount stated on it at the Hair &amp; Hair clinic in Kraków. The agreement is concluded once the payment is completed. Once the payment is received, the voucher number and a link to download the voucher as a PDF are sent automatically to the e-mail address given at checkout (no later than within 1 business day). On request, the buyer also receives a printed voucher with the same number in free gift packaging: to collect at the clinic on a date agreed with the clinic (free of charge) or sent to the chosen InPost parcel locker within 2 business days (shipping {{ shop.vouchers.lockerPrice }} zł); for shipping, the recipient's phone number is passed to InPost. The voucher is valid for {{ shop.vouchers.validFor.en }} from the date of issue shown on it. To use it, book a visit via Booksy or by phone and give the voucher number. A service voucher covers the listed services even if their price changes. An amount voucher can be used for one or more services; any unused balance is not refunded. The voucher cannot be exchanged for cash. The buyer may withdraw from the agreement within 14 days of purchase without giving a reason, provided the voucher has not been used – the full price is then refunded.</p>
         {% else %}
         <h3>1. Sprzedawca</h3>
         <p>Sprzedawcą jest [NAZWA FIRMY], [ADRES], NIP [NIP], e-mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>, tel.: {{ site.phone }}.</p>
@@ -78,6 +82,9 @@ eleventyComputed:
 
         <h3>7. Prawa autorskie</h3>
         <p>Poradniki są chronione prawem autorskim. Są przeznaczone wyłącznie do osobistego użytku kupującego; ich udostępnianie i odsprzedaż są zabronione.</p>
+
+        <h3>8. Vouchery prezentowe</h3>
+        <p>Voucher prezentowy uprawnia jego posiadacza do skorzystania z usług wymienionych na voucherze albo z usług do kwoty na nim wskazanej w gabinecie Hair &amp; Hair w Krakowie. Umowa zostaje zawarta z chwilą opłacenia zamówienia. Numer vouchera i link do pobrania vouchera w formacie PDF są wysyłane automatycznie na adres e-mail podany przy płatności, niezwłocznie po jej zaksięgowaniu (najpóźniej w ciągu 1 dnia roboczego). Na życzenie kupujący otrzymuje także voucher papierowy z tym samym numerem w bezpłatnym opakowaniu prezentowym: do odbioru w gabinecie w terminie uzgodnionym z gabinetem (bezpłatnie) albo wysłany do wybranego Paczkomatu InPost w ciągu 2 dni roboczych (wysyłka {{ shop.vouchers.lockerPrice }} zł); w tym celu numer telefonu odbiorcy przesyłki przekazujemy InPost. Voucher jest ważny {{ shop.vouchers.validFor.pl }} od daty wystawienia widocznej na voucherze. Aby go wykorzystać, należy umówić wizytę przez Booksy lub telefonicznie i podać numer vouchera. Voucher na usługi obejmuje wymienione usługi także w przypadku zmiany ich ceny. Voucher kwotowy można wykorzystać na jedną lub kilka usług; niewykorzystana część kwoty nie podlega zwrotowi. Voucher nie podlega wymianie na gotówkę. Kupujący może odstąpić od umowy w ciągu 14 dni od zakupu bez podawania przyczyny, jeśli voucher nie został wykorzystany – zwracamy wtedy pełną cenę.</p>
         {% endif %}
     </div>
 </section>

@@ -8,7 +8,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import site from './site.js';
 
 const IMG_DIR = 'dist/assets/instagram'; // musi pasować do output dir w .eleventy.js
-const PLACEHOLDER = '/assets/images/resources/instagram_1.jpg';
+const PLACEHOLDER = '/assets/images/resources/instagram_1.webp';
 
 async function saveLocally(post) {
   try {

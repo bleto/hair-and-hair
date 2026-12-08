@@ -1,0 +1,54 @@
+---
+# Strona z linku w mailu (worker/src/order.js → voucherLink): /shop/vouchers/voucher/#<numer>.<klucz>
+# Dane opłaconego vouchera z serwera (GET /voucher), PDF generuje przeglądarka (assets/js/voucher-pdf.js).
+# O ważności decyduje rejestr (panel /admin), nie plik – podrobiony PDF nic nie daje.
+pagination:
+  data: shop.vouchers.locales
+  size: 1
+  alias: locale
+permalink: "{% if locale == 'en' %}/en{% endif %}/shop/vouchers/voucher/"
+layout: layout.njk
+eleventyExcludeFromCollections: true
+noindex: true
+eleventyComputed:
+  title: "{{ 'vouchersVoucher.title' | t(locale) }}"
+  description: "{{ 'vouchersVoucher.lead' | t(locale) }}"
+---
+{% set vv = 'vouchersVoucher.' %}
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_5.webp);"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <h1 style="color: #fff">{{ (vv + 'title') | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+
+<section class="services-page">
+    <div class="container">
+        <div class="voucher-page" data-state="loading">
+            <script type="application/json">{{ {
+                catalog: shop.vouchers.catalog,
+                api: shop.vouchers.api
+            } | dump | safe }}</script>
+            <p class="voucher-page__msg" data-msg
+               data-loading="{{ (vv + 'loading') | t(locale) }}" data-fail="{{ (vv + 'fail') | t(locale) }}"
+               data-used="{{ (vv + 'used') | t(locale) }}" data-expired="{{ (vv + 'expired') | t(locale) }}"
+               data-pdf-fail="{{ (vv + 'pdfFail') | t(locale) }}">{{ (vv + 'loading') | t(locale) }}</p>
+            <p class="voucher-page__msg" data-not-found>{{ (vv + 'notFound') | t(locale) }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+            <div class="voucher-page__ready">
+                <p class="section-title__text voucher-page__actions">{{ (vv + 'lead') | t(locale) }}</p>
+                <div class="voucher-frame"><div class="voucher"></div></div>
+                <p class="voucher-page__actions">
+                    <button type="button" class="thm-btn" data-download data-generating="{{ (vv + 'generating') | t(locale) }}">{{ (vv + 'download') | t(locale) }}</button>
+                </p>
+                <p class="problem-page__note">{{ (vv + 'note') | t(locale) }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="module">
+    import { initVoucherPage } from '/assets/js/voucher-page.js';
+    initVoucherPage(document.querySelector('.voucher-page'));
+</script>

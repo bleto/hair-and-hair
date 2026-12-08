@@ -1,0 +1,95 @@
+---
+pagination:
+  data: problems.items
+  size: 1
+  alias: problem
+  addAllPagesToCollections: true
+permalink: "/problemy/{{ problem.slug }}/"
+layout: layout.njk
+plOnly: true
+eleventyComputed:
+  title: "{{ problem.title }}"
+  description: "{{ problem.description }}"
+---
+
+{% if not problem.published %}{% set draftWhere = 'src/_data/problems.js (po sprawdzeniu przez trycholog)' %}{% include "draft-banner.njk" %}{% endif %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url({{ problem.bg }});"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="/">{{ 'problems.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li><a href="/problemy/">{{ 'problems.breadcrumb.current' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li>{{ problem.name }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ problem.name }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalWebPage",
+      "name": {{ problem.name | dump | safe }},
+      "url": "{{ site.siteUrl }}{{ page.url }}",
+      "inLanguage": "pl",
+      "about": { "@type": "MedicalCondition", "name": {{ problem.name | dump | safe }} },
+      "publisher": { "@id": "{{ site.siteUrl }}#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for f in problem.faq %}
+        { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {% endfor %}
+      ]
+    }
+  ]
+}
+</script>
+
+<section class="client-issues problem-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+                <p class="problem-page__lead">{{ problem.lead }}</p>
+                {% for s in problem.sections %}
+                <h2 class="problem-page__heading">{{ s.h }}</h2>
+                <div class="problem-page__text">{{ s.html | safe }}</div>
+                {% endfor %}
+
+                {% set priceItems = [services.consultations[0], services.consultations[2]] %}
+                {% include "price-box.njk" %}
+
+                <h2 class="problem-page__heading">{{ 'problems.faq' | t(locale) }}</h2>
+                <div class="services-details-two__faq problem-page__faq">
+                <div class="faq-one-accrodion accrodion-grp" data-grp-name="faq-accrodion-problem">
+                    {% for f in problem.faq %}
+                    <div class="accrodion{% if loop.first %} active{% endif %}{% if loop.last %} last-child{% endif %}">
+                        <div class="accrodion-title"><h4>{{ f.q }}</h4></div>
+                        <div class="accrodion-content"><div class="inner"><p>{{ f.a }}</p></div></div>
+                    </div>
+                    {% endfor %}
+                </div>
+                </div>
+
+                <p class="problem-page__note">{{ 'problems.disclaimer' | t(locale) }}</p>
+
+                <h2 class="problem-page__heading">{{ 'problems.related' | t(locale) }}</h2>
+                <ul class="problem-page__related list-unstyled">
+                    {% for p in problems.items %}{% if p.slug != problem.slug %}
+                    <li><a href="/problemy/{{ p.slug }}/">{{ p.name }} →</a></li>
+                    {% endif %}{% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

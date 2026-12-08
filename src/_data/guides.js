@@ -14,7 +14,7 @@ import { validateGuides, thankYouPages, guidePages, mergeSecrets } from '../../l
 const publicItems = [
   {
     slug: 'home-hair-care',
-    cover: '/assets/images/resources/treatments.jpg',
+    cover: '/assets/images/resources/treatments.webp',
     pl: {
       title: 'Pielęgnacja włosów w domu',
       description: 'Praktyczny poradnik: jak dbać o skórę głowy i włosy na co dzień.',

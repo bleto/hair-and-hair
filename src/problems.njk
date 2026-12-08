@@ -1,0 +1,52 @@
+---
+# Lista stron o problemach (tylko PL). Paginacja tylko po to, żeby bez opublikowanych stron w ogóle się nie budowała.
+pagination:
+  data: problems.items
+  size: 100
+  addAllPagesToCollections: true
+permalink: "/problemy/"
+layout: layout.njk
+plOnly: true
+eleventyComputed:
+  title: "{{ 'problems.title' | t(locale) }}"
+  description: "{{ 'problems.description' | t(locale) }}"
+---
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_1.webp);"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="/">{{ 'problems.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li>{{ 'problems.breadcrumb.current' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'problems.h1' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page">
+    <div class="container">
+        <div class="section-title text-center">
+            <span class="section-title__tagline">{{ 'problems.tagline' | t(locale) }}</span>
+            <h2 class="section-title__title">{{ 'problems.heading' | t(locale) }}</h2>
+            <p class="section-title__text">{{ 'problems.intro' | t(locale) }}</p>
+        </div>
+        <div class="row justify-content-center">
+            {% for p in problems.items %}
+            <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 100 }}ms">
+                <div class="services-one__single">
+                    <div class="services-one__single-inner">
+                        <h3 class="services-one__title"><a href="/problemy/{{ p.slug }}/" class="stretched-link">{{ p.name }}</a></h3>
+                        <p class="services-one__text">{{ p.lead }}</p>
+                        <p class="services-one__text"><a href="/problemy/{{ p.slug }}/">{{ 'problems.more' | t(locale) }} →</a></p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

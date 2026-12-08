@@ -1,0 +1,11 @@
+# Skopiuj do .dev.vars (nie trafia do repo) – używane przez `npm run dev`.
+# Na produkcji te same nazwy ustawiasz przez: npx wrangler secret put NAZWA
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+# Puste = tryb na sucho: maile tylko w logu (wygodne lokalnie)
+RESEND_API_KEY=
+ADMIN_PASSWORD=zmien-mnie
+# Lokalnie linki w mailach prowadzą do `npm run dev` strony
+SITE_URL=http://localhost:8080
+# Lokalnie bez konta Stripe: „Zamów i zapłać” od razu opłaca voucher (tylko przy SITE_URL na localhost)
+FAKE_PAYMENTS=true

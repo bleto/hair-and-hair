@@ -1,0 +1,75 @@
+---
+# Sklep → Szkolenia (tylko PL). Dane: src/_data/shop.js (trainings). Szkic → buduje się tylko w `npm run dev`.
+pagination:
+  data: shop.trainings.locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "/shop/trainings/"
+layout: layout.njk
+plOnly: true
+eleventyComputed:
+  title: "{{ 'shop.trainings.title' | t(locale) }}"
+  description: "{{ 'shop.trainings.description' | t(locale) }}"
+---
+
+{% if not shop.trainings.published %}{% set draftWhere = 'src/_data/shop.js (trainings)' %}{% include "draft-banner.njk" %}{% endif %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/consultation.webp);"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="/">{{ 'guides.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li><a href="/shop/">{{ 'nav.shop' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li>{{ 'nav.trainings' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'shop.trainings.h1' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="client-issues problem-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+                <p class="problem-page__lead">{{ 'shop.trainings.intro' | t(locale) }}</p>
+
+                {% for tr in shop.trainings.items %}
+                <div class="price-box shop-training">
+                    <span class="section-title__tagline">{{ 'shop.trainings.tagline' | t(locale) }}</span>
+                    <h2 class="problem-page__heading shop-training__title">{{ tr.title }}</h2>
+                    <ul class="price-box__list list-unstyled">
+                        <li><span class="price-box__name">{{ 'shop.trainings.date' | t(locale) }}</span><span>{{ tr.date }}</span></li>
+                        <li><span class="price-box__name">{{ 'shop.trainings.place' | t(locale) }}</span><span>{{ tr.place }}</span></li>
+                        <li><span class="price-box__name">{{ 'shop.trainings.duration' | t(locale) }}</span><span>{{ tr.duration }}</span></li>
+                        <li><span class="price-box__name">{{ 'shop.trainings.price' | t(locale) }}</span><span class="price-box__price">{{ tr.price }}</span></li>
+                    </ul>
+                    <p style="margin-top: 20px;"><b>{{ 'shop.trainings.audience' | t(locale) }}</b> {{ tr.audience }}</p>
+                    {% if tr.program and tr.program.length %}
+                    <h4 class="client-issues__small-title">{{ 'shop.trainings.program' | t(locale) }}</h4>
+                    <ul class="shop-steps">
+                        {% for line in tr.program %}<li>{{ line }}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
+                    <div class="price-box__actions">
+                        {% if tr.paymentLink %}
+                        <a href="{{ tr.paymentLink }}" class="thm-btn" rel="noopener">{{ 'shop.trainings.buy' | t(locale) }}</a>
+                        {% else %}
+                        <a href="mailto:{{ site.email }}?subject={{ ('shop.trainings.emailSubject' | t(locale)) + ': ' + tr.title | mailto }}" class="thm-btn">{{ 'shop.trainings.ask' | t(locale) }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                <h2 class="problem-page__heading">{{ 'shop.trainings.listTitle' | t(locale) }}</h2>
+                <p>{{ 'shop.trainings.listText' | t(locale) }}</p>
+                <p style="margin-top: 20px;"><a href="mailto:{{ site.email }}?subject={{ 'shop.trainings.listSubject' | t(locale) | mailto }}" class="thm-btn">{{ 'shop.trainings.listCta' | t(locale) }}</a></p>
+            </div>
+        </div>
+    </div>
+</section>

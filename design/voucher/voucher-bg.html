@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Tło vouchera (wszystko poza danymi z zamówienia). Generowanie: design/voucher/README.md.
+     Układ w jednostkach 1000 × 705 (A5 poziomo). Pola z danymi rysuje voucher.js / voucher-pdf.js
+     w miejscach z LAYOUT w src/assets/js/voucher.js – przesuwając coś tutaj, popraw też LAYOUT. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Great+Vibes&display=block" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1000px; height: 705px; overflow: hidden; }
+  body {
+    position: relative;
+    background: radial-gradient(120% 90% at 30% 40%, #f6eee8 0%, #f3eae3 55%, #eee3da 100%);
+    font-family: Manrope, sans-serif;
+    color: #1d1b18;
+    --gold: #9a7445;
+    --line: #cdb79c;
+  }
+  .abs { position: absolute; }
+  .c { left: 0; width: 600px; text-align: center; } /* lewa kolumna: środek w x = 300 */
+  svg { display: block; overflow: visible; }
+  .gold { color: var(--gold); }
+
+  .flowers { left: 0; top: 0; width: 142px; }
+  .logo { left: 262px; top: 34px; width: 76px; }
+  .brand { top: 119px; font-size: 30px; font-weight: 400; letter-spacing: 0.07em; }
+  .brand span { color: var(--gold); }
+  .sub { top: 162px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; }
+  .voucher { top: 186px; font-size: 52px; font-weight: 500; letter-spacing: 0.1em; color: var(--gold); }
+
+  .divider { left: 150px; width: 300px; height: 20px; display: flex; align-items: center; gap: 10px; color: var(--gold); }
+  .divider i { flex: 1; height: 1px; background: var(--line); }
+  .d1 { top: 262px; }
+  .d2 { top: 396px; }
+
+  .icons { top: 500px; left: 140px; width: 320px; display: flex; }
+  .icons div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 4px; }
+  .icons div + div { border-left: 1px solid var(--line); }
+  .icons svg { color: var(--gold); }
+  .icons p { font-size: 8.6px; line-height: 1.6; letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
+
+  .photo { left: 470px; top: 0; width: 530px; height: 600px; overflow: hidden; border-bottom-left-radius: 0;
+    border-top-left-radius: 280px 360px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+
+  .card { left: 488px; top: 296px; width: 492px; height: 306px; border-radius: 18px; background: #faf6f1;
+    box-shadow: 0 10px 30px rgba(120, 95, 70, 0.16); }
+  .card::after { content: ''; position: absolute; inset: 11px; border: 1px solid #d9c6ad; border-radius: 11px; }
+  .cc { left: 488px; width: 492px; text-align: center; } /* karta: środek w x = 734 */
+  .lotus { display: flex; justify-content: center; color: var(--gold); }
+  .label { font-size: 14px; font-weight: 500; letter-spacing: 0.16em; color: var(--gold); }
+  .dots { left: 560px; width: 348px; border-top: 1.6px dotted #6d655c; }
+  .hint { font-size: 9.4px; letter-spacing: 0.02em; color: #807a73; }
+
+  .foot-line { left: 0; width: 1000px; top: 616px; border-top: 1px solid var(--line); }
+  .foot { top: 617px; left: 0; width: 1000px; height: 88px; display: flex; align-items: center; }
+  .foot > div { display: flex; align-items: center; gap: 12px; padding: 0 28px; white-space: nowrap; font-size: 13.5px; line-height: 1.45; }
+  .foot > div + div { border-left: 1px solid var(--line); height: 38px; }
+  .foot svg { color: var(--gold); flex: none; }
+  .script { font-family: 'Great Vibes', cursive; font-size: 23px; color: #b49a78; }
+  .foot .brand2 { font-size: 19px; letter-spacing: 0.06em; }
+  .brand2 span { color: var(--gold); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" class="abs">
+  <defs>
+    <g id="lotus" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M20 2C24 8 24 16 20 22C16 16 16 8 20 2Z"/>
+      <path d="M20 22C14.5 20 10 15 9 8.5C14 10 17.5 14.5 20 22Z"/>
+      <path d="M20 22C25.5 20 30 15 31 8.5C26 10 22.5 14.5 20 22Z"/>
+      <path d="M20 22C13 23 6 21 1.5 16C7.5 15.5 14 17.5 20 22Z"/>
+      <path d="M20 22C27 23 34 21 38.5 16C32.5 15.5 26 17.5 20 22Z"/>
+    </g>
+  </defs>
+</svg>
+
+<img class="abs flowers" src="flowers.png" alt="">
+<img class="abs logo" src="../../src/assets/images/logo/logo_single.svg" alt="">
+<div class="abs c brand">HAIR <span>&amp;</span> HAIR</div>
+<div class="abs c sub" data-t="sub"></div>
+<div class="abs c voucher">VOUCHER</div>
+
+<div class="abs divider d1"><i></i><svg width="28" height="17" viewBox="0 0 40 24"><use href="#lotus"/></svg><i></i></div>
+<!-- POLE: title (usługi / kwota) -->
+<div class="abs divider d2"><i></i><svg width="24" height="14" viewBox="0 0 40 24"><use href="#lotus"/></svg><i></i></div>
+<!-- POLE: about (opis albo dedykacja) -->
+
+<div class="abs icons">
+  <div>
+    <svg width="38" height="38" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+      <circle cx="15" cy="15" r="10.5"/><path d="M22.6 22.6L32.5 32.5"/>
+      <path d="M8 18.5H22"/><path d="M15 7.5V16.5"/><ellipse cx="15" cy="19.3" rx="2.3" ry="2.6" fill="currentColor" fill-opacity=".25"/>
+    </svg>
+    <p data-t="i1"></p>
+  </div>
+  <div>
+    <svg width="38" height="38" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7.5" y="6" width="21" height="27" rx="2"/><rect x="13" y="3" width="10" height="5.5" rx="1.5"/>
+      <path d="M11.5 15l2 2 3.2-3.5M19.5 15.8H25M11.5 22l2 2 3.2-3.5M19.5 22.8H25M11.5 28.6H25"/>
+    </svg>
+    <p data-t="i2"></p>
+  </div>
+  <div>
+    <svg width="38" height="38" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 25C11 21 10.5 12 18 4C25.5 12 25 21 18 25Z"/><path d="M18 25V11"/>
+      <path d="M3 21C6 27 11 31 18 31C25 31 30 27 33 21"/><path d="M6.5 25.5C9 23.5 11.5 23.8 13.5 26"/><path d="M29.5 25.5C27 23.5 24.5 23.8 22.5 26"/>
+    </svg>
+    <p data-t="i3"></p>
+  </div>
+</div>
+
+<div class="abs photo"><img alt=""></div>
+
+<div class="abs card"></div>
+<div class="abs cc lotus" style="top:316px"><svg width="30" height="18" viewBox="0 0 40 24"><use href="#lotus"/></svg></div>
+<div class="abs cc label" style="top:344px" data-t="for"></div>
+<!-- POLE: to (imię) -->
+<div class="abs dots" style="top:414px"></div>
+<div class="abs cc lotus" style="top:428px"><svg width="24" height="14" viewBox="0 0 40 24"><use href="#lotus"/></svg></div>
+<div class="abs cc label" style="top:450px" data-t="valid"></div>
+<!-- POLE: date -->
+<div class="abs dots" style="top:516px"></div>
+<!-- POLE: number -->
+<div class="abs cc hint" style="top:560px" data-t="booking"></div>
+
+<div class="abs foot-line"></div>
+<div class="abs foot">
+  <div>
+    <svg width="22" height="24" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M11 2C6.5 2 3.5 5.5 3.5 9.5C3.5 15 11 22 11 22S18.5 15 18.5 9.5C18.5 5.5 15.5 2 11 2Z"/><circle cx="11" cy="9.5" r="2.7"/></svg>
+    <span>ul. Ruczaj 17A lokal B,<br>30-409 Kraków</span>
+  </div>
+  <div>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M5 2.5h3.6l1.9 4.8-2.4 1.6a12 12 0 0 0 6.9 6.9l1.6-2.4 4.8 1.9V19a2.5 2.5 0 0 1-2.5 2.5A17.5 17.5 0 0 1 2.5 5 2.5 2.5 0 0 1 5 2.5Z"/></svg>
+    <span>571 092 150</span>
+  </div>
+  <div>
+    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2.5" y="2.5" width="17" height="17" rx="5"/><circle cx="11" cy="11" r="4"/><circle cx="15.9" cy="6.1" r="0.9" fill="currentColor" stroke="none"/></svg>
+    <span>@hairandhair_trycholog</span>
+  </div>
+  <div style="flex:1; justify-content:center; gap:8px; padding:0 20px">
+    <span class="script" data-t="see"></span>
+    <span class="brand2">HAIR <span>&amp;</span> HAIR</span>
+    <svg width="22" height="20" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M11 18.5C4.5 14 1.5 10.5 1.5 7A4.6 4.6 0 0 1 11 5.2 4.6 4.6 0 0 1 20.5 7C20.5 10.5 17.5 14 11 18.5Z"/></svg>
+  </div>
+</div>
+
+<script>
+  const T = {
+    pl: { sub: 'GABINET TRYCHOLOGICZNY', i1: 'Profesjonalna<br>diagnostyka', i2: 'Indywidualne<br>zalecenia', i3: 'Pielęgnacja<br>i relaks',
+          for: 'DLA', valid: 'BON WAŻNY DO', see: 'Do zobaczenia w', booking: 'Rezerwacja: Booksy lub tel. 571 092 150 – podaj numer vouchera' },
+    en: { sub: 'TRICHOLOGY CLINIC', i1: 'Professional<br>diagnostics', i2: 'Individual<br>recommendations', i3: 'Care<br>and relaxation',
+          for: 'FOR', valid: 'VALID UNTIL', see: 'See you at', booking: 'Booking: Booksy or call +48 571 092 150 – give the voucher number' },
+  }[new URLSearchParams(location.search).get('lang') || 'pl'];
+  for (const el of document.querySelectorAll('[data-t]')) el.innerHTML = T[el.dataset.t];
+  // Zdjęcie: ?theme=headspa (vouchery tylko z usługami Head SPA) albo domyślne. Kadr = object-position.
+  // Próba innego zdjęcia: ?photo=resources/natalia_1.jpg&pos=50%2015% (ścieżka względem src/assets/images/)
+  const PHOTOS = {
+    default: ['backgrounds/consultation.jpg', '30% 50%'],
+    headspa: ['resources/treatments.jpg', '50% 20%'],
+  };
+  const q = new URLSearchParams(location.search), img = document.querySelector('.photo img');
+  const [photo, pos] = PHOTOS[q.get('theme')] || PHOTOS.default;
+  img.src = '../../src/assets/images/' + (q.get('photo') || photo);
+  img.style.objectPosition = q.get('pos') || pos;
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -12,7 +13,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -21,7 +22,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ 'booking.breadcrumb.current' | t(locale) }}</li>
             </ul>
-            <h1 style="color: #fff">{{ 'booking.title' | t(locale) }}</h1>
+            <h1 style="color: #fff">{{ 'booking.h1' | t(locale) }}</h1>
         </div>
     </div> 
 </section>

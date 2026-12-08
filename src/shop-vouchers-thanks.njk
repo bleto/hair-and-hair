@@ -1,0 +1,32 @@
+---
+# Strona po opłaceniu vouchera (Stripe Checkout → success_url, worker/src/order.js). Voucher wysyła serwer e-mailem.
+pagination:
+  data: shop.vouchers.locales
+  size: 1
+  alias: locale
+permalink: "{% if locale == 'en' %}/en{% endif %}/shop/vouchers/thanks/"
+layout: layout.njk
+eleventyExcludeFromCollections: true
+noindex: true
+eleventyComputed:
+  title: "{{ 'vouchersThanks.title' | t(locale) }}"
+  description: "{{ 'vouchersThanks.lead' | t(locale) }}"
+---
+
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_5.webp);"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <h1 style="color: #fff">{{ 'vouchersThanks.title' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+
+<section class="services-page">
+    <div class="container text-center">
+        <p class="section-title__text">{{ 'vouchersThanks.lead' | t(locale) }}</p>
+        <p>{{ 'vouchersThanks.paper' | t(locale) }}</p>
+        <p>{{ 'vouchersThanks.help' | t(locale) }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <p style="margin-top: 30px;"><a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}" class="thm-btn">{{ 'vouchersThanks.back' | t(locale) }}</a></p>
+    </div>
+</section>

@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/head-spa/{% else %}/head-spa/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -12,7 +13,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/headSpa.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/headSpa.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -23,7 +24,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ 'headSpa.breadcrumb.current' | t(locale) }}</li>
             </ul>
-            <h1 style="color: #fff">{{ 'headSpa.title' | t(locale) }}</h1>
+            <h1 style="color: #fff">{{ 'headSpa.h1' | t(locale) }}</h1>
         </div>
     </div> 
 </section>
@@ -70,7 +71,7 @@ eleventyComputed:
                 <div class="client-issues__left">
                     <div class="client-issues__img-box">
                         <div class="client-issues__img">
-                            <img src="/assets/images/resources/head_spa2.jpg" alt="{{ 'headSpa.imageAlt' | t(locale) }}">
+                            <img src="/assets/images/resources/head_spa2.webp" alt="{{ 'headSpa.imageAlt' | t(locale) }}">
                         </div>
                     </div>
                 </div>
@@ -117,6 +118,12 @@ eleventyComputed:
                         </li>
                     </ul>
                 </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                {% set priceItems = services.headSpa %}
+                {% include "price-box.njk" %}
             </div>
         </div>
     </div>

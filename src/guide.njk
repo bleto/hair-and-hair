@@ -3,7 +3,8 @@ pagination:
   data: guides.pages
   size: 1
   alias: guide
-permalink: "{% if guide.locale == 'en' %}/en{% endif %}/guides/{{ guide.slug }}/"
+  addAllPagesToCollections: true
+permalink: "{% if guide.locale == 'en' %}/en{% endif %}/shop/materials/{{ guide.slug }}/"
 layout: layout.njk
 eleventyComputed:
   locale: "{{ guide.locale }}"
@@ -13,7 +14,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -23,7 +24,11 @@ eleventyComputed:
                 </li>
                 <li><span>/</span></li>
                 <li>
-                    <a href="{% if locale == 'en' %}/en/guides/{% else %}/guides/{% endif %}">{{ 'guides.breadcrumb.current' | t(locale) }}</a>
+                    <a href="{% if locale == 'en' %}/en/shop/{% else %}/shop/{% endif %}">{{ 'nav.shop' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>
+                    <a href="{% if locale == 'en' %}/en/shop/materials/{% else %}/shop/materials/{% endif %}">{{ 'guides.breadcrumb.current' | t(locale) }}</a>
                 </li>
                 <li><span>/</span></li>
                 <li>{{ guide.title }}</li>

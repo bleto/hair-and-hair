@@ -1,9 +1,11 @@
 ---
+# Sklep → dział „Materiały” (poradniki PDF, dane: src/_data/guides.js)
 pagination:
   data: translations.locales
   size: 1
   alias: locale
-permalink: "{% if locale == 'en' %}/en/guides/{% else %}/guides/{% endif %}"
+  addAllPagesToCollections: true
+permalink: "{% if locale == 'en' %}/en{% endif %}/shop/materials/"
 layout: layout.njk
 eleventyComputed:
   title: "{{ 'guides.title' | t(locale) }}"
@@ -12,13 +14,17 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
             <ul class="thm-breadcrumb list-unstyled">
                 <li>
                     <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'guides.breadcrumb.home' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>
+                    <a href="{% if locale == 'en' %}/en/shop/{% else %}/shop/{% endif %}">{{ 'nav.shop' | t(locale) }}</a>
                 </li>
                 <li><span>/</span></li>
                 <li>{{ 'guides.breadcrumb.current' | t(locale) }}</li>
@@ -41,15 +47,15 @@ eleventyComputed:
             {% for item in guides.items %}
             {% set g = item[locale] %}
             {% if g %}
-            {% set detailUrl = ('/en' if locale == 'en' else '') + '/guides/' + item.slug + '/' %}
+            {% set detailUrl = ('/en' if locale == 'en' else '') + '/shop/materials/' + item.slug + '/' %}
             <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 100 }}ms">
                 <div class="services-one__single">{# cały kafelek linkuje do podstrony (stretched-link w tytule), „Kup” jest nad nim (z-index) #}
                     <div class="services-one__single-inner">
                         <div class="services-one__shape-1">
-                            <img src="/assets/images/shapes/services-one-shape-1.png" alt="">
+                            <img loading="lazy" src="/assets/images/shapes/services-one-shape-1.png" alt="">
                         </div>
                         <div class="services-one__shape-2">
-                            <img src="/assets/images/shapes/services-one-shape-2.png" alt="">
+                            <img loading="lazy" src="/assets/images/shapes/services-one-shape-2.png" alt="">
                         </div>
                         <div class="services-one__img-box">
                             <div class="services-one__img">

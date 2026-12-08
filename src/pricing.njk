@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/pricing/{% else %}/pricing/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -12,7 +13,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_5.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_5.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -23,7 +24,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ 'pricing.breadcrumb.current' | t(locale) }}</li>
             </ul>
-            <h1 style="color: #fff">{{ 'pricing.title' | t(locale) }}</h1>
+            <h1 style="color: #fff">{{ 'pricing.h1' | t(locale) }}</h1>
         </div>
     </div> 
 </section>
@@ -253,7 +254,7 @@ eleventyComputed:
     <div class="container">
         <div class="services-two__inner">
             <div class="services-two__shape-1 float-bob-x">
-                <img src="/assets/images/shapes/services-two-shape-1.png" alt="">
+                <img loading="lazy" src="/assets/images/shapes/services-two-shape-1.png" alt="">
             </div>
             <div class="row">
                 <!--Services Two Single Start-->
@@ -347,7 +348,7 @@ eleventyComputed:
                     </div>
                     <p class="treatment-result__text">{{ 'pricing.voucher.description' | t(locale) }}</p>
                     <div class="services-two__btn-box">
-                        <a href="mailto:{{ site.email }}?subject={{ 'pricing.voucher.email.subject' | t(locale) | mailto }}&amp;body={{ 'pricing.voucher.email.body' | t(locale) | mailto }}" class="thm-btn services-two__btn">
+                        <a href="{% if shop.vouchers.visible %}{% if locale == 'en' %}/en{% endif %}/shop/vouchers/{% else %}mailto:{{ site.email }}?subject={{ 'pricing.voucher.email.subject' | t(locale) | mailto }}&amp;body={{ 'pricing.voucher.email.body' | t(locale) | mailto }}{% endif %}" class="thm-btn services-two__btn">
                             {{ 'pricing.voucher.cta' | t(locale) }}
                         </a>
                     </div>
@@ -357,7 +358,7 @@ eleventyComputed:
                 <div class="treatment-result__right">
                     <div class="treatment-result__img-box">
                         <div class="treatment-result__img vouchers-image">
-                            <img src="/assets/images/resources/vouchers.jpg" alt="{{ 'pricing.voucher.imageAlt' | t(locale) }}">
+                            <img loading="lazy" src="/assets/images/resources/vouchers.webp" alt="{{ 'pricing.voucher.imageAlt' | t(locale) }}">
                         </div>
                     </div>
                 </div>

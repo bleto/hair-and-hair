@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/contact/{% else %}/contact/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -12,7 +13,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_4.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_4.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -21,7 +22,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ 'contact.breadcrumb.current' | t(locale) }}</li>
             </ul>
-            <h1 style="color: #fff">{{ 'contact.title' | t(locale) }}</h1>
+            <h1 style="color: #fff">{{ 'contact.h1' | t(locale) }}</h1>
         </div>
     </div> 
 </section>
@@ -35,7 +36,7 @@ eleventyComputed:
                 <div class="client-issues__left">
                     <div class="client-issues__img-box">
                         <div class="client-issues__img">
-                            <img src="/assets/images/backgrounds/contact.jpg" alt="{{ 'contact.imageAlt' | t(locale) }}">
+                            <img src="/assets/images/backgrounds/contact.webp" alt="{{ 'contact.imageAlt' | t(locale) }}">
                         </div>
                     </div>
                 </div>

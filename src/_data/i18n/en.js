@@ -22,7 +22,10 @@ export default {
     training: 'Training',
     contact: 'Contact',
     booking: 'Booking',
-    guides: 'Guides',
+    shop: 'Shop',
+    materials: 'Materials',
+    vouchers: 'Gift vouchers',
+    trainings: 'Training',
     pricing: 'Pricing',
     training: 'Training',
   },
@@ -55,7 +58,8 @@ export default {
 
   // Contact Page
   contact: {
-    title: 'Contact – Hair & Hair Trichology Clinic',
+    title: 'Contact – Trichologist Kraków | Hair & Hair',
+    h1: 'Contact',
     subtitle: 'Schedule Your Consultation',
     description:
       'Contact the Hair & Hair trichology clinic in Krakow. Address, phone, email and contact form. Book a consultation, treatment or Head SPA.',
@@ -93,7 +97,8 @@ export default {
 
   // Booking Page
   booking: {
-    title: 'Booking – Hair & Hair Trichology Clinic',
+    title: 'Book a Trichologist in Kraków | Hair & Hair',
+    h1: 'Book a visit',
     subtitle: 'Schedule Your Trichology Consultation',
     description:
       'Book a trichology appointment in Krakow. Choose a consultation, treatment or Head SPA and reserve your time online.',
@@ -117,7 +122,8 @@ export default {
 
   // FAQ Page
   faqPage: {
-    title: 'FAQ | Hair & Hair',
+    title: 'FAQ – Trichologist Kraków | Hair & Hair',
+    h1: 'Frequently asked questions',
     subtitle: 'Frequently asked questions',
     heading: 'FAQ – your questions answered',
     description: 'Here are answers to the most common questions about consultations and trichological treatments.',
@@ -135,7 +141,8 @@ export default {
 
    // Treatments Page
   treatments: {
-    title: 'Trichological Treatments | Hair & Hair',
+    title: 'Trichological Treatments Kraków | Hair & Hair',
+    h1: 'Trichological treatments',
     subtitle: 'Schedule Your Trichology Consultation',
     description:
       'Trichological treatments in Krakow: cleansing, therapy and prevention for the scalp. See indications, effects and book your treatment.',
@@ -214,7 +221,8 @@ export default {
 
   // Consultations Page
   consultations: {
-    title: 'Trichological Consultations | Hair & Hair',
+    title: 'Trichological Consultation Kraków – Trichoscopy | Hair & Hair',
+    h1: 'Trichological consultation',
     subtitle: 'Schedule Your Trichology Consultation',
     description:
       'Trichological consultation with trichoscopy in Krakow. Detailed scalp and hair diagnosis and an individual therapy plan.',
@@ -257,7 +265,8 @@ export default {
 
   // Consultations Page
   consultationsOnline: {
-    title: 'Online Trichological Consultations | Hair & Hair',
+    title: 'Online Trichological Consultation | Hair & Hair',
+    h1: 'Online trichological consultation',
     subtitle: 'Schedule Your Online Trichology Consultation',
     description:
       'Online trichology consultation: interview, symptom analysis and home-care plan without travel. Support for clients in Poland and abroad.',
@@ -297,7 +306,8 @@ export default {
 
   // Head Spa Page
   headSpa: {
-    title: 'Head SPA | Hair & Hair',
+    title: 'Head SPA Kraków – Trichological Ritual | Hair & Hair',
+    h1: 'Head SPA',
     subtitle: 'Schedule Your Trichology Consultation',
     description:
       'Head SPA in Krakow: a relaxing ritual and scalp therapy based on trichology. For a healthy scalp and stronger hair.',
@@ -335,13 +345,13 @@ export default {
 
   // Pricing Page
   guides: {
-    title: 'PDF Guides | Hair & Hair',
+    title: 'PDF materials – trichologist guides | Hair & Hair',
     description: 'Downloadable trichology guides: hair and scalp care at home. Pay by card or BLIK and get the file right after purchase.',
     breadcrumb: {
       home: 'Home',
-      current: 'Guides',
+      current: 'Materials',
     },
-    tagline: 'PDF Guides',
+    tagline: 'PDF materials',
     heading: 'Trichologist know-how to download',
     intro: 'Buy online, pay by card or BLIK and download the PDF right away.',
     buy: 'Buy',
@@ -350,6 +360,106 @@ export default {
     priceSuffix: 'PLN',
     more: "See what's inside",
     contents: "What's inside",
+  },
+
+  // Shop (src/_data/shop.js)
+  shop: {
+    title: 'Shop – materials, gift vouchers, training | Hair & Hair',
+    description: 'Hair & Hair trichology clinic shop: PDF guides, gift vouchers for consultations and treatments, and trichology training.',
+    h1: 'Shop',
+    tagline: 'Hair & Hair shop',
+    heading: 'What you can buy',
+    enter: 'Go',
+    tiles: {
+      materials: 'PDF guides with a trichologist\'s know-how – pay online and download the file right away.',
+      vouchers: 'A gift for someone close: a voucher for a consultation, treatment, Head SPA or any amount.',
+      trainings: 'Trichology training for cosmetologists, hairdressers and anyone who wants to grow in the field.',
+    },
+    vouchers: {
+      title: 'Gift voucher – trichologist, Head SPA Kraków | Hair & Hair',
+      description: 'Gift voucher for a trichology consultation, treatment or Head SPA in Kraków. Buy online or order by email.',
+      howTitle: 'How to buy a voucher?',
+      step1: 'Put your voucher together in the builder below: choose services or any amount, add the recipient and a message, pick the format (PDF, collect at the clinic or parcel locker).',
+      step2: 'Click “Order and pay” – pay securely by BLIK, card or bank transfer.',
+      step3: 'Once the payment is received, you automatically get an email with the unique voucher number and a link to download the PDF – ready to print or forward.',
+      step4: 'The recipient books a visit via Booksy or by phone, giving the voucher number.',
+      info: 'The voucher is valid for {months} from the date of issue and can be used at the Hair & Hair clinic in Kraków.',
+      builder: {
+        tagline: 'Voucher builder',
+        title: 'Create your voucher',
+        modeItems: 'For services',
+        modeAmount: 'For an amount',
+        qty: 'Quantity',
+        amount: 'Other amount (min. {min} PLN)',
+        to: 'For (optional)',
+        toHint: 'e.g. Anna',
+        from: 'From (optional)',
+        message: 'Message (optional)',
+        zoom: 'Enlarge',
+        zoomClose: 'Close preview',
+        previewNote: 'Preview – you will receive the valid, numbered voucher once the order is paid.',
+        total: 'Total',
+        errorEmpty: 'Choose at least one service.',
+        errorAmount: 'The minimum voucher amount is {min} PLN.',
+        order: 'Order and pay',
+        redirecting: 'Redirecting to payment…',
+        errorPay: 'Could not start the payment. Please try again in a moment or contact us.',
+        step1: 'Voucher type',
+        modeItemsHint: 'Choose specific services from the price list',
+        modeAmountHint: 'The recipient chooses the services',
+        step2Items: 'Choose services',
+        step2Amount: 'Choose an amount',
+        step3: 'Personalise',
+        add: 'Add',
+        less: 'Fewer',
+        more: 'More',
+        fromHint: 'e.g. Kate',
+        messageHint: 'e.g. Happy birthday! Take care of yourself.',
+        yourVoucher: 'Your voucher',
+        seeVoucher: 'Preview and order',
+        step4: 'Voucher format',
+        deliveryPdf: 'PDF by email',
+        deliveryPdfHint: 'A voucher to print or forward',
+        deliveryPaper: 'PDF + collect at the clinic',
+        deliveryPaperHint: 'Printed voucher in gift packaging to collect at ul. Ruczaj 17A · free',
+        deliveryLocker: 'PDF + InPost Paczkomat',
+        deliveryLockerHint: 'Printed voucher in gift packaging (free), shipped within 2 business days · +{price} zł',
+        pickupNote: 'After placing the order, please contact the clinic to arrange when to collect the voucher:',
+        pickupNoteOr: ' or',
+        locker: 'Parcel locker',
+        lockerHint: 'Postal code (e.g. 30-409) or locker code',
+        lockerSearch: 'Search',
+        lockerNone: 'No parcel locker found – check the postal code or locker code.',
+        lockerFail: 'Could not reach InPost – please try again in a moment.',
+        phone: 'Recipient’s phone number',
+        phoneHint: 'e.g. 600 100 200',
+        phoneHelp: 'InPost will send the pickup code to this number.',
+        errorLocker: 'Choose the parcel locker we should send the voucher to.',
+        errorPhone: 'Enter a Polish mobile number (9 digits) – InPost will send the pickup code to it.',
+      },
+    },
+  },
+
+  vouchersVoucher: {
+    title: 'Your voucher',
+    lead: 'Download the PDF voucher – print it or forward it.',
+    loading: 'Loading the voucher…',
+    download: 'Download PDF',
+    generating: 'Preparing the PDF…',
+    note: 'When booking and at the visit, just give the voucher number – we check it in our register.',
+    notFound: 'Voucher not found. Check that the link from the email is complete or contact us:',
+    fail: 'Could not load the voucher – please try again in a moment.',
+    pdfFail: 'Could not prepare the PDF – please try again or use another browser.',
+    used: 'This voucher has already been used.',
+    expired: 'This voucher has expired.',
+  },
+
+  vouchersThanks: {
+    title: 'Thank you for your order!',
+    lead: 'Your payment has been received. We will automatically email the voucher number and a link to download the PDF to the address given at checkout.',
+    paper: 'If you chose a printed voucher, the same email explains how to collect it at the clinic or where it will be shipped.',
+    help: 'No email? Check your spam folder or contact us:',
+    back: 'Back to the home page',
   },
 
   guidesThanks: {
@@ -370,7 +480,8 @@ export default {
   },
 
   pricing: {
-    title: 'Pricing for Trichology Services | Hair & Hair',
+    title: 'Pricing – Trichologist Kraków | Hair & Hair',
+    h1: 'Pricing',
     subtitle: 'Schedule Your Trichology Consultation',
     description:
       'Price list for consultations, treatments and Head SPA at Hair & Hair. Check starter packages and current service rates.',
@@ -443,6 +554,15 @@ export default {
     },
   },
 
+  priceBox: {
+    title: 'Price',
+    fullPricing: 'See full pricing',
+  },
+
+  reviewsBar: {
+    count: 'reviews',
+  },
+
   // Home Page
   home: {
     title: 'Trichologist Krakow - Professional Hair Treatment | Hair & Hair',
@@ -470,9 +590,8 @@ export default {
       tagline: 'Get to know me',
       title: 'Healthy scalp and hair. Calm, conscious approach to therapy.',
       imageAlt: 'Natalia Kuklińska - Trichologist, founder of Hair & Hair',
-      text: 'My name is <b>Natalia Kuklińska</b>. I am an experienced trichologist who performs my work with passion. <br>I am a graduate of the <b>Collegium Medicum of the Jagiellonian University</b> in Krakow, where I defended my diploma thesis in trichology. <br><br>For 4 years I have been running my own trichological space <b>HAIR & HAIR</b>, where I solve hair and scalp problems. <br><br>At <b>HAIR & HAIR</b>, I focus on the causes of scalp and hair problems, combining precise diagnostics with tailored therapy and an individual approach.',
+      text: 'My name is <b>Natalia Kuklińska</b>. I am an experienced trichologist who performs my work with passion. <br>I am a graduate of the <b>Collegium Medicum of the Jagiellonian University</b> in Krakow, where I defended my diploma thesis in trichology. <br><br>For {years} years I have been running my own trichological space <b>HAIR & HAIR</b>, where I solve hair and scalp problems. <br><br>At <b>HAIR & HAIR</b>, I focus on the causes of scalp and hair problems, combining precise diagnostics with tailored therapy and an individual approach.',
       points: {
-        experience: '8 years of experience',
         lecturer: 'Academic lecturer',
         nursing: 'Nursing student',
         collaboration: 'Cooperation with dermatologist and other specialists',

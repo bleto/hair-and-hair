@@ -24,7 +24,11 @@ export default {
     training: 'Szkolenia',
     contact: 'Kontakt',
     booking: 'Rezerwacja',
-    guides: 'Poradniki',
+    shop: 'Sklep',
+    materials: 'Materiały',
+    vouchers: 'Vouchery prezentowe',
+    trainings: 'Szkolenia',
+    problems: 'Problemy włosów',
     pricing: 'Cennik',
     training: 'Szkolenia',
   },
@@ -32,6 +36,25 @@ export default {
   // Header
   header: {
     bookNow: 'Zarezerwuj',
+  },
+
+  // Strony o problemach (src/_data/problems.js)
+  problems: {
+    title: 'Problemy skóry głowy i włosów – trycholog Kraków | Hair & Hair',
+    description:
+      'Wypadanie włosów, łysienie plackowate, łupież, ŁZS – przyczyny, objawy i jak trycholog pomaga. Gabinet trychologiczny Hair & Hair w Krakowie.',
+    h1: 'Problemy skóry głowy i włosów',
+    tagline: 'Z czym przychodzą klienci',
+    heading: 'Rozpoznajesz swój problem?',
+    intro: 'Opisuję najczęstsze problemy, z którymi przychodzą do mnie klienci. Jeśli widzisz u siebie podobne objawy – umów konsultację, razem znajdziemy przyczynę.',
+    more: 'Czytaj więcej',
+    faq: 'Najczęstsze pytania',
+    related: 'Inne problemy',
+    disclaimer: 'Treść ma charakter informacyjny i nie zastępuje porady lekarskiej.',
+    breadcrumb: {
+      home: 'Strona główna',
+      current: 'Problemy włosów',
+    },
   },
 
   // Footer
@@ -57,7 +80,8 @@ export default {
 
   // Contact Page
   contact: {
-    title: 'Kontakt – Hair & Hair | Trycholog Kraków',
+    title: 'Kontakt – Trycholog Kraków | Hair & Hair',
+    h1: 'Kontakt',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
       'Skontaktuj się z gabinetem trychologicznym Hair & Hair w Krakowie. Adres, telefon, e-mail i formularz kontaktu. Umów konsultację, zabieg lub Head SPA.',
@@ -95,7 +119,8 @@ export default {
 
   // Booking Page
   booking: {
-    title: 'Rezerwacja wizyty – Hair & Hair | Trycholog Kraków',
+    title: 'Rezerwacja wizyty u trychologa w Krakowie | Hair & Hair',
+    h1: 'Rezerwacja wizyty',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
       'Rezerwacja wizyty u trychologa w Krakowie. Wybierz konsultację, zabieg lub Head SPA i umów termin online.',
@@ -119,7 +144,8 @@ export default {
 
   // FAQ Page
   faqPage: {
-    title: 'FAQ | Hair & Hair',
+    title: 'FAQ – Trycholog Kraków | Hair & Hair',
+    h1: 'Najczęstsze pytania',
     subtitle: 'Najczęstsze pytania',
     heading: 'FAQ – odpowiedzi na pytania',
     description: 'Zebraliśmy odpowiedzi na najczęstsze pytania dotyczące konsultacji i zabiegów trychologicznych.',
@@ -137,7 +163,8 @@ export default {
 
   // Treatments Page
   treatments: {
-    title: 'Zabiegi Trychologiczne | Hair & Hair',
+    title: 'Zabiegi trychologiczne Kraków | Hair & Hair',
+    h1: 'Zabiegi trychologiczne',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
       'Zabiegi trychologiczne w Krakowie: oczyszczanie, terapia i profilaktyka skóry głowy. Poznaj wskazania, efekty i umów zabieg.',
@@ -202,9 +229,9 @@ export default {
       q2: 'Czy muszę mieć konsultację przed zabiegiem?',
       a2: 'Nie zawsze. Zabiegi mogą być wykonywane bez wcześniejszej konsultacji, ale przy złożonych problemach zalecam konsultację.',
       q3: 'Ile zabiegów trzeba wykonać?',
-      a3: 'Liczba zabiegów zależy od problemu i jest dobierana indywidualnie.Zazwyczaj zalecam wykonanie 4-6 zabiegów w odstępach 2-4 tygodnie, a następnie kontynuację pielęgnacji domowej i ewentualne zabiegi przypominające co kilka miesięcy.',
-      q4: 'Czy zabieg mezoterapii mikroiglowej wymaga wcześniejszej konsultacji?',
-      a4: 'Tak, zabieg mezoterapii mikroiglowej wymaga wcześniejszej konsultacji.zawsze wykluczam indywidualne przeciwwskazania przed wykonaniem zabiegu.',
+      a3: 'Liczba zabiegów zależy od problemu i jest dobierana indywidualnie. Zazwyczaj zalecam wykonanie 4-6 zabiegów w odstępach 2-4 tygodnie, a następnie kontynuację pielęgnacji domowej i ewentualne zabiegi przypominające co kilka miesięcy.',
+      q4: 'Czy zabieg mezoterapii mikroigłowej wymaga wcześniejszej konsultacji?',
+      a4: 'Tak, zabieg mezoterapii mikroigłowej wymaga wcześniejszej konsultacji. Zawsze wykluczam indywidualne przeciwwskazania przed wykonaniem zabiegu.',
     },
     faqCta: {
       subtitle: 'Masz pytania?',
@@ -216,7 +243,8 @@ export default {
 
   // Consultations Page
   consultations: {
-    title: 'Konsultacje Trychologiczne | Hair & Hair',
+    title: 'Konsultacja trychologiczna Kraków – trichoskopia | Hair & Hair',
+    h1: 'Konsultacja trychologiczna',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
       'Konsultacja trychologiczna i trichoskopia w Krakowie. Dokładna diagnoza skóry głowy i włosów oraz indywidualny plan terapii.',
@@ -235,7 +263,7 @@ export default {
         point3: 'zaobserwować zmiany, które nie są widoczne gołym okiem',
         point4: 'pomóc w odnalezieniu przyczyny problemu, a nie tylko jego objawów',
       },
-      descriptionCd: "Każdy klient po wizycie otrzymuje <b>indywidualny Trichoplan</b> – jasne, dopasowane zalecenia na początek, obejmujące pielęgnację domową, zalecenia suplementacyjne oraz kolejne kroki w pracy nad zdrową skórą głowy i włosami tj. rekomendajce zabiegowe, żywieniowe <br><br> Do zobaczenia na konsultacji!",
+      descriptionCd: "Każdy klient po wizycie otrzymuje <b>indywidualny Trichoplan</b> – jasne, dopasowane zalecenia na początek, obejmujące pielęgnację domową, zalecenia suplementacyjne oraz kolejne kroki w pracy nad zdrową skórą głowy i włosami tj. rekomendacje zabiegowe i żywieniowe <br><br> Do zobaczenia na konsultacji!",
     },
     faq: {
       q1: 'Ile trwa pierwsza konsultacja trychologiczna?',
@@ -247,7 +275,7 @@ export default {
       q4: 'Jak przygotować się do konsultacji?',
       a4: 'Przed konsultacją warto przygotować informacje o dotychczasowej pielęgnacji, ewentualnych problemach zdrowotnych, przyjmowanych suplementach i lekach. Na 24h przed konsultacją zalecam unikać mycia głowy, stosowania kosmetyków do stylizacji, peelingu oraz zabiegów fryzjerskich, aby skóra głowy była w naturalnym stanie do oceny.',
       q5: 'Czy przed wizytą mogę farbować włosy?',
-      a5: 'Rekomenduje unikanie farbowania na 2 tygodnie przed konsultacją, aby skóra głowy była w naturalnym stanie do oceny. Jeśli jednak farbujesz włosy regularnie, poinformuj mnie o tym podczas umawiania wizyty, a dostosuję zalecenia dotyczące przygotowania do konsultacji.',
+      a5: 'Rekomenduję unikanie farbowania na 2 tygodnie przed konsultacją, aby skóra głowy była w naturalnym stanie do oceny. Jeśli jednak farbujesz włosy regularnie, poinformuj mnie o tym podczas umawiania wizyty, a dostosuję zalecenia dotyczące przygotowania do konsultacji.',
     },
     faqCta: {
       subtitle: 'Masz pytania?',
@@ -259,7 +287,8 @@ export default {
 
   // Consultations Page
   consultationsOnline: {
-    title: 'Konsultacje Trychologiczne ONLINE | Hair & Hair',
+    title: 'Konsultacja trychologiczna online | Hair & Hair',
+    h1: 'Konsultacja trychologiczna online',
     subtitle: 'Umów się na konsultację trychologiczną ONLINE',
     description:
       'Konsultacja trychologiczna online: wywiad, analiza objawów i plan pielęgnacji bez wychodzenia z domu. Wsparcie dla osób z Polski i z zagranicy.',
@@ -271,7 +300,7 @@ export default {
     data: {
       title: 'Profesjonalna pomoc – bez względu na lokalizację',
       subtitle: 'KONSULTACJA TRYCHOLOGICZNA ONLINE',
-      description: "Konsultacja trychologiczna online powstała jako odpowiedź na realne potrzeby rynku oraz pacjentów, którzy nie zawsze mają możliwość osobistej wizyty w gabinecie.<br><br> Problemy skóry głowy i włosów dotyczą — niezależnie od miejsca zamieszkania. Dzięki formule online <b>nie ograniczamy się do jednej lokalizacji</b>, oferując profesjonalne wsparcie trychologiczne również tym, którzy mieszkają daleko, przebywają za granicą lub cenią wygodę konsultacji z domu. <br><br> Podczas konsultacji online przeprowadzany jest szczegółowy wywiad trychologiczny, analiza zgłoszonych objawów oraz dokumentacji zdjęciowej. Pozwala to dokładnie przyjrzeć się problemowi i zaplanować dalsze postępowanie.<br><br> Konsultacja online umożliwia:",
+      description: "Konsultacja trychologiczna online powstała jako odpowiedź na realne potrzeby rynku oraz pacjentów, którzy nie zawsze mają możliwość osobistej wizyty w gabinecie.<br><br> Problemy skóry głowy i włosów dotyczą wielu osób — niezależnie od miejsca zamieszkania. Dzięki formule online <b>nie ograniczamy się do jednej lokalizacji</b>, oferując profesjonalne wsparcie trychologiczne również tym, którzy mieszkają daleko, przebywają za granicą lub cenią wygodę konsultacji z domu. <br><br> Podczas konsultacji online przeprowadzany jest szczegółowy wywiad trychologiczny, analiza zgłoszonych objawów oraz dokumentacji zdjęciowej. Pozwala to dokładnie przyjrzeć się problemowi i zaplanować dalsze postępowanie.<br><br> Konsultacja online umożliwia:",
       list: {
         point1: 'omówienie problemów skóry głowy i włosów bez konieczności dojazdu',
         point2: 'analizę objawów',
@@ -283,9 +312,9 @@ export default {
     },
     faq: {
       q1: 'Czy konsultacja online zastępuje wizytę w gabinecie?',
-      a1: 'Nie, ale może być wystarczającym  wstępnym etapem pracy nad problemem.',
+      a1: 'Nie, ale może być wystarczającym wstępnym etapem pracy nad problemem.',
       q2: 'Jak przygotować się do konsultacji online?',
-      a2: 'Nalezy wypelnic przeslany formularz oraz wykonać zdjecia zgodnie z przeslana instrukcja.',
+      a2: 'Należy wypełnić przesłany formularz oraz wykonać zdjęcia zgodnie z przesłaną instrukcją.',
       q3: 'Czy otrzymam plan pielęgnacji?',
       a3: 'Tak, po konsultacji otrzymasz indywidualne zalecenia.',
     },
@@ -299,7 +328,8 @@ export default {
 
   // Head Spa Page
   headSpa: {
-    title: 'Head SPA | Hair & Hair',
+    title: 'Head SPA Kraków – trychologiczny rytuał | Hair & Hair',
+    h1: 'Head SPA',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
       'Head SPA w Krakowie: relaksujący rytuał i terapia skóry głowy z elementami trychologii. Dla zdrowych, mocnych włosów.',
@@ -323,9 +353,9 @@ export default {
       q1: 'Czym różni się Head SPA od klasycznego masażu?',
       a1: 'To rytuał łączący relaks z terapią skóry głowy i włosów indywidualnie dobranymi preparatami trychologicznymi',
       q2: 'Dla kogo jest Head SPA?',
-      a2: 'Przedewszystkim dla osób, które chcą połączyć głęboką relaksację z poprawą kondycji skóry głowy i włosów.',
-      q3: 'Czy zabieg Head SPA mozna wykonac przy problemach skóry głowy?',
-      a3: 'Tak, przed kazdym zabiegiem HEAD SPA trycholog ocenia stan skóry głowy i dobiera odpowiednie preparaty oraz techniki do przeprowadzenia zabiegu.',
+      a2: 'Przede wszystkim dla osób, które chcą połączyć głęboką relaksację z poprawą kondycji skóry głowy i włosów.',
+      q3: 'Czy zabieg Head SPA można wykonać przy problemach skóry głowy?',
+      a3: 'Tak, przed każdym zabiegiem HEAD SPA trycholog ocenia stan skóry głowy i dobiera odpowiednie preparaty oraz techniki do przeprowadzenia zabiegu.',
     },
     faqCta: {
       subtitle: 'Masz pytania?',
@@ -337,13 +367,13 @@ export default {
 
   // Pricing Page
   guides: {
-    title: 'Poradniki PDF | Hair & Hair',
+    title: 'Materiały PDF – poradniki trychologa | Hair & Hair',
     description: 'Poradniki trychologiczne do pobrania: pielęgnacja włosów i skóry głowy w domu. Płatność BLIK lub kartą, plik od razu po zakupie.',
     breadcrumb: {
       home: 'Strona główna',
-      current: 'Poradniki',
+      current: 'Materiały',
     },
-    tagline: 'Poradniki PDF',
+    tagline: 'Materiały PDF',
     heading: 'Wiedza trychologa do pobrania',
     intro: 'Kupujesz online, płacisz BLIK-iem lub kartą i od razu pobierasz plik PDF.',
     buy: 'Kup',
@@ -352,6 +382,126 @@ export default {
     priceSuffix: 'zł',
     more: "Zobacz, co zawiera",
     contents: "Co zawiera poradnik",
+  },
+
+  // Sklep (src/_data/shop.js)
+  shop: {
+    title: 'Sklep – materiały, vouchery, szkolenia | Hair & Hair',
+    description: 'Sklep gabinetu trychologicznego Hair & Hair: poradniki PDF, vouchery prezentowe na konsultacje i zabiegi oraz szkolenia z trychologii.',
+    h1: 'Sklep',
+    tagline: 'Sklep Hair & Hair',
+    heading: 'Co możesz u mnie kupić',
+    enter: 'Przejdź',
+    tiles: {
+      materials: 'Poradniki PDF z wiedzą trychologa – płacisz online i od razu pobierasz plik.',
+      vouchers: 'Prezent dla bliskiej osoby: voucher na konsultację, zabieg, Head SPA albo dowolną kwotę.',
+      trainings: 'Szkolenia z trychologii dla kosmetologów, fryzjerów i osób, które chcą rozwijać się w tej dziedzinie.',
+    },
+    vouchers: {
+      title: 'Voucher prezentowy – trycholog, Head SPA Kraków | Hair & Hair',
+      description: 'Voucher prezentowy na konsultację trychologiczną, zabieg lub Head SPA w Krakowie. Kup online lub zamów mailem.',
+      howTitle: 'Jak kupić voucher?',
+      step1: 'Skomponuj voucher w kreatorze poniżej: wybierz usługi albo dowolną kwotę, dopisz dla kogo i dedykację, wybierz formę (PDF, odbiór w gabinecie lub Paczkomat).',
+      step2: 'Kliknij „Zamów i zapłać” – zapłacisz bezpiecznie BLIK-iem, kartą lub przelewem.',
+      step3: 'Po zaksięgowaniu płatności dostaniesz automatycznie e-mail z unikalnym numerem vouchera i linkiem do pobrania PDF – gotowego do wydruku lub przesłania dalej.',
+      step4: 'Osoba obdarowana umawia wizytę przez Booksy lub telefonicznie, podając numer vouchera.',
+      info: 'Voucher jest ważny {months} od daty wystawienia i można go wykorzystać w gabinecie Hair & Hair w Krakowie.',
+      builder: {
+        tagline: 'Kreator vouchera',
+        title: 'Skomponuj swój voucher',
+        modeItems: 'Na usługi',
+        modeAmount: 'Na kwotę',
+        qty: 'Liczba',
+        amount: 'Inna kwota (min. {min} zł)',
+        to: 'Dla kogo (opcjonalnie)',
+        toHint: 'np. Ani',
+        from: 'Od kogo (opcjonalnie)',
+        message: 'Dedykacja (opcjonalnie)',
+        zoom: 'Powiększ',
+        zoomClose: 'Zamknij podgląd',
+        previewNote: 'Podgląd – ważny voucher z numerem otrzymasz po opłaceniu zamówienia.',
+        total: 'Razem',
+        errorEmpty: 'Wybierz co najmniej jedną usługę.',
+        errorAmount: 'Minimalna kwota vouchera to {min} zł.',
+        order: 'Zamów i zapłać',
+        redirecting: 'Przechodzę do płatności…',
+        errorPay: 'Nie udało się rozpocząć płatności. Spróbuj ponownie za chwilę albo napisz do nas.',
+        step1: 'Rodzaj vouchera',
+        modeItemsHint: 'Wybierasz konkretne usługi z cennika',
+        modeAmountHint: 'Obdarowana osoba sama wybierze usługi',
+        step2Items: 'Wybierz usługi',
+        step2Amount: 'Wybierz kwotę',
+        step3: 'Personalizacja',
+        add: 'Dodaj',
+        less: 'Mniej',
+        more: 'Więcej',
+        fromHint: 'np. Kasi',
+        messageHint: 'np. Wszystkiego najlepszego! Zadbaj o siebie.',
+        yourVoucher: 'Twój voucher',
+        seeVoucher: 'Podgląd i zamówienie',
+        step4: 'Forma vouchera',
+        deliveryPdf: 'PDF e-mailem',
+        deliveryPdfHint: 'Voucher do wydruku lub przesłania dalej',
+        deliveryPaper: 'PDF + odbiór w gabinecie',
+        deliveryPaperHint: 'Papierowy voucher w opakowaniu prezentowym do odbioru przy ul. Ruczaj 17A · gratis',
+        deliveryLocker: 'PDF + Paczkomat InPost',
+        deliveryLockerHint: 'Papierowy voucher w opakowaniu prezentowym (gratis), wysyłka w ciągu 2 dni roboczych · +{price} zł',
+        pickupNote: 'Po złożeniu zamówienia skontaktuj się z gabinetem, aby ustalić termin odbioru vouchera:',
+        pickupNoteOr: ' lub',
+        locker: 'Paczkomat',
+        lockerHint: 'Kod pocztowy (np. 30-409) albo kod paczkomatu',
+        lockerSearch: 'Szukaj',
+        lockerNone: 'Nie znaleziono paczkomatu – sprawdź kod pocztowy lub kod paczkomatu.',
+        lockerFail: 'Nie udało się połączyć z InPost – spróbuj ponownie za chwilę.',
+        phone: 'Telefon odbiorcy paczki',
+        phoneHint: 'np. 600 100 200',
+        phoneHelp: 'Na ten numer InPost wyśle kod odbioru.',
+        errorLocker: 'Wybierz paczkomat, do którego wyślemy voucher.',
+        errorPhone: 'Podaj numer telefonu komórkowego (9 cyfr) – InPost wyśle na niego kod odbioru.',
+      },
+    },
+    trainings: {
+      title: 'Szkolenia z trychologii Kraków | Hair & Hair',
+      description: 'Szkolenia z trychologii i trichoskopii w Krakowie prowadzone przez trycholog i wykładowczynię akademicką. Terminy, program i zapisy.',
+      h1: 'Szkolenia z trychologii',
+      intro: 'Dzielę się wiedzą i doświadczeniem z pracy w gabinecie oraz z uczelni. Szkolenia prowadzę w małych grupach, z dużą ilością praktyki.',
+      tagline: 'Szkolenie',
+      date: 'Termin',
+      place: 'Miejsce',
+      duration: 'Czas trwania',
+      price: 'Cena',
+      audience: 'Dla kogo:',
+      program: 'Program',
+      buy: 'Zapisz się i zapłać',
+      ask: 'Zapytaj o miejsce',
+      emailSubject: 'Zapis na szkolenie',
+      listTitle: 'Nie ma terminu dla Ciebie?',
+      listText: 'Napisz do mnie – dam znać, gdy pojawią się nowe terminy szkoleń.',
+      listCta: 'Zapisz się na listę',
+      listSubject: 'Lista zainteresowanych szkoleniami Hair & Hair',
+    },
+  },
+
+  vouchersVoucher: {
+    title: 'Twój voucher',
+    lead: 'Pobierz voucher w PDF – wydrukuj go albo prześlij dalej.',
+    loading: 'Wczytuję voucher…',
+    download: 'Pobierz PDF',
+    generating: 'Przygotowuję PDF…',
+    note: 'Przy rezerwacji i wizycie wystarczy podać numer vouchera – sprawdzamy go w naszym rejestrze.',
+    notFound: 'Nie znaleziono vouchera. Sprawdź, czy link z maila jest kompletny, albo napisz do nas:',
+    fail: 'Nie udało się wczytać vouchera – spróbuj ponownie za chwilę.',
+    pdfFail: 'Nie udało się przygotować PDF – spróbuj ponownie albo w innej przeglądarce.',
+    used: 'Ten voucher został już wykorzystany.',
+    expired: 'Ten voucher stracił ważność.',
+  },
+
+  vouchersThanks: {
+    title: 'Dziękujemy za zamówienie!',
+    lead: 'Płatność została przyjęta. Na adres e-mail podany przy płatności wyślemy automatycznie numer vouchera i link do pobrania PDF.',
+    paper: 'Jeśli wybrano wersję papierową, w tym samym mailu znajdziesz informacje o odbiorze w gabinecie lub wysyłce do Paczkomatu.',
+    help: 'Nie widzisz maila? Sprawdź folder Spam lub Oferty albo napisz do nas:',
+    back: 'Wróć do strony głównej',
   },
 
   guidesThanks: {
@@ -372,7 +522,8 @@ export default {
   },
 
   pricing: {
-    title: 'Cennik usług trychologicznych | Hair & Hair',
+    title: 'Cennik – Trycholog Kraków | Hair & Hair',
+    h1: 'Cennik',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
       'Cennik konsultacji, zabiegów i Head SPA w gabinecie Hair & Hair. Sprawdź pakiety startowe oraz aktualne ceny usług.',
@@ -445,6 +596,16 @@ export default {
     },
   },
 
+  priceBox: {
+    title: 'Cena',
+    fullPricing: 'Zobacz pełny cennik',
+  },
+
+  reviewsBar: {
+    count: 'opinii',
+    countFew: 'opinie',
+  },
+
   // Home Page
   home: {
     title: 'Trycholog Kraków - Profesjonalne Leczenie Włosów | Hair & Hair',
@@ -473,9 +634,8 @@ export default {
       title:
         'Zdrowa skóra głowy i włosy. Spokojne, świadome podejście do terapii.',
       imageAlt: 'Natalia Kuklińska - Trycholog, założycielka Hair & Hair',
-      text: 'Nazywam się <b>Natalia Kuklińska</b>. Jestem doświadczonym trychologiem, wykonującym swoją pracę z pasją. <br>Jestem absolwentką <b>Collegium Medicum Uniwersytetu Jagiellońskiego</b> w Krakowie, gdzie obroniłam pracę dyplomową z zakresu trychologii. <br><br>Od 4 lat prowadzę własną przestrzeń trychologiczną <b>HAIR & HAIR</b>, gdzie rozwiązuję problemy włosów i skóry głowy. <br><br>W <b>HAIR & HAIR</b> skupiam się na przyczynach problemów skóry głowy i włosów, łącząc precyzyjną diagnostykę z dopasowaną terapią i indywidualnym podejściem.',
+      text: 'Nazywam się <b>Natalia Kuklińska</b>. Jestem doświadczonym trychologiem, wykonującym swoją pracę z pasją. <br>Jestem absolwentką <b>Collegium Medicum Uniwersytetu Jagiellońskiego</b> w Krakowie, gdzie obroniłam pracę dyplomową z zakresu trychologii. <br><br>Od {years} lat prowadzę własną przestrzeń trychologiczną <b>HAIR & HAIR</b>, gdzie rozwiązuję problemy włosów i skóry głowy. <br><br>W <b>HAIR & HAIR</b> skupiam się na przyczynach problemów skóry głowy i włosów, łącząc precyzyjną diagnostykę z dopasowaną terapią i indywidualnym podejściem.',
       points: {
-        experience: '8 lat doświadczenia',
         lecturer: 'Wykładowca akademicki',
         nursing: 'Studentka pielęgniarstwa',
         collaboration: 'Współpraca z dermatologiem i innymi specjalistami',

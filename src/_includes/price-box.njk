@@ -1,0 +1,16 @@
+{# Cena + rezerwacja na stronie usługi. Przed include ustaw: {% set priceItems = [...] %} (wpisy z services.js) #}
+<div class="price-box">
+    <span class="section-title__tagline">{{ 'priceBox.title' | t(locale) }}</span>
+    <ul class="list-unstyled price-box__list">
+        {% for it in priceItems %}
+        <li>
+            <span class="price-box__name">{{ it.name | t(locale) }} <small>{{ it.duration }}</small></span>
+            <strong class="price-box__price">{{ it.price }}</strong>
+        </li>
+        {% endfor %}
+    </ul>
+    <div class="price-box__actions">
+        <a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}" class="thm-btn">{{ 'header.bookNow' | t(locale) }}</a>
+        <a href="{% if locale == 'en' %}/en/pricing/{% else %}/pricing/{% endif %}" class="price-box__link">{{ 'priceBox.fullPricing' | t(locale) }}</a>
+    </div>
+</div>

@@ -8,6 +8,8 @@ yarn-error.log*
 dist/
 _site/ 
 .cache/
+.playwright-mcp
+.claude
 
 # Environment variables (NEVER commit these!)
 .env
@@ -33,3 +35,7 @@ logs/
 tmp/
 temp/
 .history/
+
+# Serwer voucherów (worker/): sekrety lokalne i stan wranglera
+worker/.dev.vars
+worker/.wrangler/
