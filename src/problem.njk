@@ -26,7 +26,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ problem.name }}</li>
             </ul>
-            <h1 style="color: #fff">{{ problem.name }}</h1>
+            <h1 style="color: #fff">{{ problem.heading or problem.name }}</h1>
         </div>
     </div>
 </section>
@@ -43,7 +43,7 @@ eleventyComputed:
       "inLanguage": "pl",
       "about": { "@type": "MedicalCondition", "name": {{ problem.name | dump | safe }} },
       "publisher": { "@id": "{{ site.siteUrl }}#organization" }
-    },
+    }{% if problem.faq.length %},
     {
       "@type": "FAQPage",
       "mainEntity": [
@@ -51,7 +51,7 @@ eleventyComputed:
         { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}
         {% endfor %}
       ]
-    }
+    }{% endif %}
   ]
 }
 </script>
@@ -62,13 +62,14 @@ eleventyComputed:
             <div class="col-xl-9 col-lg-10">
                 <p class="problem-page__lead">{{ problem.lead }}</p>
                 {% for s in problem.sections %}
-                <h2 class="problem-page__heading">{{ s.h }}</h2>
+                {% if s.h %}<h2 class="problem-page__heading">{{ s.h }}</h2>{% endif %}
                 <div class="problem-page__text">{{ s.html | safe }}</div>
                 {% endfor %}
 
                 {% set priceItems = [services.consultations[0], services.consultations[2]] %}
                 {% include "price-box.njk" %}
 
+                {% if problem.faq.length %}
                 <h2 class="problem-page__heading">{{ 'problems.faq' | t(locale) }}</h2>
                 <div class="services-details-two__faq problem-page__faq">
                 <div class="faq-one-accrodion accrodion-grp" data-grp-name="faq-accrodion-problem">
@@ -80,13 +81,14 @@ eleventyComputed:
                     {% endfor %}
                 </div>
                 </div>
+                {% endif %}
 
                 <p class="problem-page__note">{{ 'problems.disclaimer' | t(locale) }}</p>
 
                 <h2 class="problem-page__heading">{{ 'problems.related' | t(locale) }}</h2>
                 <ul class="problem-page__related list-unstyled">
                     {% for p in problems.items %}{% if p.slug != problem.slug %}
-                    <li><a href="/problemy/{{ p.slug }}/">{{ p.name }} →</a></li>
+                    <li><a href="/problemy/{{ p.slug }}/">{{ p.name }} →</a>{% if not p.published %} <span class="draft-badge">SZKIC</span>{% endif %}</li>
                     {% endif %}{% endfor %}
                 </ul>
             </div>

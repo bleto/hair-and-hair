@@ -7,9 +7,9 @@ compatibility_date = "2026-12-01"
 SITE_URL = "https://hairandhair.pl"
 CLINIC_EMAIL = "info.hairandhair@gmail.com"
 # Nadawca maili – domena musi być zweryfikowana w Resend (rekordy DNS). Do testów: "Hair & Hair <onboarding@resend.dev>"
-FROM_EMAIL = "Hair & Hair <vouchery@hairandhair.pl>"
+FROM_EMAIL = "Hair & Hair <kontakt@hairandhair.pl>"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "vouchers"
-# database_id = "..."  ← wpisz id z `npx wrangler d1 create vouchers`
+database_id = "3cc770b1-a749-4d84-9e82-3f710e7d3284"  # baza D1 utworzona 2026-12-08 (region EEUR)

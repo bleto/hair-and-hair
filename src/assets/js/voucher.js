@@ -2,14 +2,17 @@
 // Część „czysta” (total, lines, encode, decode, orderEmail) jest testowana w test/voucher.test.js.
 //
 // Zamówienie (order): { locale, items: { c0: 1, t2: 2 } } albo { locale, amount: 300 }, opcjonalnie to/from/message
-// i delivery: 'pickup' (wersja papierowa do odbioru w gabinecie, gratis) albo 'locker' (Paczkomat InPost: locker + phone,
+// i delivery: 'pickup' (wersja papierowa do odbioru w gabinecie, gratis) albo 'locker' (Paczkomat InPost: locker + dane odbiorcy
+// paczki wymagane przez InPost: recipientName, recipientEmail, phone;
 // dopłata lockerPrice). Brak delivery = sam PDF. total() = wartość vouchera, toPay() = wartość + wysyłka.
 // Kod zamówienia = base64url(JSON) – „koszyk”; decode() waliduje go (przyda się też po stronie serwera płatności).
 
-const MAX_QTY = 10;
+const MAX_QTY = 1; // każda usługa najwyżej raz na voucherze
 const MAX_TEXT = { to: 60, from: 60, message: 200 };
 const LOCKER = /^[A-Z0-9-]{4,12}$/; // np. KRA249M, KRA46BAPP
 const PHONE = /^\+48\d{9}$/;
+const NAME = /^\S+(\s+\S+)+$/; // imię i nazwisko – co najmniej dwa słowa
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const POINTS_API = 'https://api-pl-points.easypack24.net/v1/points'; // publiczne API InPost, bez klucza
 
 // Teksty vouchera i maila z zamówieniem – używane też przez PDF na serwerze (worker/src/pdf.js)
@@ -31,6 +34,8 @@ export const TEXT = {
     paper: 'Voucher papierowy w opakowaniu prezentowym',
     pickup: 'Odbiór w gabinecie (termin do uzgodnienia)',
     locker: 'Wysyłka do Paczkomatu',
+    recipient: 'Odbiorca',
+    email: 'E-mail',
     phone: 'Telefon',
     free: 'gratis',
     toPay: 'Do zapłaty',
@@ -52,6 +57,8 @@ export const TEXT = {
     paper: 'Printed voucher in gift packaging',
     pickup: 'Collect at the clinic (date to be arranged)',
     locker: 'Shipping to parcel locker',
+    recipient: 'Recipient',
+    email: 'E-mail',
     phone: 'Phone',
     free: 'free',
     toPay: 'To pay',
@@ -59,7 +66,8 @@ export const TEXT = {
 };
 
 const flat = (catalog) => catalog.flatMap((g) => g.items);
-const pln = (n) => `${n} zł`;
+// 470 → „470 zł”, 486.99 → „486,99 zł” (wysyłka InPost ma grosze)
+export const pln = (n) => `${Number.isInteger(n) ? n : n.toFixed(2).replace('.', ',')} zł`;
 
 export function total(order, catalog) {
   if (order.amount) return order.amount;
@@ -68,7 +76,7 @@ export function total(order, catalog) {
 }
 
 export function toPay(order, catalog, lockerPrice) {
-  return total(order, catalog) + (order.delivery === 'locker' ? lockerPrice : 0);
+  return Math.round((total(order, catalog) + (order.delivery === 'locker' ? lockerPrice : 0)) * 100) / 100;
 }
 
 // "600 100 200", "+48 600-100-200" → "+48600100200"; inny format → null
@@ -115,8 +123,9 @@ export function decode(code, catalog, minAmount) {
   for (const k of Object.keys(MAX_TEXT)) if (typeof o[k] === 'string' && o[k].trim()) order[k] = o[k].trim().slice(0, MAX_TEXT[k]);
   if (o.delivery === 'pickup') order.delivery = 'pickup';
   if (o.delivery === 'locker') {
-    if (typeof o.locker !== 'string' || !LOCKER.test(o.locker) || typeof o.phone !== 'string' || !PHONE.test(o.phone)) return null;
-    Object.assign(order, { delivery: 'locker', locker: o.locker, phone: o.phone });
+    const ok = (v, re, max) => typeof v === 'string' && v.length <= max && re.test(v);
+    if (!ok(o.locker, LOCKER, 12) || !ok(o.phone, PHONE, 12) || !ok(o.recipientName, NAME, 80) || !ok(o.recipientEmail, EMAIL, 100)) return null;
+    Object.assign(order, { delivery: 'locker', locker: o.locker, recipientName: o.recipientName, recipientEmail: o.recipientEmail, phone: o.phone });
   }
   return order;
 }
@@ -150,8 +159,11 @@ const dmy = (iso) => iso.split('-').reverse().join('.');
 
 // Data ważności 'RRRR-MM-DD': dzień zapłaty w strefie Polski + N miesięcy; 31 sierpnia + 6 → 28 lutego.
 // Serwer zapisuje ją w rejestrze (worker/), kreator pokazuje ją na podglądzie (zakup dziś).
+// Data 'RRRR-MM-DD' wg czasu polskiego (nie UTC – inaczej zakup o 00:30 dostałby datę z poprzedniego dnia).
+export const warsawDate = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw' }).format(d);
+
 export function validUntil(paidAt, months) {
-  const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Warsaw' }).format(paidAt).split('-').map(Number);
+  const [y, m, d] = warsawDate(paidAt).split('-').map(Number);
   const lastDay = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate();
   const end = new Date(Date.UTC(y, m - 1 + months, Math.min(d, lastDay)));
   return end.toISOString().slice(0, 10);
@@ -285,9 +297,13 @@ function readForm(form, locale, minAmount) {
   if (delivery === 'locker') {
     const locker = fd.get('locker');
     if (!locker) return { error: 'locker' };
+    const recipientName = (fd.get('recipientName') || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+    if (!NAME.test(recipientName)) return { error: 'recipientName' };
+    const recipientEmail = (fd.get('recipientEmail') || '').trim().slice(0, 100);
+    if (!EMAIL.test(recipientEmail)) return { error: 'recipientEmail' };
     const phone = normalizePhone(fd.get('phone') || '');
     if (!phone) return { error: 'phone' };
-    Object.assign(order, { delivery, locker, phone });
+    Object.assign(order, { delivery, locker, recipientName, recipientEmail, phone });
   }
   return { order };
 }
@@ -303,7 +319,7 @@ export function orderEmail(order, catalog, lockerPrice = 0) {
   if (order.message) body.push(`${t.message}: ${order.message}`);
   if (order.delivery) body.push(`${t.paper} – ${t.free}`);
   if (order.delivery === 'pickup') body.push(t.pickup);
-  if (order.delivery === 'locker') body.push(`${t.locker}: ${order.locker}, ${t.phone}: ${order.phone} – ${pln(lockerPrice)}`, `${t.toPay}: ${pln(toPay(order, catalog, lockerPrice))}`);
+  if (order.delivery === 'locker') body.push(`${t.locker}: ${order.locker} – ${pln(lockerPrice)}`, `${t.recipient}: ${order.recipientName}, ${t.email}: ${order.recipientEmail}, ${t.phone}: ${order.phone}`, `${t.toPay}: ${pln(toPay(order, catalog, lockerPrice))}`);
   body.push('', t.ask, '', t.code, encode(order));
   return { subject: `${t.subject} – ${pln(toPay(order, catalog, lockerPrice))}`, body: body.join('\n') };
 }

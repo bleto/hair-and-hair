@@ -179,106 +179,30 @@ eleventyComputed:
                     <hr>
                     <h4 class="client-issues__small-title">{{ 'treatments.data.sections.effects.title' | t(locale) }}</h4>
                     <ul class="client-issues__points list-unstyled">
+                        {% for i in range(1, 10) %}
                         <li>
                             <div class="icon">
                                 <span class="fa fa-check"></span>
                             </div>
                             <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point1' | t(locale) }}</p>
+                                <p>{{ ('treatments.data.sections.effects.list.point' + i) | t(locale) }}</p>
                             </div>
                         </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point2' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point3' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point4' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point5' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point6' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.effects.list.point7' | t(locale) }}</p>
-                            </div>
-                        </li>
+                        {% endfor %}
                     </ul>
                     <hr>
                     <h4 class="client-issues__small-title">{{ 'treatments.data.sections.keyInfo.title' | t(locale) }}</h4>
                     <ul class="client-issues__points list-unstyled">
+                        {% for i in range(1, 4) %}
                         <li>
                             <div class="icon">
                                 <span class="fa fa-check"></span>
                             </div>
                             <div class="text">
-                                <p>{{ 'treatments.data.sections.keyInfo.list.point1' | t(locale) }}</p>
+                                <p>{{ ('treatments.data.sections.keyInfo.list.point' + i) | t(locale) }}</p>
                             </div>
                         </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.keyInfo.list.point2' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.keyInfo.list.point3' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.keyInfo.list.point4' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'treatments.data.sections.keyInfo.list.point5' | t(locale) }}</p>
-                            </div>
-                        </li>
+                        {% endfor %}
                     </ul>
                 </div>
             </div>

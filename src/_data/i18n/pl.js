@@ -28,9 +28,8 @@ export default {
     materials: 'Materiały',
     vouchers: 'Vouchery prezentowe',
     trainings: 'Szkolenia',
-    problems: 'Problemy włosów',
+    problems: 'Problemy trychologiczne',
     pricing: 'Cennik',
-    training: 'Szkolenia',
   },
 
   // Header
@@ -42,8 +41,8 @@ export default {
   problems: {
     title: 'Problemy skóry głowy i włosów – trycholog Kraków | Hair & Hair',
     description:
-      'Wypadanie włosów, łysienie plackowate, łupież, ŁZS – przyczyny, objawy i jak trycholog pomaga. Gabinet trychologiczny Hair & Hair w Krakowie.',
-    h1: 'Problemy skóry głowy i włosów',
+      'Wypadanie włosów, łupież, ŁZS – przyczyny, objawy i jak trycholog pomaga. Gabinet trychologiczny Hair & Hair w Krakowie.',
+    h1: 'Problemy trychologiczne',
     tagline: 'Z czym przychodzą klienci',
     heading: 'Rozpoznajesz swój problem?',
     intro: 'Opisuję najczęstsze problemy, z którymi przychodzą do mnie klienci. Jeśli widzisz u siebie podobne objawy – umów konsultację, razem znajdziemy przyczynę.',
@@ -53,8 +52,24 @@ export default {
     disclaimer: 'Treść ma charakter informacyjny i nie zastępuje porady lekarskiej.',
     breadcrumb: {
       home: 'Strona główna',
-      current: 'Problemy włosów',
+      current: 'Problemy trychologiczne',
     },
+  },
+
+  // Artykuły „Co mówi nauka” (src/_data/articles.js, tylko PL)
+  articles: {
+    title: 'Co mówi nauka – artykuły o włosach i skórze głowy | Hair & Hair',
+    description:
+      'Badania naukowe o włosach i skórze głowy przełożone na prosty język i praktyczne zalecenia. Pisze trycholog Natalia Kuklińska z Krakowa.',
+    h1: 'Co mówi nauka',
+    tagline: 'Wiedza zamiast obietnic',
+    heading: 'Badania o włosach prostym językiem',
+    intro: 'Czytam publikacje naukowe i przekładam je na praktyczne zalecenia. Bez mitów i marketingowych obietnic.',
+    more: 'Czytaj artykuł',
+    author: 'Autorka',
+    authorRole: 'trycholog, założycielka gabinetu Hair & Hair',
+    sources: 'Źródła',
+    breadcrumb: 'Co mówi nauka',
   },
 
   // Footer
@@ -176,7 +191,7 @@ export default {
     data: {
       title: 'Zabieg – zdrowa skóra głowy i mocne włosy',
       subtitle: 'Trychologiczny',
-      description: "Zabiegi trychologiczne to <b>nieinwazyjne i bezpieczne procedury</b>, których celem jest poprawa kondycji skóry głowy oraz wsparcie prawidłowego wzrostu włosów. Każdy zabieg dobierany jest indywidualnie, zgodnie z aktualnymi potrzebami skóry głowy i włosów, i może mieć charakter <b>oczyszczający, terapeutyczny lub prewencyjny.</b><br><br>Zabiegi mogą być wykonywane <b>bez wcześniejszej konsultacji</b> i są odpowiednie zarówno dla osób z problemami skóry głowy, jak i dla tych, które chcą działać profilaktycznie i świadomie zadbać o zdrowie włosów.",
+      description: "Zabiegi trychologiczne to <b>indywidualnie dobrane terapie</b>, których celem jest poprawa kondycji skóry głowy oraz wsparcie prawidłowego wzrostu włosów. W zależności od aktualnych potrzeb skóry głowy i włosów zabieg może mieć charakter <b>oczyszczający, terapeutyczny lub prewencyjny.</b><br><br>Zabiegi są odpowiednie dla osób z problemami skóry głowy, a także z wypadaniem, osłabieniem i przerzedzeniem włosów. Będą też świetnym rozwiązaniem dla osób, które chcą świadomie zadbać o skórę głowy i włosy.<br><br>Ze względu na zróżnicowanie problemów trychologicznych <b>rodzaj zabiegu i preparaty są dopasowywane do indywidualnych potrzeb klienta.</b>",
       sections: {
         recommended: {
           title: 'Zabiegi trychologiczne polecane są w przypadku:',
@@ -203,16 +218,16 @@ export default {
             point5: 'złagodzenie podrażnień i stanów zapalnych',
             point6: 'poprawa komfortu skóry głowy',
             point7: 'stworzenie optymalnych warunków do wzrostu zdrowych włosów',
+            point8: 'wzmocnienie włosów',
+            point9: 'zagęszczenie włosów',
           },
         },
         keyInfo: {
           title: 'Najważniejsze informacje:',
           list: {
-            point1: 'zabiegi są bezinwazyjne i bezbolesne',
-            point2: 'odpowiednie o każdej porze roku',
-            point3: 'nie wymagają rekonwalescencji',
-            point4: 'bezpieczne również dla kobiet w ciąży i karmiących piersią',
-            point5: 'indywidualne przeciwwskazania są zawsze wykluczane',
+            point1: 'odpowiednie o każdej porze roku',
+            point2: 'nie wymagają rekonwalescencji',
+            point3: 'indywidualne przeciwwskazania są zawsze wykluczane',
           },
         },
       },
@@ -300,7 +315,7 @@ export default {
     data: {
       title: 'Profesjonalna pomoc – bez względu na lokalizację',
       subtitle: 'KONSULTACJA TRYCHOLOGICZNA ONLINE',
-      description: "Konsultacja trychologiczna online powstała jako odpowiedź na realne potrzeby rynku oraz pacjentów, którzy nie zawsze mają możliwość osobistej wizyty w gabinecie.<br><br> Problemy skóry głowy i włosów dotyczą wielu osób — niezależnie od miejsca zamieszkania. Dzięki formule online <b>nie ograniczamy się do jednej lokalizacji</b>, oferując profesjonalne wsparcie trychologiczne również tym, którzy mieszkają daleko, przebywają za granicą lub cenią wygodę konsultacji z domu. <br><br> Podczas konsultacji online przeprowadzany jest szczegółowy wywiad trychologiczny, analiza zgłoszonych objawów oraz dokumentacji zdjęciowej. Pozwala to dokładnie przyjrzeć się problemowi i zaplanować dalsze postępowanie.<br><br> Konsultacja online umożliwia:",
+      description: "Konsultacja trychologiczna online powstała jako odpowiedź na realne potrzeby rynku oraz klientów, którzy nie zawsze mają możliwość osobistej wizyty w gabinecie.<br><br> Problemy skóry głowy i włosów dotyczą wielu osób — niezależnie od miejsca zamieszkania. Dzięki formule online <b>nie ograniczamy się do jednej lokalizacji</b>, oferując profesjonalne wsparcie trychologiczne również tym, którzy mieszkają daleko, przebywają za granicą lub cenią wygodę konsultacji z domu. <br><br> Podczas konsultacji online przeprowadzany jest szczegółowy wywiad trychologiczny, analiza zgłoszonych objawów oraz dokumentacji zdjęciowej. Pozwala to dokładnie przyjrzeć się problemowi i zaplanować dalsze postępowanie.<br><br> Konsultacja online umożliwia:",
       list: {
         point1: 'omówienie problemów skóry głowy i włosów bez konieczności dojazdu',
         point2: 'analizę objawów',
@@ -308,7 +323,7 @@ export default {
         point4: 'dobór indywidualnej pielęgnacji domowej i preparatów trychologicznych',
         point5: 'ustalenie planu terapii oraz kolejnych kroków',
       },
-      descriptionCd: "Choć konsultacja online nie zastępuje badania trichoskopowego, w wielu przypadkach stanowi skuteczny i <b>w pełni wystarczający pierwszy etap pracy trychologicznej</b> — szczególnie przy problemach przewlekłych, pielęgnacyjnych lub jako kontynuacja terapii.<br><br> Każdy klient po konsultacji otrzymuje indywidualny plan zaleceń, dopasowany do potrzeb skóry głowy, stylu życia oraz możliwości pielęgnacyjnych.<br><br> Konsultacje online to połączenie nowoczesnej formy kontaktu z rzetelną wiedzą trychologiczną — dostępnej bez barier geograficznych, w komfortowej i bezpiecznej formule.",
+      descriptionCd: "Choć konsultacja online nie zastępuje badania trichoskopowego, w wielu przypadkach stanowi skuteczny <b>pierwszy etap pracy trychologicznej</b> — szczególnie przy problemach pielęgnacyjnych lub jako kontynuacja terapii.<br><br> Przed każdą konsultacją online klient otrzymuje e-mail z dokumentacją, którą należy uzupełnić przed wizytą — tak, abyśmy jak najlepiej wykorzystali czas spotkania.<br><br> Każdy klient po konsultacji otrzymuje indywidualny plan zaleceń, dopasowany do potrzeb skóry głowy, stylu życia oraz możliwości pielęgnacyjnych.<br><br> Konsultacje online to połączenie nowoczesnej formy kontaktu z rzetelną wiedzą trychologiczną — dostępnej bez barier geograficznych, w komfortowej i bezpiecznej formule.",
     },
     faq: {
       q1: 'Czy konsultacja online zastępuje wizytę w gabinecie?',
@@ -328,6 +343,12 @@ export default {
 
   // Head Spa Page
   headSpa: {
+    training: {
+      tagline: 'Dla profesjonalistów',
+      title: 'Prowadzę szkolenie Head Spa',
+      text: 'Chcesz wykonywać Head Spa u siebie? Zobacz szczegóły kursu w moim gabinecie.',
+      more: 'Zobacz szkolenie',
+    },
     title: 'Head SPA Kraków – trychologiczny rytuał | Hair & Hair',
     h1: 'Head SPA',
     subtitle: 'Umów się na konsultację trychologiczną',
@@ -339,15 +360,20 @@ export default {
     },
     imageAlt: 'Zabieg Head SPA w gabinecie Hair & Hair',
     data: {
-      title: 'HEAD SPA',
+      title: 'Head Spa Kraków – rytuał pielęgnacji skóry głowy i włosów',
       subtitle: 'Trychologiczne',
-      description: "<b>Head Spa</b> to wyjątkowy rytuał pielęgnacyjny skóry głowy i włosów, który łączy w sobie <b>relaksujące techniki spa z profesjonalną wiedzą trychologiczną</b>. <br><br> W przeciwieństwie do klasycznych zabiegów pielęgnacyjnych, Head Spa w moim gabinecie nie jest wyłącznie masażem ani zabiegiem kosmetycznym — to <b>świadoma terapia skóry głowy</b>, oparta na indywidualnych potrzebach klienta. <br><br> Podczas zabiegu wykorzystywane są starannie dobrane preparaty trychologiczne oraz techniki, które:",
+      description: "<b>Head Spa w HAIR&HAIR</b> to coś więcej niż relaksujący masaż głowy. To <b>autorski rytuał pielęgnacyjny</b>, w którym łączę odprężające techniki spa z wiedzą trychologiczną i indywidualnym podejściem do potrzeb skóry głowy oraz włosów.<br><br>Każdy zabieg rozpoczynam od poznania potrzeb skóry głowy i oceny jej aktualnej kondycji. Na tej podstawie dobieram odpowiednie preparaty, techniki manualne i etapy rytuału. Dzięki temu Head Spa nie jest przypadkowym zestawem czynności, ale <b>świadomie zaplanowanym doświadczeniem pielęgnacyjnym</b>.",
+      listTitle: 'Co obejmuje rytuał Head Spa?',
+      listIntro: 'W zależności od wybranego wariantu zabieg może obejmować:',
       list: {
-        point1: 'oczyszczają skórę głowy,',
-        point2: 'wspierają wzrost włosów,',
-        point3: 'poprawiają mikrokrążenie,',
-        point4: 'redukują napięcie i stres.',
+        point1: 'dokładne oczyszczanie skóry głowy z nadmiaru sebum i zanieczyszczeń,',
+        point2: 'indywidualnie dobrane preparaty pielęgnacyjne,',
+        point3: 'techniki manualne i masaż skóry głowy,',
+        point4: 'pielęgnację włosów dopasowaną do ich potrzeb,',
+        point5: 'relaksujące etapy z wykorzystaniem urządzeń i akcesoriów Head Spa.',
       },
+      whyTitle: 'Dlaczego Head Spa w HAIR&HAIR?',
+      why: "W mojej pracy łączę doświadczenie trychologiczne z zamiłowaniem do rytuałów pielęgnacyjnych. Nie traktuję skóry głowy wyłącznie jako miejsca, na którym rosną włosy – to obszar wymagający tak samo świadomej i odpowiednio dobranej pielęgnacji jak skóra twarzy.<br><br>Dlatego każdy rytuał dobieram indywidualnie, uwzględniając potrzeby skóry głowy, kondycję włosów i oczekiwania osoby korzystającej z zabiegu.<br><br><b>Head Spa to czas dla Twojej skóry głowy, włosów i Ciebie.</b> Połączenie świadomej pielęgnacji, odprężenia i chwili, w której możesz zwolnić.",
     },
     faq: {
       q1: 'Czym różni się Head SPA od klasycznego masażu?',
@@ -386,8 +412,9 @@ export default {
 
   // Sklep (src/_data/shop.js)
   shop: {
-    title: 'Sklep – materiały, vouchery, szkolenia | Hair & Hair',
-    description: 'Sklep gabinetu trychologicznego Hair & Hair: poradniki PDF, vouchery prezentowe na konsultacje i zabiegi oraz szkolenia z trychologii.',
+    // gdy wrócą Materiały (shop.js) – dopisać je z powrotem do title/description
+    title: 'Sklep – vouchery i szkolenia | Hair & Hair',
+    description: 'Sklep gabinetu trychologicznego Hair & Hair: vouchery prezentowe na konsultacje, zabiegi i Head Spa oraz szkolenia z trychologii.',
     h1: 'Sklep',
     tagline: 'Sklep Hair & Hair',
     heading: 'Co możesz u mnie kupić',
@@ -395,23 +422,25 @@ export default {
     tiles: {
       materials: 'Poradniki PDF z wiedzą trychologa – płacisz online i od razu pobierasz plik.',
       vouchers: 'Prezent dla bliskiej osoby: voucher na konsultację, zabieg, Head SPA albo dowolną kwotę.',
-      trainings: 'Szkolenia z trychologii dla kosmetologów, fryzjerów i osób, które chcą rozwijać się w tej dziedzinie.',
+      trainings: 'Kurs Head Spa w ujęciu trychologicznym – 2 dni praktyki w grupie maksymalnie 2 osób, z certyfikatem.',
     },
     vouchers: {
       title: 'Voucher prezentowy – trycholog, Head SPA Kraków | Hair & Hair',
       description: 'Voucher prezentowy na konsultację trychologiczną, zabieg lub Head SPA w Krakowie. Kup online lub zamów mailem.',
       howTitle: 'Jak kupić voucher?',
-      step1: 'Skomponuj voucher w kreatorze poniżej: wybierz usługi albo dowolną kwotę, dopisz dla kogo i dedykację, wybierz formę (PDF, odbiór w gabinecie lub Paczkomat).',
-      step2: 'Kliknij „Zamów i zapłać” – zapłacisz bezpiecznie BLIK-iem, kartą lub przelewem.',
+      step1: 'Stwórz własny voucher w kreatorze poniżej: wybierz usługi albo dowolną kwotę, dopisz dla kogo i dedykację, wybierz formę (PDF, odbiór w gabinecie lub Paczkomat).',
+      step2: 'Kliknij „Zamów i zapłać” – zapłacisz bezpiecznie BLIK-iem, kartą, Apple Pay lub Google Pay.',
       step3: 'Po zaksięgowaniu płatności dostaniesz automatycznie e-mail z unikalnym numerem vouchera i linkiem do pobrania PDF – gotowego do wydruku lub przesłania dalej.',
+      // Bez serwera płatności (shop.vouchers.api puste) zamówienie idzie e-mailem – te teksty zastępują step2/step3.
+      step2Email: 'Kliknij „Zamów voucher” – otworzy się e-mail z gotowym zamówieniem. Wyślij go, a odpiszemy z danymi do przelewu.',
+      step3Email: 'Po zaksięgowaniu wpłaty wyślemy voucher z unikalnym numerem: PDF e-mailem, do odbioru w gabinecie albo Paczkomatem.',
       step4: 'Osoba obdarowana umawia wizytę przez Booksy lub telefonicznie, podając numer vouchera.',
       info: 'Voucher jest ważny {months} od daty wystawienia i można go wykorzystać w gabinecie Hair & Hair w Krakowie.',
       builder: {
         tagline: 'Kreator vouchera',
-        title: 'Skomponuj swój voucher',
+        title: 'Stwórz własny voucher',
         modeItems: 'Na usługi',
         modeAmount: 'Na kwotę',
-        qty: 'Liczba',
         amount: 'Inna kwota (min. {min} zł)',
         to: 'Dla kogo (opcjonalnie)',
         toHint: 'np. Ani',
@@ -424,6 +453,7 @@ export default {
         errorEmpty: 'Wybierz co najmniej jedną usługę.',
         errorAmount: 'Minimalna kwota vouchera to {min} zł.',
         order: 'Zamów i zapłać',
+        orderEmail: 'Zamów voucher',
         redirecting: 'Przechodzę do płatności…',
         errorPay: 'Nie udało się rozpocząć płatności. Spróbuj ponownie za chwilę albo napisz do nas.',
         step1: 'Rodzaj vouchera',
@@ -433,8 +463,8 @@ export default {
         step2Amount: 'Wybierz kwotę',
         step3: 'Personalizacja',
         add: 'Dodaj',
-        less: 'Mniej',
-        more: 'Więcej',
+        added: 'Dodano',
+        remove: 'Usuń',
         fromHint: 'np. Kasi',
         messageHint: 'np. Wszystkiego najlepszego! Zadbaj o siebie.',
         yourVoucher: 'Twój voucher',
@@ -453,18 +483,41 @@ export default {
         lockerSearch: 'Szukaj',
         lockerNone: 'Nie znaleziono paczkomatu – sprawdź kod pocztowy lub kod paczkomatu.',
         lockerFail: 'Nie udało się połączyć z InPost – spróbuj ponownie za chwilę.',
-        phone: 'Telefon odbiorcy paczki',
+        recipientIntro: 'Dane odbiorcy paczki – wymaga ich InPost. Paczkę może odebrać kupujący albo od razu osoba obdarowana.',
+        recipientName: 'Imię i nazwisko odbiorcy',
+        recipientNameHint: 'np. Anna Kowalska',
+        recipientEmail: 'E-mail odbiorcy',
+        recipientEmailHint: 'np. anna@example.com',
+        phone: 'Telefon odbiorcy',
         phoneHint: 'np. 600 100 200',
-        phoneHelp: 'Na ten numer InPost wyśle kod odbioru.',
+        phoneHelp: 'Na ten numer i e-mail InPost wyśle kod odbioru.',
         errorLocker: 'Wybierz paczkomat, do którego wyślemy voucher.',
+        errorRecipientName: 'Podaj imię i nazwisko odbiorcy paczki.',
+        errorRecipientEmail: 'Podaj poprawny adres e-mail odbiorcy paczki.',
         errorPhone: 'Podaj numer telefonu komórkowego (9 cyfr) – InPost wyśle na niego kod odbioru.',
       },
     },
     trainings: {
-      title: 'Szkolenia z trychologii Kraków | Hair & Hair',
-      description: 'Szkolenia z trychologii i trichoskopii w Krakowie prowadzone przez trycholog i wykładowczynię akademicką. Terminy, program i zapisy.',
-      h1: 'Szkolenia z trychologii',
-      intro: 'Dzielę się wiedzą i doświadczeniem z pracy w gabinecie oraz z uczelni. Szkolenia prowadzę w małych grupach, z dużą ilością praktyki.',
+      title: 'Szkolenie Head Spa Kraków – kurs z trycholog | Hair & Hair',
+      description: 'Kurs Head Spa w ujęciu trychologicznym w Krakowie: 2 dni praktyki, maksymalnie 2 osoby, certyfikat. Prowadzi trycholog Natalia Kuklińska. Terminy i zapisy.',
+      h1: 'Szkolenie Head Spa',
+      leadTagline: 'Twoja instruktorka',
+      leadName: 'Natalia Kuklińska',
+      leadRole: 'Trycholog, kosmetolog, edukatorka i instruktorka Head Spa',
+      leadImageAlt: 'Natalia Kuklińska – trycholog i instruktorka Head Spa',
+      // Tekst od Natalii (2026-12-09)
+      leadText1: 'Od lat pracuję z problemami skóry głowy i włosów, prowadzę własny gabinet trychologiczny HAIR&HAIR i dzielę się wiedzą z osobami, które chcą rozwijać swoje umiejętności w branży beauty.',
+      leadText2: 'W mojej pracy łączę praktykę trychologiczną z podejściem do pielęgnacji i rytuałów Head Spa. Wierzę, że dobry zabieg to nie tylko znajomość technik manualnych i obsługi urządzeń, ale przede wszystkim zrozumienie potrzeb skóry głowy, świadomy dobór preparatów i umiejętność dopasowania przebiegu rytuału do konkretnego klienta.',
+      leadText3: 'Podczas szkolenia nie uczę odtwarzania jednego schematu. Uczę świadomej pracy.',
+      leadText4: 'Zależy mi, aby uczestnicy nie tylko poznali techniki Head Spa, ale również rozumieli, dlaczego wykonują poszczególne etapy zabiegu i potrafili wykorzystać zdobytą wiedzę w swojej codziennej pracy.',
+      orgTitle: 'Organizacja szkolenia',
+      orgText1: 'Szkolenie odbywa się w gabinecie HAIR&HAIR w Krakowie, w kameralnej grupie, z naciskiem na praktykę i indywidualną pracę z uczestnikiem.',
+      orgText2: 'Zapisy i płatności prowadzi <a href="https://manualni.com/?utm_source=hairandhair.pl&amp;utm_medium=referral" target="_blank" rel="noopener">Akademia Manualni</a>, wpisana do Bazy Usług Rozwojowych.',
+      point1: '2 dni intensywnej nauki i 16 godzin praktyki',
+      point2: 'Maksymalnie 2 osoby w grupie',
+      point3: 'Certyfikat ukończenia szkolenia i 39 punktów edukacyjnych',
+      point4: 'Możliwość uzyskania dofinansowania z BUR',
+      leadCta: 'Zobacz program szkolenia i sprawdź dostępne terminy',
       tagline: 'Szkolenie',
       date: 'Termin',
       place: 'Miejsce',
@@ -472,11 +525,11 @@ export default {
       price: 'Cena',
       audience: 'Dla kogo:',
       program: 'Program',
-      buy: 'Zapisz się i zapłać',
+      buy: 'Wybierz termin i zapisz się',
       ask: 'Zapytaj o miejsce',
       emailSubject: 'Zapis na szkolenie',
       listTitle: 'Nie ma terminu dla Ciebie?',
-      listText: 'Napisz do mnie – dam znać, gdy pojawią się nowe terminy szkoleń.',
+      listText: 'Napisz do mnie – dam znać o nowych terminach i kolejnych szkoleniach.',
       listCta: 'Zapisz się na listę',
       listSubject: 'Lista zainteresowanych szkoleniami Hair & Hair',
     },
@@ -498,8 +551,9 @@ export default {
 
   vouchersThanks: {
     title: 'Dziękujemy za zamówienie!',
-    lead: 'Płatność została przyjęta. Na adres e-mail podany przy płatności wyślemy automatycznie numer vouchera i link do pobrania PDF.',
-    paper: 'Jeśli wybrano wersję papierową, w tym samym mailu znajdziesz informacje o odbiorze w gabinecie lub wysyłce do Paczkomatu.',
+    heading: 'Płatność przyjęta',
+    lead: 'W ciągu kilku minut wyślemy na adres e-mail podany przy płatności numer vouchera i link do pobrania PDF.',
+    paper: 'Wybrana wersja papierowa? W tym samym mailu znajdziesz informacje o odbiorze w gabinecie lub wysyłce do Paczkomatu.',
     help: 'Nie widzisz maila? Sprawdź folder Spam lub Oferty albo napisz do nas:',
     back: 'Wróć do strony głównej',
   },
@@ -512,9 +566,17 @@ export default {
     help: 'Problem z pobraniem? Napisz do nas:',
   },
 
+  privacy: {
+    title: 'Polityka prywatności i cookies | Hair & Hair',
+    description: 'Polityka prywatności i polityka cookies gabinetu Hair & Hair: kto przetwarza dane, w jakim celu, jak długo, jakie masz prawa i jakich plików cookies używa strona.',
+    breadcrumb: {
+      home: 'Strona główna',
+      current: 'Polityka prywatności',
+    },
+  },
   terms: {
     title: 'Regulamin sklepu | Hair & Hair',
-    description: 'Regulamin sprzedaży poradników PDF w gabinecie trychologicznym Hair & Hair.',
+    description: 'Regulamin sklepu Hair & Hair: zakup poradników PDF i voucherów podarunkowych, płatności, ważność voucherów, odstąpienie od umowy i reklamacje.',
     breadcrumb: {
       home: 'Strona główna',
       current: 'Regulamin',
@@ -553,6 +615,14 @@ export default {
       c: 'Head Spa BASIC',
       d: 'Head Spa MEN',
     },
+    hairShaft: {
+      title: 'Zabiegi pielęgnacyjne na łodygę włosa',
+      short: 'Pielęgnacja włosów',
+      a: 'Rekonstrukcja włosów BASIC',
+      b: 'Rekonstrukcja włosów PREMIUM',
+      c: 'Rekonstrukcja włosów + zabieg trychologiczny',
+      d: 'Botoks Spa',
+    },
     startingPacks: {
       title: 'Pakiety',
       subtitle: 'Pakiety startowe',
@@ -582,7 +652,16 @@ export default {
         option4: 'rozbudowany zabieg trychologiczny',
         option5: 'jasne rekomendacje na start',
       },
+      package4: {
+        name: 'Konsultacja z trichoskopią + Head Spa BASIC',
+        option1: 'wywiad + trichoskopia',
+        option2: 'analiza stanu skóry głowy i włosów',
+        option3: 'indywidualnie przygotowany TRICHOPLAN',
+        option4: 'rytuał Head Spa BASIC',
+        option5: 'jasne rekomendacje na start',
+      },
     },
+    variablePrice: 'cena zmienna',
     voucher: {
       subtitle: 'Voucher podarunkowy',
       title: 'Obdaruj bliskich wyjątkowym prezentem',
@@ -637,7 +716,7 @@ export default {
       text: 'Nazywam się <b>Natalia Kuklińska</b>. Jestem doświadczonym trychologiem, wykonującym swoją pracę z pasją. <br>Jestem absolwentką <b>Collegium Medicum Uniwersytetu Jagiellońskiego</b> w Krakowie, gdzie obroniłam pracę dyplomową z zakresu trychologii. <br><br>Od {years} lat prowadzę własną przestrzeń trychologiczną <b>HAIR & HAIR</b>, gdzie rozwiązuję problemy włosów i skóry głowy. <br><br>W <b>HAIR & HAIR</b> skupiam się na przyczynach problemów skóry głowy i włosów, łącząc precyzyjną diagnostykę z dopasowaną terapią i indywidualnym podejściem.',
       points: {
         lecturer: 'Wykładowca akademicki',
-        nursing: 'Studentka pielęgniarstwa',
+        headSpaEducator: 'Edukatorka Head Spa Trichology',
         collaboration: 'Współpraca z dermatologiem i innymi specjalistami',
       },
       button: 'Więcej',
@@ -645,10 +724,6 @@ export default {
     counter: {
       experience: 'Lat doświadczenia',
       experienceFew: 'Lata doświadczenia',
-      years: 'Lat w HAIR & HAIR',
-      yearsFew: 'Lata w HAIR & HAIR',
-      treatments: 'Zabiegów Head Spa',
-      consultations: 'Konsultacji',
     },
     process: {
       tagline: '3 kroki',
@@ -659,9 +734,9 @@ export default {
         imageAlt: 'Diagnostyka trychologiczna',
       },
       step2: {
-        title: 'Tworzę indywidualny plan terapii',
+        title: 'Tworzę indywidualny plan terapii trychologicznej',
         text: 'Spersonalizowana terapia dopasowana do Twoich potrzeb, stylu życia i realnych możliwości.',
-        imageAlt: 'Indywidualny plan terapii',
+        imageAlt: 'Indywidualny plan terapii trychologicznej',
       },
       step3: {
         title: 'Kontroluję efekty i wspieram Cię w procesie',

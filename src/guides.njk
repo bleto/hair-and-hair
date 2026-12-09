@@ -1,7 +1,7 @@
 ---
 # Sklep → dział „Materiały” (poradniki PDF, dane: src/_data/guides.js)
 pagination:
-  data: translations.locales
+  data: shop.materials.locales
   size: 1
   alias: locale
   addAllPagesToCollections: true
@@ -11,6 +11,8 @@ eleventyComputed:
   title: "{{ 'guides.title' | t(locale) }}"
   description: "{{ 'guides.description' | t(locale) }}"
 ---
+
+{% if not shop.materials.published %}{% set draftWhere = 'src/_data/shop.js (materials)' %}{% include "draft-banner.njk" %}{% endif %}
 
 <!--Page Header Start-->
 <section class="page-header">

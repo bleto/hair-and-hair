@@ -10,6 +10,7 @@
 // Z `paymentLink` oba sekrety są wymagane. Strona z podziękowaniem: /guides/thanks-<thankYouToken>/
 
 import { validateGuides, thankYouPages, guidePages, mergeSecrets } from '../../lib/guides.js';
+import shop from './shop.js';
 
 const publicItems = [
   {
@@ -44,4 +45,6 @@ const items = mergeSecrets(publicItems, process.env.GUIDES_SECRETS);
 validateGuides(items);
 
 // items/pages bez sekretów – trafiają do szablonów list i podstron
-export default { items: publicItems, pages: guidePages(items), thankYouPages: thankYouPages(items) };
+// Dział ukryty (shop.js → materials.published: false) = żadnych stron poradników w buildzie produkcyjnym.
+const on = shop.materials.visible;
+export default { items: publicItems, pages: on ? guidePages(items) : [], thankYouPages: on ? thankYouPages(items) : [] };

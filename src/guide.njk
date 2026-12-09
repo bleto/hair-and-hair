@@ -12,6 +12,8 @@ eleventyComputed:
   description: "{{ guide.description }}"
 ---
 
+{% if not shop.materials.published %}{% set draftWhere = 'src/_data/shop.js (materials)' %}{% include "draft-banner.njk" %}{% endif %}
+
 <!--Page Header Start-->
 <section class="page-header">
     <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">

@@ -1,0 +1,20 @@
+---
+# Stały adres do kodu QR „Zostaw opinię” (kartki przy kasie, SMS). Cel ustawia site.reviewUrl,
+# a dopóki jest pusty – wizytówka w Mapach Google, gdzie jest przycisk „Napisz opinię”.
+permalink: /opinia/
+eleventyExcludeFromCollections: true
+---
+{% set target = site.reviewUrl or ('https://maps.google.com/?cid=' + site.googleCid) %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0; url={{ target }}" />
+  <title>Opinia – Hair & Hair</title>
+</head>
+<body>
+  <p>Przekierowuję do Google… <a href="{{ target }}">Kliknij tutaj, jeśli nic się nie dzieje</a>.</p>
+</body>
+</html>

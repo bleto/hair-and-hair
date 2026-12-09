@@ -2,7 +2,7 @@
 //   POST /checkout        { code } z kreatora → voucher „pending” w D1 → sesja Stripe Checkout → { url }
 //   POST /stripe/webhook  po płatności: maile z linkiem do vouchera (klient, gabinet) → voucher „active”
 //   GET  /voucher?n=&t=   dane opłaconego vouchera dla strony, która generuje PDF w przeglądarce
-//   /admin                panel „Sprawdź voucher” (hasło ADMIN_PASSWORD)
+//   ADMIN_PATH            panel „Sprawdź voucher” – tajny adres (sekret ADMIN_PATH) + hasło ADMIN_PASSWORD
 // PDF powstaje w przeglądarce (src/assets/js/voucher-pdf.js), więc Worker mieści się w darmowym planie (10 ms CPU).
 
 import { parseOrder, voucherNumber, voucherToken, voucherLink, validUntil, checkoutParams } from './order.js';
@@ -10,6 +10,7 @@ import { createCheckoutSession, verifyStripeSignature, timingSafeEqual } from '.
 import { buyerEmail, clinicEmail, sendEmail } from './email.js';
 import { admin } from './admin.js';
 import { validMonths } from '../../lib/voucher-catalog.js';
+import { warsawDate } from '../../src/assets/js/voucher.js';
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', ...headers } });
@@ -63,7 +64,7 @@ async function voucherData(request, env) {
   const row = await env.DB.prepare('SELECT * FROM vouchers WHERE number = ?').bind(url.searchParams.get('n') || '').first();
   if (!row || row.status === 'pending' || !timingSafeEqual(row.token, url.searchParams.get('t') || '')) return json({ error: 'not found' }, 404, headers);
   const { locale, items, amount, to, from, message } = parseOrder(row.code);
-  const expired = row.status === 'active' && row.valid_until < new Date().toISOString().slice(0, 10);
+  const expired = row.status === 'active' && row.valid_until < warsawDate();
   return json(
     { number: row.number, validUntil: row.valid_until, value: row.value, status: expired ? 'expired' : row.status, order: { locale, items, amount, to, from, message } },
     200,
@@ -111,7 +112,10 @@ export default {
       if (pathname === '/checkout' && ['POST', 'OPTIONS'].includes(request.method)) return await checkout(request, env);
       if (pathname === '/stripe/webhook' && request.method === 'POST') return await webhook(request, env);
       if (pathname === '/voucher' && request.method === 'GET') return await voucherData(request, env);
-      if (pathname === '/admin' || pathname.startsWith('/admin/')) return await admin(request, env, sendVoucher);
+      // adres panelu jest tajny (sekret ADMIN_PATH, np. /panel-x7k2…) – bez niego panel jest wyłączony
+      // wyrozumiale: bez „/” na początku, ze spacją albo „/” na końcu – i tak zadziała
+      const adminPath = env.ADMIN_PATH && `/${env.ADMIN_PATH.trim().replace(/^\/+|\/+$/g, '')}`;
+      if (adminPath?.length > 8 && (pathname === adminPath || pathname.startsWith(adminPath + '/'))) return await admin(request, { ...env, ADMIN_PATH: adminPath }, sendVoucher);
       return new Response('Hair & Hair – vouchery', { status: 404 });
     } catch (err) {
       console.error(err);

@@ -40,64 +40,35 @@ eleventyComputed:
             <p class="section-title__text">{{ 'pricing.startingPacks.description' | t(locale) }}</p>
         </div>
         <div class="row">
-            <!--Pricing Plan Single Start-->
-            <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
+            {% for pk in services.packages %}
+            {% set n = loop.index %}
+            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                 <div class="pricing-plan__single">
                     <div class="pricing-plan__top">
                         <h3 class="pricing-plan__title">
-                            {{ 'pricing.startingPacks.package1.name' | t(locale) }}
+                            {{ pk.name | t(locale) }}
                         </h3>
                         <div class="pricing-plan__icon">
-                            <span class="icon-spa-candles"></span>
+                            <span class="{{ pk.icon }}"></span>
                         </div>
                     </div>
                     <div class="pricing-plan__bottom">
                         <p class="pricing-plan__per-day">
-                            <span class="pricing-plan__price pricing-plan__price--old">470 zł</span>
-                            <span class="pricing-plan__price">400 zł</span><br> 
-                            <span class="pricing-plan__time"><span class="fa fa-clock" aria-hidden="true"></span><span>120min</span></span>
+                            <span class="pricing-plan__price pricing-plan__price--old">{{ pk.oldPrice }}</span>
+                            <span class="pricing-plan__price">{{ pk.price }}</span><br>
+                            <span class="pricing-plan__time"><span class="fa fa-clock" aria-hidden="true"></span><span>{{ pk.duration }}</span></span>
                         </p>
                         <ul class="pricing-plan__points list-unstyled">
+                            {% for i in range(1, 6) %}
                             <li>
                                 <div class="icon">
                                     <span class="fa fa-check"></span>
                                 </div>
                                 <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package1.option1' | t(locale) }}</p>
+                                    <p>{{ ('pricing.startingPacks.package' + n + '.option' + i) | t(locale) }}</p>
                                 </div>
                             </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package1.option2' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package1.option3' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package1.option4' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package1.option5' | t(locale) }}</p>
-                                </div>
-                            </li>
+                            {% endfor %}
                         </ul>
                         <div class="pricing-plan__btn-box">
                             <a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}" class="pricing-plan__btn thm-btn">
@@ -107,143 +78,7 @@ eleventyComputed:
                     </div>
                 </div>
             </div>
-            <!--Pricing Plan Single End-->
-            <!--Pricing Plan Single Start-->
-            <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-                <div class="pricing-plan__single">
-                    <div class="pricing-plan__top">
-                        <h3 class="pricing-plan__title">
-                             {{ 'pricing.startingPacks.package2.name' | t(locale) }}
-                        </h3>
-                        <div class="pricing-plan__icon">
-                            <span class="icon-flower"></span>
-                        </div>
-                    </div>
-                    <div class="pricing-plan__bottom">
-                        <p class="pricing-plan__per-day">
-                            <span class="pricing-plan__price pricing-plan__price--old">470 zł</span>
-                            <span class="pricing-plan__price">400 zł</span><br>
-                            <span class="pricing-plan__time"><span class="fa fa-clock" aria-hidden="true"></span><span>120min</span></span>
-                        </p>
-                        <ul class="pricing-plan__points list-unstyled">
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package2.option1' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package2.option2' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package2.option3' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package2.option4' | t(locale) }}</p>
-                                </div>
-                            </li>
-                             <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package2.option5' | t(locale) }}</p>
-                                </div>
-                            </li>
-                        </ul>
-                        <div class="pricing-plan__btn-box">
-                            <a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}" class="pricing-plan__btn thm-btn">
-                                {{ 'pricing.startingPacks.cta' | t(locale) }}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--Pricing Plan Single End-->
-            <!--Pricing Plan Single Start-->
-            <div class="col-xl-4 col-lg-4 col-md-6 col-sm-12">
-                <div class="pricing-plan__single">
-                    <div class="pricing-plan__top">
-                        <h3 class="pricing-plan__title">
-                             {{ 'pricing.startingPacks.package3.name' | t(locale) }}
-                        </h3>
-                        <div class="pricing-plan__icon">
-                            <span class="icon-spa-1"></span>
-                        </div>
-                    </div>
-                    <div class="pricing-plan__bottom">
-                        <p class="pricing-plan__per-day">
-                            <span class="pricing-plan__price pricing-plan__price--old">570 zł</span>
-                            <span class="pricing-plan__price">500 zł</span><br>
-                            <span class="pricing-plan__time"><span class="fa fa-clock" aria-hidden="true"></span><span>120min</span></span>
-                        </p>
-                        <ul class="pricing-plan__points list-unstyled">
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package3.option1' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package3.option2' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package3.option3' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package3.option4' | t(locale) }}</p>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="icon">
-                                    <span class="fa fa-check"></span>
-                                </div>
-                                <div class="text">
-                                    <p>{{ 'pricing.startingPacks.package3.option5' | t(locale) }}</p>
-                                </div>
-                            </li>
-                        </ul>
-                        <div class="pricing-plan__btn-box">
-                            <a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}" class="pricing-plan__btn thm-btn">
-                                {{ 'pricing.startingPacks.cta' | t(locale) }}
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--Pricing Plan Single End-->
+            {% endfor %}
         </div>
     </div>
 </section>
@@ -301,7 +136,7 @@ eleventyComputed:
             <br>
             <div class="row">
                  <!--Services Two Single Start-->
-                <div class="col-xl-6 col-lg-6 offset-xl-3 offset-lg-3">
+                <div class="col-xl-6 col-lg-6">
                     <div class="services-two__single">
                         <h3 class="services-two__title">{{ 'pricing.headSPA.title' | t(locale) }}</h3>
                         <ul class="list-unstyled services-two__list">
@@ -313,6 +148,26 @@ eleventyComputed:
                                 </div>
                                 <div class="services-two__services-price">
                                     <h4>{{ it.price }}</h4>
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <!--Services Two Single End-->
+                <!--Services Two Single Start-->
+                <div class="col-xl-6 col-lg-6">
+                    <div class="services-two__single">
+                        <h3 class="services-two__title">{{ 'pricing.hairShaft.title' | t(locale) }}</h3>
+                        <ul class="list-unstyled services-two__list">
+                            {% for it in services.hairShaft %}
+                            <li>
+                                <div class="services-two__services-name">
+                                    <h3><a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}">{{ it.name | t(locale) }}</a></h3>
+                                    <p>{{ it.duration }}</p>
+                                </div>
+                                <div class="services-two__services-price">
+                                    <h4>{% if it.price == 'zmienna' %}{{ 'pricing.variablePrice' | t(locale) }}{% else %}{{ it.price }}{% endif %}</h4>
                                 </div>
                             </li>
                             {% endfor %}

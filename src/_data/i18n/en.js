@@ -27,7 +27,6 @@ export default {
     vouchers: 'Gift vouchers',
     trainings: 'Training',
     pricing: 'Pricing',
-    training: 'Training',
   },
 
   // Header
@@ -154,7 +153,7 @@ export default {
     data: {
       title: 'Trichological treatment – healthy scalp and strong hair',
       subtitle: 'Trichological',
-      description: "Trichological treatments are <b>non-invasive and safe procedures</b> aimed at improving scalp condition and supporting proper hair growth. Each treatment is selected individually, according to the current needs of the scalp and hair, and may be <b>cleansing, therapeutic, or preventive.</b><br><br>Treatments can be performed <b>without a prior consultation</b> and are suitable both for people with scalp problems and for those who want to act preventively and consciously take care of hair health.",
+      description: "Trichological treatments are <b>individually tailored therapies</b> aimed at improving scalp condition and supporting proper hair growth. Depending on the current needs of the scalp and hair, a treatment may be <b>cleansing, therapeutic, or preventive.</b><br><br>Treatments are suitable for people with scalp problems as well as hair loss, weakened and thinning hair. They are also a great choice for anyone who wants to take conscious care of their scalp and hair.<br><br>Because trichological problems vary so much, <b>the type of treatment and the products used are matched to each client's individual needs.</b>",
       sections: {
         recommended: {
           title: 'Trichological treatments are recommended for:',
@@ -181,16 +180,16 @@ export default {
             point5: 'soothing irritation and inflammation',
             point6: 'improved scalp comfort',
             point7: 'creating optimal conditions for healthy hair growth',
+            point8: 'stronger hair',
+            point9: 'thicker hair',
           },
         },
         keyInfo: {
           title: 'Key information:',
           list: {
-            point1: 'treatments are non-invasive and painless',
-            point2: 'suitable at any time of the year',
-            point3: 'no recovery time required',
-            point4: 'safe also for pregnant and breastfeeding women',
-            point5: 'individual contraindications are always excluded',
+            point1: 'suitable at any time of the year',
+            point2: 'no recovery time required',
+            point3: 'individual contraindications are always excluded',
           },
         },
       },
@@ -278,7 +277,7 @@ export default {
     data: {
       title: 'Professional help – regardless of location',
       subtitle: 'ONLINE TRICHOLOGICAL CONSULTATION',
-      description: "The online trichological consultation was created in response to real market needs and patients who do not always have the opportunity for a personal visit to the clinic.<br><br> Scalp and hair problems affect people regardless of their place of residence. Thanks to the online formula, we are <b>not limited to one location</b>, offering professional trichological support also to those who live far away, stay abroad, or appreciate the convenience of consultations from home. <br><br> During the online consultation, a detailed trichological interview is conducted, an analysis of reported symptoms and photographic documentation. This allows for a thorough examination of the problem and planning further actions.<br><br> The online consultation enables:",
+      description: "The online trichological consultation was created in response to real market needs and clients who do not always have the opportunity for a personal visit to the clinic.<br><br> Scalp and hair problems affect people regardless of their place of residence. Thanks to the online formula, we are <b>not limited to one location</b>, offering professional trichological support also to those who live far away, stay abroad, or appreciate the convenience of consultations from home. <br><br> During the online consultation, a detailed trichological interview is conducted, an analysis of reported symptoms and photographic documentation. This allows for a thorough examination of the problem and planning further actions.<br><br> The online consultation enables:",
       list: {
         point1: 'discussion of scalp and hair problems without the need to travel',
         point2: 'analysis of symptoms',
@@ -286,7 +285,7 @@ export default {
         point4: 'selection of individual home care and trichological preparations',
         point5: 'establishment of a therapy plan and next steps',
       },
-      descriptionCd: "Although the online consultation does not replace the trichoscopic examination, in many cases it constitutes an effective and <b>fully sufficient first stage of trichological work</b> — especially for chronic, care-related problems or as a continuation of therapy.<br><br> Each client receives an individual recommendation plan after the consultation, tailored to the needs of the scalp, lifestyle, and care possibilities.<br><br> Online consultations combine a modern form of contact with reliable trichological knowledge — available without geographical barriers, in a comfortable and safe format.",
+      descriptionCd: "Although the online consultation does not replace the trichoscopic examination, in many cases it constitutes an effective <b>first stage of trichological work</b> — especially for care-related problems or as a continuation of therapy.<br><br> Before every online consultation, the client receives an e-mail with documentation to complete before the appointment, so that we can make the most of our time together.<br><br> Each client receives an individual recommendation plan after the consultation, tailored to the needs of the scalp, lifestyle, and care possibilities.<br><br> Online consultations combine a modern form of contact with reliable trichological knowledge — available without geographical barriers, in a comfortable and safe format.",
     },
     faq: {
       q1: 'Does an online consultation replace an in-clinic visit?',
@@ -317,15 +316,20 @@ export default {
     },
     imageAlt: 'Head SPA treatment at Hair & Hair clinic',
     data: {
-      title: 'HEAD SPA ',
+      title: 'Head Spa Krakow – a scalp and hair care ritual',
       subtitle: 'Trichological',
-      description: "<b>Head Spa</b> is a unique care ritual for the scalp and hair that combines <b>relaxing spa techniques with professional trichological knowledge</b>. <br><br> Unlike classic care treatments, Head Spa in my clinic is not just a massage or a cosmetic treatment — it is a <b>conscious therapy of the scalp</b>, based on the individual needs of the client. <br><br> During the treatment, carefully selected trichological preparations and techniques are used, which:",
+      description: "<b>Head Spa at HAIR&HAIR</b> is more than a relaxing head massage. It is <b>my own signature care ritual</b>, combining soothing spa techniques with trichological knowledge and an individual approach to the needs of the scalp and hair.<br><br>I begin every treatment by getting to know the needs of the scalp and assessing its current condition. On that basis I choose the right products, manual techniques and stages of the ritual. This way Head Spa is not a random set of steps, but <b>a consciously planned care experience</b>.",
+      listTitle: 'What does the Head Spa ritual include?',
+      listIntro: 'Depending on the chosen option, the treatment may include:',
       list: {
-        point1: 'cleanse the scalp,',
-        point2: 'support hair growth,',
-        point3: 'improve microcirculation,',
-        point4: 'reduce tension and stress.',
+        point1: 'thorough cleansing of the scalp from excess sebum and impurities,',
+        point2: 'individually selected care products,',
+        point3: 'manual techniques and scalp massage,',
+        point4: 'hair care tailored to its needs,',
+        point5: 'relaxing stages using Head Spa devices and accessories.',
       },
+      whyTitle: 'Why Head Spa at HAIR&HAIR?',
+      why: "In my work I combine trichological experience with a love of care rituals. I don't see the scalp merely as the place where hair grows – it deserves the same conscious, well-chosen care as the skin of the face.<br><br>That is why I tailor every ritual individually, taking into account the needs of the scalp, the condition of the hair and the expectations of the person having the treatment.<br><br><b>Head Spa is time for your scalp, your hair and you.</b> A blend of mindful care, relaxation and a moment to slow down.",
     },
     faq: {
       q1: 'How is Head SPA different from a classic massage?',
@@ -364,8 +368,8 @@ export default {
 
   // Shop (src/_data/shop.js)
   shop: {
-    title: 'Shop – materials, gift vouchers, training | Hair & Hair',
-    description: 'Hair & Hair trichology clinic shop: PDF guides, gift vouchers for consultations and treatments, and trichology training.',
+    title: 'Shop – gift vouchers and training | Hair & Hair',
+    description: 'Hair & Hair trichology clinic shop: gift vouchers for consultations, treatments and Head Spa, and trichology training.',
     h1: 'Shop',
     tagline: 'Hair & Hair shop',
     heading: 'What you can buy',
@@ -380,8 +384,10 @@ export default {
       description: 'Gift voucher for a trichology consultation, treatment or Head SPA in Kraków. Buy online or order by email.',
       howTitle: 'How to buy a voucher?',
       step1: 'Put your voucher together in the builder below: choose services or any amount, add the recipient and a message, pick the format (PDF, collect at the clinic or parcel locker).',
-      step2: 'Click “Order and pay” – pay securely by BLIK, card or bank transfer.',
+      step2: 'Click “Order and pay” – pay securely by BLIK, card, Apple Pay or Google Pay.',
       step3: 'Once the payment is received, you automatically get an email with the unique voucher number and a link to download the PDF – ready to print or forward.',
+      step2Email: 'Click “Order voucher” – an email with your order will open. Send it and we will reply with bank transfer details.',
+      step3Email: 'Once the payment is received, we send the voucher with its unique number: a PDF by email, for pickup at the clinic or by InPost Paczkomat.',
       step4: 'The recipient books a visit via Booksy or by phone, giving the voucher number.',
       info: 'The voucher is valid for {months} from the date of issue and can be used at the Hair & Hair clinic in Kraków.',
       builder: {
@@ -389,7 +395,6 @@ export default {
         title: 'Create your voucher',
         modeItems: 'For services',
         modeAmount: 'For an amount',
-        qty: 'Quantity',
         amount: 'Other amount (min. {min} PLN)',
         to: 'For (optional)',
         toHint: 'e.g. Anna',
@@ -402,6 +407,7 @@ export default {
         errorEmpty: 'Choose at least one service.',
         errorAmount: 'The minimum voucher amount is {min} PLN.',
         order: 'Order and pay',
+        orderEmail: 'Order voucher',
         redirecting: 'Redirecting to payment…',
         errorPay: 'Could not start the payment. Please try again in a moment or contact us.',
         step1: 'Voucher type',
@@ -411,8 +417,8 @@ export default {
         step2Amount: 'Choose an amount',
         step3: 'Personalise',
         add: 'Add',
-        less: 'Fewer',
-        more: 'More',
+        added: 'Added',
+        remove: 'Remove',
         fromHint: 'e.g. Kate',
         messageHint: 'e.g. Happy birthday! Take care of yourself.',
         yourVoucher: 'Your voucher',
@@ -431,10 +437,17 @@ export default {
         lockerSearch: 'Search',
         lockerNone: 'No parcel locker found – check the postal code or locker code.',
         lockerFail: 'Could not reach InPost – please try again in a moment.',
+        recipientIntro: 'Parcel recipient details – required by InPost. The parcel can be collected by the buyer or straight away by the person receiving the gift.',
+        recipientName: 'Recipient’s full name',
+        recipientNameHint: 'e.g. Anna Kowalska',
+        recipientEmail: 'Recipient’s e-mail',
+        recipientEmailHint: 'e.g. anna@example.com',
         phone: 'Recipient’s phone number',
         phoneHint: 'e.g. 600 100 200',
-        phoneHelp: 'InPost will send the pickup code to this number.',
+        phoneHelp: 'InPost will send the pickup code to this number and e-mail.',
         errorLocker: 'Choose the parcel locker we should send the voucher to.',
+        errorRecipientName: 'Enter the parcel recipient’s first and last name.',
+        errorRecipientEmail: 'Enter a valid e-mail address for the parcel recipient.',
         errorPhone: 'Enter a Polish mobile number (9 digits) – InPost will send the pickup code to it.',
       },
     },
@@ -456,8 +469,9 @@ export default {
 
   vouchersThanks: {
     title: 'Thank you for your order!',
-    lead: 'Your payment has been received. We will automatically email the voucher number and a link to download the PDF to the address given at checkout.',
-    paper: 'If you chose a printed voucher, the same email explains how to collect it at the clinic or where it will be shipped.',
+    heading: 'Payment received',
+    lead: 'Within a few minutes we will email the voucher number and a link to download the PDF to the address given at checkout.',
+    paper: 'Chose a printed voucher? The same email explains how to collect it at the clinic or where it will be shipped.',
     help: 'No email? Check your spam folder or contact us:',
     back: 'Back to the home page',
   },
@@ -470,9 +484,17 @@ export default {
     help: 'Trouble downloading? Email us:',
   },
 
+  privacy: {
+    title: 'Privacy and cookie policy | Hair & Hair',
+    description: 'Privacy and cookie policy of the Hair & Hair clinic: who processes your data, why and for how long, your rights and the cookies used on the website.',
+    breadcrumb: {
+      home: 'Home',
+      current: 'Privacy Policy',
+    },
+  },
   terms: {
     title: 'Shop Terms | Hair & Hair',
-    description: 'Terms of sale for PDF guides from the Hair & Hair trichology clinic.',
+    description: 'Hair & Hair shop terms: buying PDF guides and gift vouchers, payments, voucher validity, withdrawal and complaints.',
     breadcrumb: {
       home: 'Home',
       current: 'Terms',
@@ -511,6 +533,14 @@ export default {
       c: 'Head Spa BASIC',
       d: 'Head Spa MEN',
     },
+    hairShaft: {
+      title: 'Hair shaft care treatments',
+      short: 'Hair care',
+      a: 'Hair reconstruction BASIC',
+      b: 'Hair reconstruction PREMIUM',
+      c: 'Hair reconstruction + trichology treatment',
+      d: 'Spa hair botox',
+    },
     startingPacks: {
       title: 'Packages',
       subtitle: 'Starter packages',
@@ -540,7 +570,16 @@ export default {
         option4: 'expanded trichological treatment',
         option5: 'clear recommendations to start',
       },
+      package4: {
+        name: 'Consultation with trichoscopy + Head Spa BASIC',
+        option1: 'interview + trichoscopy',
+        option2: 'scalp and hair condition analysis',
+        option3: 'individually prepared TRICHOPLAN',
+        option4: 'Head Spa BASIC ritual',
+        option5: 'clear recommendations to start',
+      },
     },
+    variablePrice: 'price varies',
     voucher: {
       subtitle: 'Gift Voucher',
       title: 'Give Your Loved Ones a Unique Gift',
@@ -593,16 +632,13 @@ export default {
       text: 'My name is <b>Natalia Kuklińska</b>. I am an experienced trichologist who performs my work with passion. <br>I am a graduate of the <b>Collegium Medicum of the Jagiellonian University</b> in Krakow, where I defended my diploma thesis in trichology. <br><br>For {years} years I have been running my own trichological space <b>HAIR & HAIR</b>, where I solve hair and scalp problems. <br><br>At <b>HAIR & HAIR</b>, I focus on the causes of scalp and hair problems, combining precise diagnostics with tailored therapy and an individual approach.',
       points: {
         lecturer: 'Academic lecturer',
-        nursing: 'Nursing student',
+        headSpaEducator: 'Head Spa Trichology educator',
         collaboration: 'Cooperation with dermatologist and other specialists',
       },
       button: 'More',
     },
     counter: {
       experience: 'Years of experience',
-      years: 'Years in HAIR & HAIR',
-      treatments: 'Head Spa Treatments',
-      consultations: 'Consultations',
     },
     process: {
       tagline: '3 steps',
@@ -613,9 +649,9 @@ export default {
         imageAlt: 'Trichology diagnosis',
       },
       step2: {
-        title: 'I create an individual therapy plan',
+        title: 'I create an individual trichological therapy plan',
         text: 'Personalized therapy tailored to your needs, lifestyle and real possibilities.',
-        imageAlt: 'Individual therapy plan',
+        imageAlt: 'Individual trichological therapy plan',
       },
       step3: {
         title: 'I monitor effects and support you in the process',

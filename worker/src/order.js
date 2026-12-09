@@ -62,7 +62,7 @@ export function checkoutParams(order, { number, siteUrl }) {
   const item = (i, name, description, zl) => {
     p.set(`line_items[${i}][quantity]`, '1');
     p.set(`line_items[${i}][price_data][currency]`, 'pln');
-    p.set(`line_items[${i}][price_data][unit_amount]`, String(zl * 100));
+    p.set(`line_items[${i}][price_data][unit_amount]`, String(Math.round(zl * 100))); // 16.99 * 100 = 1698.9999…
     p.set(`line_items[${i}][price_data][product_data][name]`, name);
     if (description) p.set(`line_items[${i}][price_data][product_data][description]`, description.slice(0, 500));
   };

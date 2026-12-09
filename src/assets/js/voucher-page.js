@@ -12,11 +12,11 @@ const loadScript = (src) =>
 const bytes = async (url) => new Uint8Array(await (await fetch(url)).arrayBuffer());
 
 // pdf-lib + fontkit (ok. 1,3 MB) i czcionki ładujemy dopiero po kliknięciu „Pobierz PDF”
-async function pdfDeps(catalog, background) {
+async function pdfDeps(catalog, backgroundName) {
   await Promise.all(['/assets/vendors/pdf-lib/pdf-lib.min.js', '/assets/vendors/pdf-lib/fontkit.umd.min.js'].map(loadScript));
   const f = '/assets/fonts/voucher/';
   const [regular, bold, serif, italic, background] = await Promise.all(
-    [`${f}Manrope-Regular.ttf`, `${f}Manrope-Bold.ttf`, `${f}LibreBaskerville-Regular.ttf`, `${f}LibreBaskerville-Italic.ttf`, `/assets/images/vouchers/${background}.jpg`].map(bytes)
+    [`${f}Manrope-Regular.ttf`, `${f}Manrope-Bold.ttf`, `${f}LibreBaskerville-Regular.ttf`, `${f}LibreBaskerville-Italic.ttf`, `/assets/images/vouchers/${backgroundName}.jpg`].map(bytes)
   );
   const { PDFDocument, rgb, setCharacterSpacing } = window.PDFLib;
   return { PDFDocument, rgb, setCharacterSpacing, fontkit: window.fontkit, regular, bold, serif, italic, background, catalog };
@@ -43,7 +43,9 @@ export async function initVoucherPage(root) {
   }
 
   const order = { ...data.order, value: data.value };
-  state(data.status === 'active' ? 'ready' : 'inactive', data.status === 'active' ? '' : msg.dataset[data.status] || '');
+  // wykorzystany / po terminie: sam komunikat, bez podglądu i PDF
+  if (data.status !== 'active') return state('inactive', msg.dataset[data.status] || msg.dataset.fail);
+  state('ready');
   const issue = { number: data.number, validUntil: data.validUntil };
   renderVoucher(root.querySelector('.voucher'), order, catalog, issue);
 

@@ -1,0 +1,80 @@
+---
+pagination:
+  data: articles.items
+  size: 1
+  alias: article
+  addAllPagesToCollections: true
+permalink: "/artykuly/{{ article.slug }}/"
+layout: layout.njk
+plOnly: true
+eleventyComputed:
+  title: "{{ article.title }}"
+  description: "{{ article.description }}"
+---
+
+{% if not article.published %}{% set draftWhere = 'src/_data/articles.js (po sprawdzeniu przez trycholog)' %}{% include "draft-banner.njk" %}{% endif %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url({{ article.bg }});"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="/">{{ 'problems.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li><a href="/artykuly/">{{ 'articles.breadcrumb' | t(locale) }}</a></li>
+            </ul>
+            <h1 style="color: #fff">{{ article.name }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ article.name | dump | safe }},
+  "description": {{ article.description | dump | safe }},
+  "url": "{{ site.siteUrl }}{{ page.url }}",
+  "datePublished": "{{ article.date }}",
+  "inLanguage": "pl",
+  "image": "{{ site.siteUrl }}{{ article.bg }}",
+  "author": { "@id": "{{ site.siteUrl }}/#natalia" },
+  "publisher": { "@id": "{{ site.siteUrl }}#organization" },
+  "citation": [{% for s in article.sources %}{{ s.url | dump | safe }}{% if not loop.last %}, {% endif %}{% endfor %}]
+}
+</script>
+
+<section class="client-issues problem-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+                <p class="problem-page__lead">{{ article.lead }}</p>
+                {% for s in article.sections %}
+                {% set i = loop.index0 %}
+                <h2 class="problem-page__heading">{{ s.h }}</h2>
+                <div class="problem-page__text">{{ s.html | safe }}</div>
+                {% for ig in article.infographics %}{% if ig.after == i %}{% include "article-infographic.njk" %}{% endif %}{% endfor %}
+                {% endfor %}
+
+                <div class="article-author">
+                    <img src="/assets/images/resources/natalia_3.webp" alt="Natalia Kuklińska" loading="lazy">
+                    <p><span>{{ 'articles.author' | t(locale) }}</span><br><a href="/#o-mnie"><b>Natalia Kuklińska</b></a>, {{ 'articles.authorRole' | t(locale) }}</p>
+                </div>
+
+                {% if article.sources.length %}
+                <h2 class="problem-page__heading">{{ 'articles.sources' | t(locale) }}</h2>
+                <ol class="problem-page__text article-sources">
+                    {% for s in article.sources %}<li><a href="{{ s.url }}" rel="noopener">{{ s.label }}</a></li>{% endfor %}
+                </ol>
+                {% endif %}
+
+                {% set priceItems = [services.consultations[0], services.consultations[2]] %}
+                {% include "price-box.njk" %}
+
+                <p class="problem-page__note">{{ 'problems.disclaimer' | t(locale) }}</p>
+            </div>
+        </div>
+    </div>
+</section>

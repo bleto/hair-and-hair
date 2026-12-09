@@ -7,7 +7,7 @@
 import { parseBooksyRating, parseGoogleEmbedRating } from '../../lib/reviews.js';
 import site from './site.js';
 
-const GOOGLE_CID = '14974353597104021963';
+const GOOGLE_CID = site.googleCid;
 
 async function fetchRating(name, url, parse) {
   try {
@@ -23,8 +23,7 @@ async function fetchRating(name, url, parse) {
 }
 
 export default async function () {
-  const booksyUrl =
-    'https://booksy.com/pl-pl/96326_hair-hair-gabinet-trychologiczny_salon-kosmetyczny_8820_krakow';
+  const booksyUrl = site.links.booksy;
 
   const [booksy, google] = await Promise.all([
     fetchRating('Booksy', booksyUrl, parseBooksyRating),

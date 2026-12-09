@@ -22,25 +22,26 @@ test('link do PDF: losowy klucz 128 bit po #, strona w języku zamówienia', () 
 test('ważność: N miesięcy od dnia płatności', () => {
   assert.equal(validUntil(new Date('2026-12-07T15:00:00Z'), 6), '2027-06-07');
   assert.equal(validUntil(new Date('2026-08-31T10:00:00Z'), 6), '2027-02-28'); // koniec miesiąca
+  assert.equal(validUntil(new Date('2026-12-07T23:30:00Z'), 6), '2027-06-08'); // 00:30 w Polsce = już 8 grudnia
 });
 
 test('zamówienie z przeglądarki: cena liczona na serwerze, śmieci odrzucone', () => {
-  const o = parseOrder(encode({ locale: 'pl', items: { t0: 2 }, delivery: 'locker', locker: 'KRA01M', phone: '+48600100200' }));
-  assert.equal(o.value, 440);
-  assert.equal(o.paid, 455);
+  const o = parseOrder(encode({ locale: 'pl', items: { t0: 1 }, delivery: 'locker', locker: 'KRA01M', recipientName: 'Anna Kowalska', recipientEmail: 'anna@example.com', phone: '+48600100200' }));
+  assert.equal(o.value, 220);
+  assert.equal(o.paid, 236.99);
   assert.equal(parseOrder(encode({ items: { c1: 1 } })), null); // konsultacja kontrolna – nie na voucher
   assert.equal(parseOrder(encode({ amount: 10 })), null);
   assert.equal(parseOrder('śmieci'), null);
 });
 
 test('sesja Stripe: pozycje w groszach, wysyłka osobno, adresy zależne od języka', () => {
-  const o = parseOrder(encode({ locale: 'en', items: { t0: 1 }, delivery: 'locker', locker: 'KRA01M', phone: '+48600100200' }));
+  const o = parseOrder(encode({ locale: 'en', items: { t0: 1 }, delivery: 'locker', locker: 'KRA01M', recipientName: 'Anna Kowalska', recipientEmail: 'anna@example.com', phone: '+48600100200' }));
   const p = checkoutParams(o, { number: 'HH-AAAA-BBBB', siteUrl: 'https://hairandhair.pl' });
   assert.equal(p.get('mode'), 'payment');
   assert.equal(p.get('locale'), 'en');
   assert.equal(p.get('line_items[0][price_data][currency]'), 'pln');
   assert.equal(p.get('line_items[0][price_data][unit_amount]'), '22000');
-  assert.equal(p.get('line_items[1][price_data][unit_amount]'), '1500');
+  assert.equal(p.get('line_items[1][price_data][unit_amount]'), '1699'); // 16,99 zł – zaokrąglone do grosza
   assert.equal(p.get('metadata[number]'), 'HH-AAAA-BBBB');
   assert.equal(p.get('client_reference_id'), 'HH-AAAA-BBBB');
   assert.equal(p.get('consent_collection[terms_of_service]'), 'required');

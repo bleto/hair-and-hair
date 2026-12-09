@@ -46,7 +46,7 @@
             <li class="{% if (page.url == '/' and locale == 'pl') or (page.url == '/en/' and locale == 'en') %}current{% endif %}">
               <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}" data-route="home">{{ 'nav.home' | t(locale) }}</a>
             </li>
-            <li class="dropdown {% if '/problemy/' in page.url or '/consultations' in page.url or '/en/consultations' in page.url or '/treatments' in page.url or '/en/treatments' in page.url or '/consultations-online' in page.url or '/en/consultations-online' in page.url %}current{% endif %}">
+            <li class="dropdown {% if '/problemy/' in page.url or '/artykuly/' in page.url or '/consultations' in page.url or '/en/consultations' in page.url or '/treatments' in page.url or '/en/treatments' in page.url or '/consultations-online' in page.url or '/en/consultations-online' in page.url %}current{% endif %}">
               <a href="#">{{ 'nav.trichology' | t(locale) }}</a>
               <ul>
                 <li class="{% if page.url == '/consultations/' or page.url == '/en/consultations/' %}current{% endif %}">
@@ -63,6 +63,11 @@
                   <a href="/problemy/">{{ 'nav.problems' | t(locale) }}</a>
                 </li>
                 {% endif %}
+                {% if locale == 'pl' and articles.items.length %}
+                <li class="{% if '/artykuly/' in page.url %}current{% endif %}">
+                  <a href="/artykuly/">{{ 'articles.h1' | t(locale) }}</a>
+                </li>
+                {% endif %}
               </ul>
             </li>
             <li class="{% if page.url == '/head-spa/' or page.url == '/en/head-spa/' %}current{% endif %}">
@@ -72,9 +77,11 @@
             <li class="dropdown {% if '/shop/' in page.url %}current{% endif %}">
               <a href="{{ shopBase }}">{{ 'nav.shop' | t(locale) }}</a>
               <ul>
+                {% if shop.materials.visible %}
                 <li class="{% if '/shop/materials/' in page.url %}current{% endif %}">
-                  <a href="{{ shopBase }}materials/">{{ 'nav.materials' | t(locale) }}</a>
+                  <a href="{{ shopBase }}materials/">{{ 'nav.materials' | t(locale) }}{% if not shop.materials.published %} <span class="draft-badge">SZKIC</span>{% endif %}</a>
                 </li>
+                {% endif %}
                 {% if shop.vouchers.visible %}
                 <li class="{% if '/shop/vouchers/' in page.url %}current{% endif %}">
                   <a href="{{ shopBase }}vouchers/">{{ 'nav.vouchers' | t(locale) }}</a>

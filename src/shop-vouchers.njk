@@ -47,8 +47,9 @@ eleventyComputed:
                 <h4 class="client-issues__small-title">{{ 'shop.vouchers.howTitle' | t(locale) }}</h4>
                 <ol class="shop-steps">
                     <li>{{ 'shop.vouchers.step1' | t(locale) }}</li>
-                    <li>{{ 'shop.vouchers.step2' | t(locale) }}</li>
-                    <li>{{ 'shop.vouchers.step3' | t(locale) }}</li>
+                    {% set byEmail = '' if shop.vouchers.api else 'Email' %}
+                    <li>{{ ('shop.vouchers.step2' + byEmail) | t(locale) }}</li>
+                    <li>{{ ('shop.vouchers.step3' + byEmail) | t(locale) }}</li>
                     <li>{{ 'shop.vouchers.step4' | t(locale) }}</li>
                 </ol>
                 <p class="problem-page__note">{{ 'shop.vouchers.info' | t(locale) | replace('{months}', shop.vouchers.validFor[locale]) }}</p>
@@ -84,8 +85,8 @@ eleventyComputed:
                         <p class="voucher-builder__note">{{ (vb + 'previewNote') | t(locale) }}</p>
                         <ul class="voucher-builder__summary list-unstyled" data-summary></ul>
                         <p class="voucher-builder__total"><span>{{ (vb + 'total') | t(locale) }}</span><b data-total>—</b></p>
-                        <p class="voucher-builder__error" data-error data-empty="{{ (vb + 'errorEmpty') | t(locale) }}" data-amount="{{ (vb + 'errorAmount') | t(locale) | replace('{min}', shop.vouchers.minAmount) }}" data-locker="{{ (vb + 'errorLocker') | t(locale) }}" data-phone="{{ (vb + 'errorPhone') | t(locale) }}" data-pay="{{ (vb + 'errorPay') | t(locale) }}"></p>
-                        <button type="button" class="thm-btn voucher-builder__cta" data-order data-redirecting="{{ (vb + 'redirecting') | t(locale) }}">{{ (vb + 'order') | t(locale) }}</button>
+                        <p class="voucher-builder__error" data-error data-empty="{{ (vb + 'errorEmpty') | t(locale) }}" data-amount="{{ (vb + 'errorAmount') | t(locale) | replace('{min}', shop.vouchers.minAmount) }}" data-locker="{{ (vb + 'errorLocker') | t(locale) }}" data-recipient-name="{{ (vb + 'errorRecipientName') | t(locale) }}" data-recipient-email="{{ (vb + 'errorRecipientEmail') | t(locale) }}" data-phone="{{ (vb + 'errorPhone') | t(locale) }}" data-pay="{{ (vb + 'errorPay') | t(locale) }}"></p>
+                        <button type="button" class="thm-btn voucher-builder__cta" data-order data-redirecting="{{ (vb + 'redirecting') | t(locale) }}">{{ (vb + 'order' + byEmail) | t(locale) }}</button>
                     </aside>
                     <dialog class="voucher-zoom" data-zoom-dialog aria-label="{{ (vb + 'yourVoucher') | t(locale) }}">
                         <div class="voucher-frame"><div class="voucher"></div></div>

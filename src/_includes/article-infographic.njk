@@ -1,0 +1,18 @@
+{# Infografika w artykule (src/_data/articles.js → infographics). Typy: stats (duże liczby), steps (oś czasu), bars (porównanie). #}
+<figure class="infographic infographic--{{ ig.type }}">
+    <figcaption class="infographic__title">{{ ig.title }}</figcaption>
+    {% if ig.type == 'stats' %}
+    <div class="infographic__stats">
+        {% for x in ig.items %}<div class="infographic__stat"><b>{{ x.value }}</b><span>{{ x.label }}</span></div>{% endfor %}
+    </div>
+    {% elif ig.type == 'steps' %}
+    <ol class="infographic__steps">
+        {% for x in ig.items %}<li><b>{{ x.title }}</b>{% if x.meta %}<em>{{ x.meta }}</em>{% endif %}<span>{{ x.text }}</span></li>{% endfor %}
+    </ol>
+    {% elif ig.type == 'bars' %}
+    <div class="infographic__bars">
+        {% for x in ig.items %}<div class="infographic__bar{% if x.highlight %} is-highlight{% endif %}"><span>{{ x.label }}</span><div class="infographic__track"><i style="width: {{ (x.value / ig.max * 100) | round(1) }}%"></i></div><b>{{ x.display or x.value }}</b></div>{% endfor %}
+    </div>
+    {% endif %}
+    {% if ig.note %}<p class="infographic__note">{{ ig.note }}</p>{% endif %}
+</figure>

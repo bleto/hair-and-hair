@@ -1,13 +1,13 @@
 // Panel „Sprawdź voucher” dla gabinetu: wyszukiwanie po numerze, oznaczenie jako wykorzystany, ponowna wysyłka PDF,
 // lista ostatnich voucherów. Logowanie: okno przeglądarki (Basic Auth), dowolny login + ADMIN_PASSWORD.
 
-import { lines } from '../../src/assets/js/voucher.js';
+import { lines, warsawDate, pln } from '../../src/assets/js/voucher.js';
 import { catalog } from '../../lib/voucher-catalog.js';
 import { parseOrder, voucherLink } from './order.js';
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const date = (iso) => (iso ? iso.slice(0, 10).split('-').reverse().join('.') : '—');
-const today = () => new Date().toISOString().slice(0, 10);
+const date = (iso) => (iso ? warsawDate(new Date(iso)).split('-').reverse().join('.') : '—');
+const today = () => warsawDate();
 
 // "hh 7k3m q9p2", "HH7K3MQ9P2" → "HH-7K3M-Q9P2"
 export function normalizeNumber(q) {
@@ -35,7 +35,7 @@ function authorized(request, env) {
   return pass === env.ADMIN_PASSWORD;
 }
 
-const page = (body) =>
+const page = (body, base) =>
   new Response(
     `<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Vouchery – Hair &amp; Hair</title>
@@ -49,7 +49,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}dt{color:#898
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.msg{padding:12px;background:#fff;border-left:4px solid #c7aca0}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}td,th{padding:8px;border-bottom:1px solid #f0e8e8;text-align:left}
 </style></head><body><h1>Vouchery Hair &amp; Hair</h1>
-<form class="search" method="get" action="/admin"><input name="q" placeholder="Numer vouchera, np. HH-7K3M-Q9P2" autofocus autocomplete="off"><button>Sprawdź</button></form>
+<form class="search" method="get" action="${base}"><input name="q" placeholder="Numer vouchera, np. HH-7K3M-Q9P2" autofocus autocomplete="off"><button>Sprawdź</button></form>
 ${body}</body></html>`,
     { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }
   );
@@ -58,15 +58,15 @@ function details(row, env) {
   const order = parseOrder(row.code);
   const [label, color] = statusOf(row);
   const what = order.amount ? [`Kwota ${row.value} zł – dowolne usługi`] : lines({ ...order, locale: 'pl' }, catalog).map((l) => `${l.qty} × ${l.name}`);
-  const delivery = { pickup: 'papierowy – odbiór w gabinecie', locker: `papierowy – Paczkomat ${row.locker}, tel. ${row.phone}` }[row.delivery] || 'tylko PDF';
+  const delivery = { pickup: 'papierowy – odbiór w gabinecie', locker: `papierowy – Paczkomat ${row.locker}; odbiorca: ${order.recipientName}, ${order.recipientEmail}, tel. ${row.phone}` }[row.delivery] || 'tylko PDF';
   const actions = [];
-  if (row.status === 'active') actions.push(`<form method="post" action="/admin/use" onsubmit="return confirm('Oznaczyć voucher ${esc(row.number)} jako wykorzystany?')"><input type="hidden" name="number" value="${esc(row.number)}"><button>Oznacz jako wykorzystany</button></form>`);
+  if (row.status === 'active') actions.push(`<form method="post" action="${env.ADMIN_PATH}/use" onsubmit="return confirm('Oznaczyć voucher ${esc(row.number)} jako wykorzystany?')"><input type="hidden" name="number" value="${esc(row.number)}"><button>Oznacz jako wykorzystany</button></form>`);
   if (row.status !== 'pending') actions.push(`<a class="button" href="${esc(voucherLink(env.SITE_URL, { ...row, locale: 'pl' }))}" target="_blank" rel="noopener">Otwórz voucher (PDF do wydruku)</a>`);
-  if (row.status !== 'pending' && row.email) actions.push(`<form method="post" action="/admin/resend"><input type="hidden" name="number" value="${esc(row.number)}"><button>Wyślij PDF ponownie do kupującego</button></form>`);
+  if (row.status !== 'pending' && row.email) actions.push(`<form method="post" action="${env.ADMIN_PATH}/resend"><input type="hidden" name="number" value="${esc(row.number)}"><button>Wyślij PDF ponownie do kupującego</button></form>`);
   return `<div class="card"><span class="status" style="background:${color}">${label}</span>
 <h2>${esc(row.number)}</h2><dl>
 <dt>Obejmuje</dt><dd>${what.map(esc).join('<br>')}</dd>
-<dt>Wartość</dt><dd>${row.value} zł (zapłacono ${row.paid} zł)</dd>
+<dt>Wartość</dt><dd>${row.value} zł (zapłacono ${pln(row.paid)})</dd>
 <dt>Ważny do</dt><dd>${date(row.valid_until)}</dd>
 <dt>Dla / od</dt><dd>${esc(order.to || '—')} / ${esc(order.from || '—')}</dd>
 <dt>Dedykacja</dt><dd>${esc(order.message || '—')}</dd>
@@ -81,7 +81,7 @@ async function list(env) {
   const { results } = await env.DB.prepare("SELECT * FROM vouchers WHERE status != 'pending' ORDER BY paid_at DESC LIMIT 50").all();
   if (!results.length) return '<p>Brak sprzedanych voucherów.</p>';
   const rows = results
-    .map((r) => `<tr><td><a href="/admin?q=${esc(r.number)}">${esc(r.number)}</a></td><td>${date(r.paid_at)}</td><td>${r.value} zł</td><td>${statusOf(r)[0]}</td><td>${{ pickup: 'odbiór', locker: 'Paczkomat' }[r.delivery] || 'PDF'}</td><td>${esc(r.email)}</td></tr>`)
+    .map((r) => `<tr><td><a href="${env.ADMIN_PATH}?q=${esc(r.number)}">${esc(r.number)}</a></td><td>${date(r.paid_at)}</td><td>${r.value} zł</td><td>${statusOf(r)[0]}</td><td>${{ pickup: 'odbiór', locker: 'Paczkomat' }[r.delivery] || 'PDF'}</td><td>${esc(r.email)}</td></tr>`)
     .join('');
   return `<h2>Ostatnie vouchery</h2><table><tr><th>Numer</th><th>Kupiony</th><th>Wartość</th><th>Status</th><th>Forma</th><th>Kupujący</th></tr>${rows}</table>`;
 }
@@ -99,12 +99,12 @@ export async function admin(request, env, sendVoucher) {
     const number = normalizeNumber((await request.formData()).get('number'));
     const row = number && (await find(number));
     if (!row) return new Response('Nie ma takiego vouchera', { status: 404 });
-    const back = (msg) => new Response(null, { status: 303, headers: { Location: `/admin?q=${encodeURIComponent(number)}&msg=${encodeURIComponent(msg)}` } });
-    if (url.pathname === '/admin/use' && row.status === 'active') {
+    const back = (msg) => new Response(null, { status: 303, headers: { Location: `${env.ADMIN_PATH}?q=${encodeURIComponent(number)}&msg=${encodeURIComponent(msg)}` } });
+    if (url.pathname === `${env.ADMIN_PATH}/use` && row.status === 'active') {
       await env.DB.prepare("UPDATE vouchers SET status = 'used', used_at = ? WHERE number = ? AND status = 'active'").bind(new Date().toISOString(), number).run();
       return back('Oznaczono jako wykorzystany.');
     }
-    if (url.pathname === '/admin/resend' && row.status !== 'pending' && row.email) {
+    if (url.pathname === `${env.ADMIN_PATH}/resend` && row.status !== 'pending' && row.email) {
       await sendVoucher(row, env, { clinicCopy: false });
       return back(`Wysłano PDF ponownie na ${row.email}.`);
     }
@@ -119,5 +119,5 @@ export async function admin(request, env, sendVoucher) {
     const row = number && (await find(number));
     body += row ? details(row, env) : `<p class="msg">Nie znaleziono vouchera „${esc(q)}”. Sprawdź numer (format HH-XXXX-XXXX).</p>`;
   }
-  return page(body + (await list(env)));
+  return page(body + (await list(env)), env.ADMIN_PATH);
 }

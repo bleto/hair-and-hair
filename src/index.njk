@@ -101,7 +101,7 @@ eleventyComputed:
 <!--Main Slider End-->
 
 <!--Our Intro Start-->
-<section class="our-intro">
+<section class="our-intro" id="o-mnie">
     <div class="our-intro__shape-1 float-bob-y">
         <img loading="lazy" src="/assets/images/shapes/our-intro-shape-1.png" alt="Dekoracyjny element graficzny" role="presentation">
     </div>
@@ -150,7 +150,7 @@ eleventyComputed:
                                         <span class="fa fa-check"></span>
                                     </div>
                                     <div class="text">
-                                        <p>{{ 'home.intro.points.nursing' | t(locale) }}</p>
+                                        <p>{{ 'home.intro.points.headSpaEducator' | t(locale) }}</p>
                                     </div>
                                 </li>
                                 <li>
@@ -174,77 +174,6 @@ eleventyComputed:
 </section>
 <!--Our Intro End-->
 
-        <!--Counter One Start-->
-<section class="counter-one">
-    <div class="counter-one__bg jarallax" data-jarallax data-speed="0.2" data-imgPosition="50% 0%"
-        style="background-image: url(/assets/images/backgrounds/red_hair.webp);">
-    </div>
-    <div class="container">
-        <div class="row">
-            <!--Counter One Single Start-->
-            <div class="col-xl-3 col-lg-6 col-md-6">
-                <div class="counter-one__single">
-                    <div class="counter-one__icon">
-                        <span class="icon-herbal"></span>
-                    </div>
-                    <div class="counter-one__content-box">
-                        <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="{{ counters.experience }}">00</h3>
-                        </div>
-                        <p class="counter-one__text">{{ ('home.counter.experience' + ('Few' if locale == 'pl' and (counters.experience | plFew) else '')) | t(locale) }}</p>
-                    </div>
-                </div>
-            </div>
-            <!--Counter One Single End-->
-            <!--Counter One Single Start-->
-            <div class="col-xl-3 col-lg-6 col-md-6">
-                <div class="counter-one__single counter-one__single-2">
-                    <div class="counter-one__icon">
-                        <span class="icon-lotus-1"></span>
-                    </div>
-                    <div class="counter-one__content-box">
-                        <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="{{ counters.yearsInHH }}">00</h3>
-                        </div>
-                        <p class="counter-one__text">{{ ('home.counter.years' + ('Few' if locale == 'pl' and (counters.yearsInHH | plFew) else '')) | t(locale) }}</p>
-                    </div>
-                </div>
-            </div>
-            <!--Counter One Single End-->
-            <!--Counter One Single Start-->
-            <div class="col-xl-3 col-lg-6 col-md-6">
-                <div class="counter-one__single counter-one__single-3">
-                    <div class="counter-one__icon">
-                        <span class="icon-massage-1"></span>
-                    </div>
-                    <div class="counter-one__content-box">
-                        <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="{{ counters.headSpa }}">00</h3>
-                        </div>
-                        <p class="counter-one__text">{{ 'home.counter.treatments' | t(locale) }}</p>
-                    </div>
-                </div>
-            </div>
-            <!--Counter One Single End-->
-            <!--Counter One Single Start-->
-            <div class="col-xl-3 col-lg-6 col-md-6">
-                <div class="counter-one__single counter-one__single-4">
-                    <div class="counter-one__icon">
-                        <span class="icon-customer-service"></span>
-                    </div>
-                    <div class="counter-one__content-box">
-                        <div class="counter-one__count-box">
-                            <h3 class="odometer" data-count="{{ counters.consultations }}">00</h3>
-                        </div>
-                        <p class="counter-one__text">{{ 'home.counter.consultations' | t(locale) }}</p>
-                    </div>
-                </div>
-            </div>
-            <!--Counter One Single End-->
-        </div>
-    </div>
-</section>
-<!--Counter One End-->
 
 
 <!--Process One Start-->

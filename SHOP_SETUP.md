@@ -19,11 +19,11 @@ Poradnik bez linku do płatności wyświetla się na stronie jako **Wkrótce**.
 ## Krok 2: Metody płatności
 
 1. https://dashboard.stripe.com/settings/payment_methods
-2. Włącz **BLIK** i **Przelewy24** (karty są włączone domyślnie).
+2. Włącz **BLIK**, **Apple Pay** i **Google Pay** (karty są włączone domyślnie). Przelewy24 niedostępne: Stripe nie obsługuje P24 dla jednoosobowej działalności (2026-12-09).
 
 ## Krok 3: Adres regulaminu
 
-1. Uzupełnij dane firmy w `src/terms.njk` (`[NAZWA FIRMY]`, `[NIP]`, `[ADRES]`), daj regulamin do sprawdzenia prawnikowi i usuń baner „SZKIC”.
+1. Dane firmy (`site.company`) i data obowiązywania regulaminu i polityki prywatności (`site.legalFrom`) są w `src/_data/site.js`. Regulamin zaakceptowany 2026-12-09 – po każdej zmianie treści ustaw nową datę w `site.legalFrom`. Przy powrocie poradników dopisz do regulaminu paragraf o treściach cyfrowych (usunięty 2026-12-09, jest w historii git).
 2. https://dashboard.stripe.com/settings/public → **Terms of service URL**: `https://hairandhair.pl/terms/`
 
 ## Krok 4: Plik PDF na Google Drive
@@ -111,7 +111,6 @@ Zanim włączysz sprzedaż, przetestuj całość w **trybie testowym** Stripe (p
 
 ## Krok 9: Poza kodem
 
-- Dopisz Stripe (jako podmiot przetwarzający dane płatnicze) do polityki prywatności: `src/assets/files/privacy_pl.pdf` i `privacy_en.pdf`.
 - Uzupełnij i zweryfikuj regulamin (krok 3).
 - Ustal z księgową kwestie kasy fiskalnej i VAT przy sprzedaży online.
 
@@ -135,10 +134,10 @@ Strona z podziękowaniem pokazuje link do pliku na Drive, więc trzeba zmienić 
 ### Jak działa
 
 1. Klient składa voucher w kreatorze: usługi z cennika albo kwota (minimum = najtańsza usługa w kreatorze), „dla kogo”, „od kogo”, dedykacja i forma: sam PDF, PDF + odbiór w gabinecie albo PDF + Paczkomat InPost. Voucher papierowy jest zawsze w opakowaniu prezentowym (gratis), wysyłka do Paczkomatu kosztuje `lockerPrice`. Podgląd ma znak wodny „PODGLĄD · NIEWAŻNY” – bez numeru, więc zrzut ekranu nie jest voucherem.
-2. **Zamów i zapłać** → serwer (`worker/`) sam liczy cenę z cennika, zapisuje voucher jako „nieopłacony” i przekierowuje do płatności Stripe (BLIK, karta, Przelewy24 – według ustawień Stripe).
+2. **Zamów i zapłać** → serwer (`worker/`) sam liczy cenę z cennika, zapisuje voucher jako „nieopłacony” i przekierowuje do płatności Stripe (BLIK, karta, Apple Pay, Google Pay – według ustawień Stripe).
 3. Po płatności Stripe powiadamia serwer, a ten nadaje ważność (`validMonths`, obecnie 4 miesiące) i wysyła klientowi maila z numerem `HH-XXXX-XXXX` i linkiem **Pobierz voucher (PDF)**; gabinet dostaje kopię z danymi (e-mail klienta, dostawa, paczkomat i telefon) i tym samym linkiem. Klient wraca na stronę `/shop/vouchers/thanks/`.
-4. Link prowadzi na stronę `/shop/vouchers/voucher/#<numer>.<klucz>`: podgląd vouchera z numerem i przycisk **Pobierz PDF** – plik powstaje w przeglądarce (dzięki temu serwer mieści się w darmowym planie). Klucz to 128 losowych bitów, więc cudzego vouchera nie da się otworzyć; strona dostaje tylko to, co jest na voucherze (bez e-maila i telefonu kupującego), i tylko po płatności.
-5. **Panel „Sprawdź voucher”** (`https://<adres-workera>/admin`, hasło): wpisz numer z vouchera → widać, co obejmuje, czy jest ważny, i przycisk **Oznacz jako wykorzystany**. Jest też lista ostatnich voucherów, link do PDF do wydruku i ponowna wysyłka maila do kupującego.
+4. Link prowadzi na stronę `/shop/vouchers/voucher/#<numer>.<klucz>`: podgląd vouchera z numerem i przycisk **Pobierz PDF** – plik powstaje w przeglądarce (dzięki temu serwer mieści się w darmowym planie). Klucz to 128 losowych bitów, więc cudzego vouchera nie da się otworzyć; strona dostaje tylko to, co jest na voucherze (bez e-maila i telefonu kupującego), i tylko po płatności. Voucher wykorzystany albo po terminie: link pokazuje sam komunikat („został już wykorzystany” / „stracił ważność”), bez podglądu i PDF.
+5. **Panel „Sprawdź voucher”** (`https://<adres-workera><ADMIN_PATH>` – tajny adres, plus hasło): wpisz numer z vouchera → widać, co obejmuje, czy jest ważny, i przycisk **Oznacz jako wykorzystany**. Jest też lista ostatnich voucherów, link do PDF do wydruku i ponowna wysyłka maila do kupującego.
 
 **O ważności decyduje rejestr, nie plik:** PDF da się podrobić (jak każdy dokument), dlatego przy rezerwacji i wizycie zawsze sprawdzaj numer w panelu i realizuj to, co pokazuje panel.
 
@@ -167,14 +166,16 @@ cd worker
 npm install
 cp .dev.vars.example .dev.vars   # RESEND_API_KEY pusty = maile tylko w logu
 npm run db:init                  # lokalna baza
-npm run dev                      # http://localhost:8787 (panel: /admin, hasło z .dev.vars)
+npm run dev                      # http://localhost:8787 (panel: /admin-lokalnie, hasło z .dev.vars)
 ```
 
 `SITE_URL` w `.dev.vars` kieruje linki z maili (w logu) na lokalną stronę `http://localhost:8080`.
 
-W drugim terminalu `npm run dev` w katalogu głównym – kreator w trybie dev wysyła zamówienia do `http://localhost:8787`. Z `FAKE_PAYMENTS=true` w `.dev.vars` (domyślnie w przykładzie) **Zamów i zapłać** od razu „opłaca” voucher bez Stripe: maile lądują w logu serwera, a przeglądarka przechodzi na stronę vouchera z PDF. Żeby testować prawdziwy Stripe (tryb testowy): usuń tę linię, wpisz `sk_test_...` i użyj `stripe listen --forward-to localhost:8787/stripe/webhook` (Stripe CLI) – jego `whsec_...` wpisz jako `STRIPE_WEBHOOK_SECRET`. `node scripts/fake-webhook.js HH-XXXX-XXXX` udaje webhook dla vouchera „nieopłaconego” z lokalnej bazy. Testy: `npm test` w katalogu głównym (strona + serwer).
+W drugim terminalu `npm run dev` w katalogu głównym – kreator w trybie dev wysyła zamówienia do `http://localhost:8787`. Z `FAKE_PAYMENTS=true` w `.dev.vars` (domyślnie w przykładzie) **Zamów i zapłać** od razu „opłaca” voucher bez Stripe: maile lądują w logu serwera, a przeglądarka przechodzi na stronę vouchera z PDF. Żeby testować prawdziwy Stripe (tryb testowy): usuń tę linię, wpisz `sk_test_...` i użyj `stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to localhost:8787/stripe/webhook` (Stripe CLI) – jego `whsec_...` wpisz jako `STRIPE_WEBHOOK_SECRET`. `node scripts/fake-webhook.js HH-XXXX-XXXX` udaje webhook dla vouchera „nieopłaconego” z lokalnej bazy. Testy: `npm test` w katalogu głównym (strona + serwer).
 
 ### Uruchomienie produkcyjne
+
+> Stan 2026-12-08: Worker wdrożony – `https://hair-and-hair-vouchers.hair-and-hair-vouchers.workers.dev` (panel: tajny adres z sekretu `ADMIN_PATH` – zapisany u gabinetu, nie w repo). Baza D1 `vouchers`, `STRIPE_SECRET_KEY` (test, sandbox), `STRIPE_WEBHOOK_SECRET` (webhook w sandboxie), `ADMIN_PATH`, `ADMIN_PASSWORD` wgrane. Brakuje: `RESEND_API_KEY`.
 
 **1. Stripe** (konto z kroków 1–3 wyżej – metody płatności i adres regulaminu są wymagane):
 1. https://dashboard.stripe.com/apikeys → **Secret key** (`sk_live_...`; do testów `sk_test_...` w trybie testowym).
@@ -189,6 +190,7 @@ npm run db:init:remote
 npx wrangler secret put STRIPE_SECRET_KEY
 npx wrangler secret put STRIPE_WEBHOOK_SECRET
 npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put ADMIN_PATH       # tajny adres panelu, np. /panel-<24 losowe znaki>; bez niego panel jest wyłączony
 npx wrangler secret put ADMIN_PASSWORD   # hasło do panelu – długie, tylko dla gabinetu
 npm run deploy                           # wypisze adres, np. https://hair-and-hair-vouchers.<konto>.workers.dev
 ```

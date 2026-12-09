@@ -2,9 +2,18 @@ export default {
   year: new Date().getFullYear(),
   siteTitle: 'Hair and hair',
   siteDescription: 'Hair and hair - gabinet trychologiczny',
+  // Nazwa firmy dokładnie jak w wizytówce Google – Google łączy stronę z wizytówką po nazwie, adresie i telefonie.
+  businessName: 'HAIR&HAIR Gabinet Trychologiczny Natalia Kuklińska',
+  // Dane firmy do regulaminu i polityki prywatności (z polityki prywatności PDF, 01.01.2026)
+  // Od kiedy obowiązują regulamin i polityka prywatności (po zmianie treści – nowa data)
+  legalFrom: { pl: '09.12.2026 r.', en: '9 December 2026' },
+  company: { owner: 'Natalia Kuklińska', address: 'ul. Ruczaj 17a lok. LU B, 30-409 Kraków', nip: '9452246247', regon: '389500445' },
+  googleCid: '14974353597104021963', // identyfikator wizytówki Google (z ramki mapy)
+  // Link „Napisz opinię” z profilu firmy w Google (Poproś o opinie). Pusty = /opinia/ otwiera wizytówkę w Mapach.
+  reviewUrl: '',
   siteUrl: 'https://hairandhair.pl',
   siteLanguage: 'pl',
-  email: 'info.hairandhair@gmail.com',
+  email: 'kontakt@hairandhair.pl', // przekierowanie ImprovMX → info.hairandhair@gmail.com (od 2026-12-09)
   phone: '+48571092150',
   address: 'ul. Ruczaj 17A lokal B, 30-409 Kraków',
   ga4MeasurementId: '', // wpisz prawdziwe ID GA4 (G-...), pusty = GA wyłączone
@@ -12,5 +21,6 @@ export default {
   links: {
     instagram: 'https://www.instagram.com/hairandhair_trycholog',
     facebook: 'https://www.facebook.com/etrycholog',
+    booksy: 'https://booksy.com/pl-pl/96326_hair-hair-gabinet-trychologiczny_salon-kosmetyczny_8820_krakow',
   },
 };

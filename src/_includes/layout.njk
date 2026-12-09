@@ -116,7 +116,7 @@
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "@id": "{{ site.siteUrl }}#organization",
-    "name": "{{ 'siteTitle' | t(locale) }}",
+    "name": {{ site.businessName | dump | safe }},
     "description": "{{ 'siteDescription' | t(locale) }}",
     "url": "{{ site.siteUrl }}",
     "image": "{{ ldImage }}",
@@ -142,15 +142,27 @@
     "openingHoursSpecification": [
       {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "dayOfWeek": ["Monday", "Tuesday", "Thursday", "Friday"],
         "opens": "09:00",
         "closes": "18:00"
       }
     ],
     "sameAs": [
       "{{ site.links.facebook }}",
-      "{{ site.links.instagram }}"
+      "{{ site.links.instagram }}",
+      "{{ site.links.booksy }}",
+      "https://maps.google.com/?cid={{ site.googleCid }}"
     ],
+    "founder": {
+      "@type": "Person",
+      "@id": "{{ site.siteUrl }}/#natalia",
+      "name": "Natalia Kuklińska",
+      "jobTitle": "Trycholog",
+      "image": "{{ site.siteUrl }}/assets/images/resources/natalia_3.webp",
+      "url": "{{ site.siteUrl }}/#o-mnie",
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Collegium Medicum Uniwersytetu Jagiellońskiego" },
+      "worksFor": { "@id": "{{ site.siteUrl }}#organization" }
+    },
     "priceRange": "{{ ldPriceRange }}",
     "department": [
       {
@@ -260,7 +272,7 @@
           <div class="cookie-banner__text">{{ 'cookieBanner.text' | t(locale) }}</div>
           <a
             class="cookie-banner__link"
-            href="{% if locale == 'en' %}/assets/files/privacy_en.pdf{% else %}/assets/files/privacy_pl.pdf{% endif %}"
+            href="{% if locale == 'en' %}/en/privacy/{% else %}/privacy/{% endif %}"
             target="_blank"
             rel="noopener noreferrer"
           >{{ 'cookieBanner.privacy' | t(locale) }}</a>

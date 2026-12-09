@@ -65,9 +65,7 @@
             <ul class="list-unstyled site-footer__bottom-menu">
               <li>
                 <a
-                  href="{% if locale == 'en' %}/assets/files/privacy_en.pdf{% else %}/assets/files/privacy_pl.pdf{% endif %}"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="{% if locale == 'en' %}/en/privacy/{% else %}/privacy/{% endif %}"
                 >{{ 'footer.privacy' | t(locale) }}</a>
               </li>
               <li>

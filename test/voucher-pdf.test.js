@@ -33,7 +33,7 @@ test('PDF: jedna strona A5 poziomo, polskie znaki, pełna skala dla typowego vou
 test('PDF: dużo usług + długa dedykacja + emoji – zmniejsza tekst, ale się mieści', async () => {
   const order = {
     locale: 'pl',
-    items: { t0: 2, t1: 1, t2: 1, t3: 1, c0: 1, c2: 1, h0: 1, h1: 1, h2: 1, h3: 1 },
+    items: { t0: 2, t1: 1, t2: 1, c0: 1, c2: 1, h0: 1, h1: 1, h2: 1, h3: 1 },
     to: 'Annę Marię z Krakowa',
     from: 'Kasia, Tomek i cała rodzina',
     message: 'x'.repeat(40) + ' Dziękujemy za wszystko 💛 i życzymy dużo zdrowia, pięknych włosów oraz chwili relaksu tylko dla siebie! ' + 'ą'.repeat(30),

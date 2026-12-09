@@ -37,11 +37,10 @@
                     <small>{{ i.duration | replace('min', ' min') }} · {{ i.price }} zł</small>
                 </div>
                 <button type="button" class="voucher-builder__add" data-step="1">+ {{ (vb + 'add') | t(locale) }}</button>
-                <div class="voucher-builder__stepper">
-                    <button type="button" data-step="-1" aria-label="{{ (vb + 'less') | t(locale) }}">−</button>
-                    <input type="number" name="qty-{{ i.id }}" min="0" max="10" value="{{ 1 if i.id == 't0' else 0 }}" inputmode="numeric" aria-label="{{ (vb + 'qty') | t(locale) }}: {{ i.name[locale] }}">
-                    <button type="button" data-step="1" aria-label="{{ (vb + 'more') | t(locale) }}">+</button>
-                </div>
+                <button type="button" class="voucher-builder__added" data-step="-1" aria-label="{{ (vb + 'remove') | t(locale) }}: {{ i.name[locale] }}">
+                    <span><i aria-hidden="true">✓</i>{{ (vb + 'added') | t(locale) }}</span><span><i aria-hidden="true">×</i>{{ (vb + 'remove') | t(locale) }}</span>
+                </button>
+                <input type="hidden" name="qty-{{ i.id }}" value="{{ 1 if i.id == 't0' else 0 }}">
             </div>
             {% endfor %}
         </div>
@@ -89,7 +88,7 @@
             <label class="voucher-builder__mode">
                 <input type="radio" name="delivery" value="locker">
                 <b>{{ (vb + 'deliveryLocker') | t(locale) }}</b>
-                <small>{{ (vb + 'deliveryLockerHint') | t(locale) | replace('{price}', shop.vouchers.lockerPrice) }}</small>
+                <small>{{ (vb + 'deliveryLockerHint') | t(locale) | replace('{price}', shop.vouchers.lockerPriceText) }}</small>
             </label>
         </div>
 
@@ -106,6 +105,15 @@
             </label>
             <p class="voucher-builder__locker-msg" data-locker-msg data-none="{{ (vb + 'lockerNone') | t(locale) }}" data-fail="{{ (vb + 'lockerFail') | t(locale) }}" aria-live="polite"></p>
             <div class="voucher-builder__locker-list" data-locker-list role="radiogroup"></div>
+            <p class="voucher-builder__help">{{ (vb + 'recipientIntro') | t(locale) }}</p>
+            <label class="voucher-builder__field">
+                {{ (vb + 'recipientName') | t(locale) }}
+                <input type="text" name="recipientName" autocomplete="name" maxlength="80" placeholder="{{ (vb + 'recipientNameHint') | t(locale) }}">
+            </label>
+            <label class="voucher-builder__field">
+                {{ (vb + 'recipientEmail') | t(locale) }}
+                <input type="email" name="recipientEmail" autocomplete="email" maxlength="100" placeholder="{{ (vb + 'recipientEmailHint') | t(locale) }}">
+            </label>
             <label class="voucher-builder__field">
                 {{ (vb + 'phone') | t(locale) }}
                 <input type="tel" name="phone" autocomplete="tel" maxlength="16" placeholder="{{ (vb + 'phoneHint') | t(locale) }}">

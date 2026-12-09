@@ -14,9 +14,9 @@ eleventyComputed:
 
 {% set base = '/en/shop/' if locale == 'en' else '/shop/' %}
 {% set tiles = [
-    { url: base + 'materials/', img: '/assets/images/resources/treatments.webp', key: 'materials', show: true },
-    { url: base + 'vouchers/', img: '/assets/images/resources/vouchers.webp', key: 'vouchers', show: shop.vouchers.visible },
-    { url: '/shop/trainings/', img: '/assets/images/resources/consultation.webp', key: 'trainings', show: shop.trainings.visible and locale == 'pl' }
+    { url: base + 'materials/', img: '/assets/images/resources/treatments.webp', key: 'materials', show: shop.materials.visible, draft: not shop.materials.published },
+    { url: base + 'vouchers/', img: '/assets/images/resources/vouchers.webp', key: 'vouchers', show: shop.vouchers.visible, draft: not shop.vouchers.published },
+    { url: '/shop/trainings/', img: '/assets/images/resources/consultation.webp', key: 'trainings', show: shop.trainings.visible and locale == 'pl', draft: not shop.trainings.published }
 ] %}
 
 <!--Page Header Start-->
@@ -51,7 +51,7 @@ eleventyComputed:
                                 <img src="{{ tile.img }}" alt="{{ ('nav.' + tile.key) | t(locale) }}" loading="lazy">
                             </div>
                         </div>
-                        <h3 class="services-one__title"><a href="{{ tile.url }}" class="stretched-link">{{ ('nav.' + tile.key) | t(locale) }}</a></h3>
+                        <h3 class="services-one__title"><a href="{{ tile.url }}" class="stretched-link">{{ ('nav.' + tile.key) | t(locale) }}</a>{% if tile.draft %} <span class="draft-badge">SZKIC</span>{% endif %}</h3>
                         <p class="services-one__text">{{ ('shop.tiles.' + tile.key) | t(locale) }}</p>
                         <p class="services-one__text"><a href="{{ tile.url }}">{{ 'shop.enter' | t(locale) }} →</a></p>
                     </div>
