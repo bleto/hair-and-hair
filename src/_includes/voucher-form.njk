@@ -1,0 +1,125 @@
+{# Formularz kreatora vouchera (/shop/vouchers/). Obsługa: /assets/js/voucher.js
+   Pola qty-<id> to zwykłe inputy liczbowe (czyta je FormData); przyciski „Dodaj” / − / + tylko zmieniają ich wartość. #}
+{% set vb = 'shop.vouchers.builder.' %}
+<form class="voucher-builder__form" onsubmit="return false">
+
+    <fieldset class="voucher-builder__step">
+        <legend class="voucher-builder__legend"><span>1</span>{{ (vb + 'step1') | t(locale) }}</legend>
+        <div class="voucher-builder__modes">
+            <label class="voucher-builder__mode">
+                <input type="radio" name="mode" value="items" checked>
+                <b>{{ (vb + 'modeItems') | t(locale) }}</b>
+                <small>{{ (vb + 'modeItemsHint') | t(locale) }}</small>
+            </label>
+            <label class="voucher-builder__mode">
+                <input type="radio" name="mode" value="amount">
+                <b>{{ (vb + 'modeAmount') | t(locale) }}</b>
+                <small>{{ (vb + 'modeAmountHint') | t(locale) }}</small>
+            </label>
+        </div>
+    </fieldset>
+
+    <fieldset class="voucher-builder__step voucher-builder__items">
+        <legend class="voucher-builder__legend"><span>2</span>{{ (vb + 'step2Items') | t(locale) }}</legend>
+        <div class="voucher-builder__tabs" role="tablist">
+            {% for g in shop.vouchers.catalog %}
+            <button type="button" role="tab" class="voucher-builder__tab{% if loop.first %} is-active{% endif %}" data-tab="{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}">
+                {{ g.title[locale] }} <span class="voucher-builder__badge" data-badge hidden></span>
+            </button>
+            {% endfor %}
+        </div>
+        {% for g in shop.vouchers.catalog %}
+        <div class="voucher-builder__panel" data-panel="{{ loop.index0 }}" role="tabpanel"{% if not loop.first %} hidden{% endif %}>
+            {% for i in g.items %}
+            <div class="voucher-builder__item">
+                <div class="voucher-builder__name">
+                    {{ i.name[locale] }}
+                    <small>{{ i.duration | replace('min', ' min') }} · {{ i.price }} zł</small>
+                </div>
+                <button type="button" class="voucher-builder__add" data-step="1">+ {{ (vb + 'add') | t(locale) }}</button>
+                <button type="button" class="voucher-builder__added" data-step="-1" aria-label="{{ (vb + 'remove') | t(locale) }}: {{ i.name[locale] }}">
+                    <span><i aria-hidden="true">✓</i>{{ (vb + 'added') | t(locale) }}</span><span><i aria-hidden="true">×</i>{{ (vb + 'remove') | t(locale) }}</span>
+                </button>
+                <input type="hidden" name="qty-{{ i.id }}" value="{{ 1 if i.id == 't0' else 0 }}">
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </fieldset>
+
+    <fieldset class="voucher-builder__step voucher-builder__amount">
+        <legend class="voucher-builder__legend"><span>2</span>{{ (vb + 'step2Amount') | t(locale) }}</legend>
+        <div class="voucher-builder__chips">
+            {% for a in [200, 300, 400, 500] %}{% if a >= shop.vouchers.minAmount %}
+            <button type="button" class="voucher-builder__chip" data-amount="{{ a }}">{{ a }} zł</button>
+            {% endif %}{% endfor %}
+        </div>
+        <label class="voucher-builder__field">
+            {{ (vb + 'amount') | t(locale) | replace('{min}', shop.vouchers.minAmount) }}
+            <span class="voucher-builder__suffix"><input type="number" name="amount" min="{{ shop.vouchers.minAmount }}" step="10" value="300" inputmode="numeric"><i>zł</i></span>
+        </label>
+    </fieldset>
+
+    <fieldset class="voucher-builder__step">
+        <legend class="voucher-builder__legend"><span>3</span>{{ (vb + 'step3') | t(locale) }}</legend>
+        <div class="voucher-builder__pair">
+            <label class="voucher-builder__field">{{ (vb + 'to') | t(locale) }}<input type="text" name="to" maxlength="60" autocomplete="off" placeholder="{{ (vb + 'toHint') | t(locale) }}"></label>
+            <label class="voucher-builder__field">{{ (vb + 'from') | t(locale) }}<input type="text" name="from" maxlength="60" placeholder="{{ (vb + 'fromHint') | t(locale) }}"></label>
+        </div>
+        <label class="voucher-builder__field">
+            <span class="voucher-builder__label-row">{{ (vb + 'message') | t(locale) }} <small data-count>0 / 200</small></span>
+            <textarea name="message" maxlength="200" rows="3" placeholder="{{ (vb + 'messageHint') | t(locale) }}"></textarea>
+        </label>
+    </fieldset>
+
+    <fieldset class="voucher-builder__step">
+        <legend class="voucher-builder__legend"><span>4</span>{{ (vb + 'step4') | t(locale) }}</legend>
+        <div class="voucher-builder__modes voucher-builder__modes--list">
+            <label class="voucher-builder__mode">
+                <input type="radio" name="delivery" value="pdf" checked>
+                <b>{{ (vb + 'deliveryPdf') | t(locale) }}</b>
+                <small>{{ (vb + 'deliveryPdfHint') | t(locale) }}</small>
+            </label>
+            <label class="voucher-builder__mode">
+                <input type="radio" name="delivery" value="pickup">
+                <b>{{ (vb + 'deliveryPaper') | t(locale) }}</b>
+                <small>{{ (vb + 'deliveryPaperHint') | t(locale) }}</small>
+            </label>
+            <label class="voucher-builder__mode">
+                <input type="radio" name="delivery" value="locker">
+                <b>{{ (vb + 'deliveryLocker') | t(locale) }}</b>
+                <small>{{ (vb + 'deliveryLockerHint') | t(locale) | replace('{price}', shop.vouchers.lockerPriceText) }}</small>
+            </label>
+        </div>
+
+        <p class="voucher-builder__pickup">{{ (vb + 'pickupNote') | t(locale) }} <a href="tel:{{ site.phone }}">571 092 150</a>{{ (vb + 'pickupNoteOr') | t(locale) }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+        {# Paczkomat: wyszukiwanie po kodzie pocztowym albo kodzie paczkomatu (publiczne API InPost, voucher.js) #}
+        <div class="voucher-builder__locker">
+            <label class="voucher-builder__field">
+                {{ (vb + 'locker') | t(locale) }}
+                <span class="voucher-builder__search">
+                    <input type="search" name="lockerQuery" autocomplete="postal-code" placeholder="{{ (vb + 'lockerHint') | t(locale) }}">
+                    <button type="button" class="voucher-builder__add" data-locker-search>{{ (vb + 'lockerSearch') | t(locale) }}</button>
+                </span>
+            </label>
+            <p class="voucher-builder__locker-msg" data-locker-msg data-none="{{ (vb + 'lockerNone') | t(locale) }}" data-fail="{{ (vb + 'lockerFail') | t(locale) }}" aria-live="polite"></p>
+            <div class="voucher-builder__locker-list" data-locker-list role="radiogroup"></div>
+            <p class="voucher-builder__help">{{ (vb + 'recipientIntro') | t(locale) }}</p>
+            <label class="voucher-builder__field">
+                {{ (vb + 'recipientName') | t(locale) }}
+                <input type="text" name="recipientName" autocomplete="name" maxlength="80" placeholder="{{ (vb + 'recipientNameHint') | t(locale) }}">
+            </label>
+            <label class="voucher-builder__field">
+                {{ (vb + 'recipientEmail') | t(locale) }}
+                <input type="email" name="recipientEmail" autocomplete="email" maxlength="100" placeholder="{{ (vb + 'recipientEmailHint') | t(locale) }}">
+            </label>
+            <label class="voucher-builder__field">
+                {{ (vb + 'phone') | t(locale) }}
+                <input type="tel" name="phone" autocomplete="tel" maxlength="16" placeholder="{{ (vb + 'phoneHint') | t(locale) }}">
+                <small class="voucher-builder__help">{{ (vb + 'phoneHelp') | t(locale) }}</small>
+            </label>
+        </div>
+    </fieldset>
+
+</form>

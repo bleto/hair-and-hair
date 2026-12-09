@@ -1,0 +1,179 @@
+---
+pagination:
+  data: translations.locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{% if locale == 'en' %}/en/terms/{% else %}/terms/{% endif %}"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ 'terms.title' | t(locale) }}"
+  description: "{{ 'terms.description' | t(locale) }}"
+---
+{# Regulamin sklepu: vouchery (worker/). Poradniki PDF usunięte 2026-12-09 – przy publikacji Materiałów wrócić z paragrafem o treściach cyfrowych (git history).
+   Szkolenia sprzedaje Manualni – nie dotyczy.
+   Zaakceptowany 2026-12-09. Po zmianie treści: nowa data w site.legalFrom (src/_data/site.js).
+   Wartości z kodu: ważność vouchera i cena wysyłki – src/_data/shop.js (vouchers). #}
+{% set v = shop.vouchers %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li>
+                    <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'terms.breadcrumb.home' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>{{ 'terms.breadcrumb.current' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'terms.breadcrumb.current' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page terms">
+    <div class="container">
+
+        {% if locale == 'en' %}
+        {% set s = ['General provisions', 'Technical requirements', 'Orders and payment', 'Gift vouchers', 'Withdrawal from a voucher purchase', 'Complaints', 'Personal data', 'Final provisions'] %}
+        {% else %}
+        {% set s = ['Postanowienia ogólne', 'Wymagania techniczne', 'Zamówienie i płatność', 'Vouchery podarunkowe', 'Odstąpienie od umowy (vouchery)', 'Reklamacje', 'Dane osobowe', 'Postanowienia końcowe'] %}
+        {% endif %}
+
+        <div class="terms__layout">
+        <nav class="terms__toc" aria-label="{% if locale == 'en' %}Contents{% else %}Spis treści{% endif %}">
+            <p class="terms__toc-title">{% if locale == 'en' %}Contents{% else %}Spis treści{% endif %}</p>
+            <ol>
+                {% for title in s %}<li><a href="#par-{{ loop.index }}">{{ title }}</a></li>{% endfor %}
+            </ol>
+        </nav>
+        <div class="terms__body">
+
+        {% if locale == 'en' %}
+        <section id="par-1"><h2><span>§ 1</span>{{ s[0] }}</h2><ol>
+            <li>These terms set out the rules for buying on hairandhair.pl: gift vouchers for the services of the Hair &amp; Hair clinic in Kraków.</li>
+            <li>The seller is {{ site.company.owner }}, conducting business activity under the name {{ site.businessName }}, {{ site.company.address }}, tax ID (NIP) {{ site.company.nip }}, REGON {{ site.company.regon }}, e-mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>, phone: {{ site.phone }}.</li>
+            <li>Head Spa training is sold by the Manualni academy on its own website and under its own terms – these terms do not apply to it.</li>
+        </ol></section>
+
+        <section id="par-2"><h2><span>§ 2</span>{{ s[1] }}</h2><ol>
+            <li>To place an order you need a device with internet access and an up-to-date web browser, an active e-mail address and a PDF reader to open the voucher.</li>
+            <li>Unlawful content must not be entered, including in the “For”, “From” and dedication fields of the voucher.</li>
+        </ol></section>
+
+        <section id="par-3"><h2><span>§ 3</span>{{ s[2] }}</h2><ol>
+            <li>Prices are given in Polish zloty (PLN) and are final prices. The cost of sending a printed voucher to an InPost parcel locker ({{ v.lockerPriceText }} zł) is shown before the order is placed.</li>
+            <li>Before paying, the buyer accepts these terms on the payment page.</li>
+            <li>Payments are handled by Stripe Payments Europe, Limited (Ireland). Available methods: BLIK, payment card, Apple Pay, Google Pay and other methods shown on the payment page.</li>
+            <li>The agreement is concluded once the payment is completed. The buyer receives a confirmation of purchase by e-mail.</li>
+        </ol></section>
+
+
+        <section id="par-4"><h2><span>§ 4</span>{{ s[3] }}</h2><ol>
+            <li>A gift voucher entitles its holder to the services listed on it (service voucher) or to services up to the amount stated on it (amount voucher) at the Hair &amp; Hair clinic in Kraków.</li>
+            <li>The voucher number and a link to download the voucher as a PDF are sent automatically to the e-mail address given at checkout, right after the payment is received (no later than within 1 business day).</li>
+            <li>On request, the buyer also receives a printed voucher with the same number in free gift packaging: to collect at the clinic on a date agreed with the clinic (free of charge) or sent to the chosen InPost parcel locker within 2 business days ({{ v.lockerPriceText }} zł). For shipping, the buyer provides the parcel recipient’s full name, e-mail address and phone number, which are passed to InPost.</li>
+            <li>The voucher is valid for {{ v.validFor.en }} from the date of purchase. The expiry date is shown on the voucher and in the e-mail. After that date the voucher cannot be used.</li>
+            <li>To use the voucher, book a visit via Booksy or by phone and give the voucher number. The voucher can be used once – after the visit it is marked as used, and its PDF or printout cannot be used again.</li>
+            <li>A service voucher covers the listed services even if their price changes. An amount voucher is used during one visit, for one or more services; if the services cost more, the difference is paid at the clinic, and any unused balance is not refunded.</li>
+            <li>The voucher cannot be exchanged for cash. If the e-mail is lost, the clinic will send the voucher link again.</li>
+        </ol></section>
+
+        <section id="par-5"><h2><span>§ 5</span>{{ s[4] }}</h2><ol>
+            <li>A consumer may withdraw from a voucher purchase within 14 days of the purchase without giving a reason, as long as the voucher has not been used. It is enough to send a statement to <a href="mailto:{{ site.email }}">{{ site.email }}</a> with the voucher number. The model withdrawal form (Annex 2 to the Polish Consumer Rights Act) may be used, but is not required.</li>
+            <li>We refund all payments, including the shipping cost, within 14 days of receiving the statement, using the same payment method. The voucher is then cancelled; a printed voucher does not need to be returned.</li>
+        </ol></section>
+
+        <section id="par-6"><h2><span>§ 6</span>{{ s[5] }}</h2><ol>
+            <li>The seller is responsible for the conformity of the vouchers with the agreement.</li>
+            <li>Complaints (e.g. a voucher that cannot be downloaded or opened, an error on the voucher) can be sent to <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Please include the voucher number and a description of the problem.</li>
+            <li>We respond to a complaint within 14 days. If we do not respond within that time, the complaint is deemed accepted.</li>
+            <li>A consumer may use out-of-court complaint and redress procedures, e.g. the help of a municipal or district consumer ombudsman or the Trade Inspection in Kraków. More information: <a href="https://uokik.gov.pl" target="_blank" rel="noopener noreferrer">uokik.gov.pl</a>.</li>
+        </ol></section>
+
+        <section id="par-7"><h2><span>§ 7</span>{{ s[6] }}</h2><ol>
+            <li>Personal data is processed in accordance with the <a href="/en/privacy/">Privacy Policy</a>.</li>
+            <li>To fulfil the order, data is passed to: Stripe (payment), Resend (sending e-mails), Cloudflare (server handling voucher orders) and – when shipping to a parcel locker – InPost (recipient’s name, e-mail address and phone number). The full list of recipients is in § 3 of the <a href="/en/privacy/#par-3">Privacy Policy</a>.</li>
+        </ol></section>
+
+        <section id="par-8"><h2><span>§ 8</span>{{ s[7] }}</h2><ol>
+            <li>The consumer provisions of these terms (withdrawal, complaints) also apply to a natural person running a business who buys for purposes not of a professional nature for them (Art. 38a of the Polish Consumer Rights Act).</li>
+            <li>Polish law applies. This does not deprive the consumer of the protection guaranteed by the mandatory provisions of the law of their country of residence.</li>
+            <li>Changes to these terms do not apply to orders placed before the change.</li>
+            <li>These terms are effective from {{ site.legalFrom.en }}.</li>
+        </ol></section>
+        {% else %}
+        <section id="par-1"><h2><span>§ 1</span>{{ s[0] }}</h2><ol>
+            <li>Regulamin określa zasady zakupów na stronie hairandhair.pl: voucherów podarunkowych na usługi gabinetu Hair &amp; Hair w Krakowie.</li>
+            <li>Sprzedawcą jest {{ site.company.owner }} prowadząca działalność gospodarczą pod firmą {{ site.businessName }}, {{ site.company.address }}, NIP {{ site.company.nip }}, REGON {{ site.company.regon }}, e-mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a>, tel.: {{ site.phone }}.</li>
+            <li>Szkolenie Head Spa sprzedaje akademia Manualni na swojej stronie i na podstawie własnego regulaminu – niniejszy regulamin go nie dotyczy.</li>
+        </ol></section>
+
+        <section id="par-2"><h2><span>§ 2</span>{{ s[1] }}</h2><ol>
+            <li>Do złożenia zamówienia potrzebne są: urządzenie z dostępem do internetu i aktualną przeglądarką, aktywny adres e-mail oraz program do odczytu plików PDF (voucher).</li>
+            <li>Zakazane jest wpisywanie treści o charakterze bezprawnym, w tym w polach „Dla”, „Od” i w dedykacji na voucherze.</li>
+        </ol></section>
+
+        <section id="par-3"><h2><span>§ 3</span>{{ s[2] }}</h2><ol>
+            <li>Ceny podane są w złotych polskich (PLN) i są cenami końcowymi. Koszt wysyłki vouchera papierowego do Paczkomatu InPost ({{ v.lockerPriceText }} zł) jest podawany przed złożeniem zamówienia.</li>
+            <li>Przed zapłatą kupujący akceptuje regulamin na stronie płatności.</li>
+            <li>Płatności obsługuje Stripe Payments Europe, Limited (Irlandia). Dostępne metody: BLIK, karta płatnicza, Apple Pay, Google Pay oraz inne metody widoczne na stronie płatności.</li>
+            <li>Umowa zostaje zawarta z chwilą opłacenia zamówienia. Potwierdzenie zakupu kupujący otrzymuje e-mailem.</li>
+        </ol></section>
+
+
+        <section id="par-4"><h2><span>§ 4</span>{{ s[3] }}</h2><ol>
+            <li>Voucher podarunkowy uprawnia jego posiadacza do skorzystania w gabinecie Hair &amp; Hair w Krakowie z usług wymienionych na voucherze (voucher na usługi) albo z usług do kwoty na nim wskazanej (voucher kwotowy).</li>
+            <li>Numer vouchera i link do pobrania vouchera w formacie PDF są wysyłane automatycznie na adres e-mail podany przy płatności, niezwłocznie po jej zaksięgowaniu (najpóźniej w ciągu 1 dnia roboczego).</li>
+            <li>Na życzenie kupujący otrzymuje także voucher papierowy z tym samym numerem w bezpłatnym opakowaniu prezentowym: do odbioru w gabinecie w terminie uzgodnionym z gabinetem (bezpłatnie) albo wysłany do wybranego Paczkomatu InPost w ciągu 2 dni roboczych ({{ v.lockerPriceText }} zł). Do wysyłki kupujący podaje imię i nazwisko, adres e-mail i numer telefonu odbiorcy paczki, które przekazujemy InPost.</li>
+            <li>Voucher jest ważny {{ v.validFor.pl }} od dnia zakupu. Data ważności jest podana na voucherze i w e-mailu. Po jej upływie voucher nie może zostać wykorzystany.</li>
+            <li>Aby wykorzystać voucher, należy umówić wizytę przez Booksy lub telefonicznie i podać numer vouchera. Voucher jest jednorazowy – po wizycie zostaje oznaczony jako wykorzystany, a jego PDF ani wydruk nie mogą zostać użyte ponownie.</li>
+            <li>Voucher na usługi obejmuje wymienione usługi także w przypadku zmiany ich ceny. Voucher kwotowy wykorzystuje się podczas jednej wizyty, na jedną lub kilka usług; przy wyższej cenie usług różnicę dopłaca się w gabinecie, a niewykorzystana część kwoty nie podlega zwrotowi.</li>
+            <li>Voucher nie podlega wymianie na gotówkę. W razie utraty maila gabinet prześle link do vouchera ponownie.</li>
+        </ol></section>
+
+        <section id="par-5"><h2><span>§ 5</span>{{ s[4] }}</h2><ol>
+            <li>Konsument może odstąpić od umowy zakupu vouchera w ciągu 14 dni od zakupu bez podawania przyczyny, jeśli voucher nie został wykorzystany. Wystarczy wysłać oświadczenie na adres <a href="mailto:{{ site.email }}">{{ site.email }}</a>, podając numer vouchera. Można skorzystać z wzoru formularza odstąpienia (załącznik nr 2 do ustawy o prawach konsumenta), ale nie jest to obowiązkowe.</li>
+            <li>Zwracamy wszystkie dokonane płatności, łącznie z kosztem wysyłki, w ciągu 14 dni od otrzymania oświadczenia, tą samą metodą płatności. Voucher zostaje wtedy anulowany; vouchera papierowego nie trzeba odsyłać.</li>
+        </ol></section>
+
+        <section id="par-6"><h2><span>§ 6</span>{{ s[5] }}</h2><ol>
+            <li>Sprzedawca odpowiada za zgodność voucherów z umową.</li>
+            <li>Reklamacje (np. brak możliwości pobrania lub otwarcia vouchera, błąd na voucherze) można zgłaszać na adres <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Prosimy podać numer vouchera i opis problemu.</li>
+            <li>Na reklamację odpowiadamy w ciągu 14 dni. Brak odpowiedzi w tym terminie oznacza uznanie reklamacji.</li>
+            <li>Konsument może skorzystać z pozasądowych sposobów rozpatrywania reklamacji i dochodzenia roszczeń, np. pomocy miejskiego lub powiatowego rzecznika konsumentów albo Wojewódzkiego Inspektoratu Inspekcji Handlowej w Krakowie. Więcej informacji: <a href="https://uokik.gov.pl" target="_blank" rel="noopener noreferrer">uokik.gov.pl</a>.</li>
+        </ol></section>
+
+        <section id="par-7"><h2><span>§ 7</span>{{ s[6] }}</h2><ol>
+            <li>Dane osobowe są przetwarzane zgodnie z <a href="/privacy/">Polityką prywatności</a>.</li>
+            <li>W celu realizacji zamówienia dane przekazujemy: Stripe (płatność), Resend (wysyłka e-maili), Cloudflare (serwer obsługujący zamówienia voucherów) oraz – przy wysyłce do Paczkomatu – InPost (imię i nazwisko, adres e-mail i numer telefonu odbiorcy). Pełna lista odbiorców danych: § 3 <a href="/privacy/#par-3">Polityki prywatności</a>.</li>
+        </ol></section>
+
+        <section id="par-8"><h2><span>§ 8</span>{{ s[7] }}</h2><ol>
+            <li>Postanowienia dotyczące konsumentów (odstąpienie od umowy, reklamacje) stosuje się także do osoby fizycznej prowadzącej działalność gospodarczą, która kupuje w celu niezwiązanym bezpośrednio z jej działalnością zawodową (art. 38a ustawy o prawach konsumenta).</li>
+            <li>W sprawach nieuregulowanych stosuje się prawo polskie. Nie pozbawia to konsumenta ochrony, jaką zapewniają mu bezwzględnie obowiązujące przepisy prawa państwa jego zwykłego pobytu.</li>
+            <li>Zmiana regulaminu nie dotyczy zamówień złożonych przed zmianą.</li>
+            <li>Regulamin obowiązuje od {{ site.legalFrom.pl }}</li>
+        </ol></section>
+        {% endif %}
+        </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Spis treści: podświetla paragraf, który jest właśnie czytany
+    (() => {
+        const links = new Map([...document.querySelectorAll('.terms__toc a')].map((a) => [a.hash.slice(1), a]));
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            links.forEach((a) => a.classList.remove('is-active'));
+            links.get(e.target.id)?.classList.add('is-active');
+        }), { rootMargin: '-120px 0px -65% 0px' });
+        document.querySelectorAll('.terms__body > section').forEach((sec) => io.observe(sec));
+    })();
+</script>

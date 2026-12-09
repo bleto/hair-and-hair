@@ -22,7 +22,7 @@
           <div class="main-header__language-switcher">
             <a href="{{ page.url | alternateUrl('pl') }}" class="{% if locale == 'pl' or not locale %}active{% endif %}" title="Polski">PL</a>
             <span class="separator">|</span>
-            <a href="{{ page.url | alternateUrl('en') }}" class="{% if locale == 'en' %}active{% endif %}" title="English">EN</a>
+            <a href="{{ '/en/' if plOnly else (page.url | alternateUrl('en')) }}" class="{% if locale == 'en' %}active{% endif %}" title="English">EN</a>
           </div>
           <div class="main-header__btn-box">
             <a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}" class="thm-btn main-header__btn">{{ 'header.bookNow' | t(locale) }}</a>
@@ -46,7 +46,7 @@
             <li class="{% if (page.url == '/' and locale == 'pl') or (page.url == '/en/' and locale == 'en') %}current{% endif %}">
               <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}" data-route="home">{{ 'nav.home' | t(locale) }}</a>
             </li>
-            <li class="dropdown {% if '/consultations' in page.url or '/en/consultations' in page.url or '/treatments' in page.url or '/en/treatments' in page.url or '/consultations-online' in page.url or '/en/consultations-online' in page.url %}current{% endif %}">
+            <li class="dropdown {% if '/problemy/' in page.url or '/artykuly/' in page.url or '/consultations' in page.url or '/en/consultations' in page.url or '/treatments' in page.url or '/en/treatments' in page.url or '/consultations-online' in page.url or '/en/consultations-online' in page.url %}current{% endif %}">
               <a href="#">{{ 'nav.trichology' | t(locale) }}</a>
               <ul>
                 <li class="{% if page.url == '/consultations/' or page.url == '/en/consultations/' %}current{% endif %}">
@@ -58,10 +58,41 @@
                 <li class="{% if page.url == '/treatments/' or page.url == '/en/treatments/' %}current{% endif %}">
                   <a href="{% if locale == 'en' %}/en/treatments/{% else %}/treatments/{% endif %}" data-route="treatments">{{ 'nav.treatments' | t(locale) }}</a>
                 </li>
+                {% if locale == 'pl' and problems.items.length %}
+                <li class="{% if '/problemy/' in page.url %}current{% endif %}">
+                  <a href="/problemy/">{{ 'nav.problems' | t(locale) }}</a>
+                </li>
+                {% endif %}
+                {% if locale == 'pl' and articles.items.length %}
+                <li class="{% if '/artykuly/' in page.url %}current{% endif %}">
+                  <a href="/artykuly/">{{ 'articles.h1' | t(locale) }}</a>
+                </li>
+                {% endif %}
               </ul>
             </li>
             <li class="{% if page.url == '/head-spa/' or page.url == '/en/head-spa/' %}current{% endif %}">
               <a href="{% if locale == 'en' %}/en/head-spa/{% else %}/head-spa/{% endif %}" data-route="head-spa">{{ 'nav.headSpa' | t(locale) }}</a>
+            </li>
+            {% set shopBase = '/en/shop/' if locale == 'en' else '/shop/' %}
+            <li class="dropdown {% if '/shop/' in page.url %}current{% endif %}">
+              <a href="{{ shopBase }}">{{ 'nav.shop' | t(locale) }}</a>
+              <ul>
+                {% if shop.materials.visible %}
+                <li class="{% if '/shop/materials/' in page.url %}current{% endif %}">
+                  <a href="{{ shopBase }}materials/">{{ 'nav.materials' | t(locale) }}{% if not shop.materials.published %} <span class="draft-badge">SZKIC</span>{% endif %}</a>
+                </li>
+                {% endif %}
+                {% if shop.vouchers.visible %}
+                <li class="{% if '/shop/vouchers/' in page.url %}current{% endif %}">
+                  <a href="{{ shopBase }}vouchers/">{{ 'nav.vouchers' | t(locale) }}</a>
+                </li>
+                {% endif %}
+                {% if shop.trainings.visible and locale == 'pl' %}
+                <li class="{% if '/shop/trainings/' in page.url %}current{% endif %}">
+                  <a href="/shop/trainings/">{{ 'nav.trainings' | t(locale) }}</a>
+                </li>
+                {% endif %}
+              </ul>
             </li>
             <li class="{% if page.url == '/pricing/' or page.url == '/en/pricing/' %}current{% endif %}">
               <a href="{% if locale == 'en' %}/en/pricing/{% else %}/pricing/{% endif %}" data-route="pricing">{{ 'nav.pricing' | t(locale) }}</a>
@@ -75,7 +106,7 @@
         <div class="main-menu__right">
           <div class="main-menu__language-switcher-mobile">
             <a href="{{ page.url | alternateUrl('pl') }}" class="{% if locale == 'pl' or not locale %}active{% endif %}" title="Polski">PL</a>
-            <a href="{{ page.url | alternateUrl('en') }}" class="{% if locale == 'en' %}active{% endif %}" title="English">EN</a>
+            <a href="{{ '/en/' if plOnly else (page.url | alternateUrl('en')) }}" class="{% if locale == 'en' %}active{% endif %}" title="English">EN</a>
           </div>
           <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
         </div>

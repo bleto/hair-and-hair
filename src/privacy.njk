@@ -1,0 +1,297 @@
+---
+pagination:
+  data: translations.locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{% if locale == 'en' %}/en/privacy/{% else %}/privacy/{% endif %}"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ 'privacy.title' | t(locale) }}"
+  description: "{{ 'privacy.description' | t(locale) }}"
+---
+{# Polityka prywatności i cookies – przepisana z PDF (dawne src/assets/files/privacy_*.pdf z 01.01.2026; data obecnej wersji: site.legalFrom).
+   Zmiany względem PDF: adres e-mail z site.email, poprawione literówki i numeracja w wersji EN,
+   uzupełniony pusty punkt „Deklaracja dotycząca plików cookies” (§ 5 ust. 8) na podstawie tego, czego strona faktycznie używa,
+   dodany § 3 „Sklep internetowy – vouchery” (2026-12-09; do weryfikacji prawnej). Odbiorcy danych muszą się zgadzać z regulaminem § 8.
+   Wygląd i spis treści jak w regulaminie (klasy .terms). #}
+{% set c = site.company %}
+{% set mail = '<a href="mailto:' + site.email + '">' + site.email + '</a>' %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li>
+                    <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'privacy.breadcrumb.home' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>{{ 'privacy.breadcrumb.current' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'privacy.breadcrumb.current' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page terms">
+    <div class="container">
+        {% if locale == 'en' %}
+        {% set s = ['General provisions', 'Processing of personal data', 'Online shop – gift vouchers', 'Joint controllership – Facebook and Instagram', 'Cookies', 'Changes to the Privacy Policy'] %}
+        {% set ctrl %}Natalia Kuklińska, conducting business activity under the name {{ site.businessName }}, {{ c.address }}, tax identification number (NIP): {{ c.nip }}, REGON: {{ c.regon }}{% endset %}
+        {% else %}
+        {% set s = ['Postanowienia ogólne', 'Przetwarzanie danych osobowych', 'Sklep internetowy – vouchery podarunkowe', 'Współadministrowanie – Facebook i Instagram', 'Pliki cookies', 'Zmiany Polityki Prywatności'] %}
+        {% set ctrl %}Natalia Kuklińska prowadząca działalność gospodarczą pod firmą {{ site.businessName }}, {{ c.address }}, posiadająca NIP: {{ c.nip }}, REGON: {{ c.regon }}{% endset %}
+        {% endif %}
+
+        <div class="terms__layout">
+        <nav class="terms__toc" aria-label="{% if locale == 'en' %}Contents{% else %}Spis treści{% endif %}">
+            <p class="terms__toc-title">{% if locale == 'en' %}Contents{% else %}Spis treści{% endif %}</p>
+            <ol>
+                {% for title in s %}<li><a href="#par-{{ loop.index }}">{{ title }}</a></li>{% endfor %}
+            </ol>
+        </nav>
+        <div class="terms__body">
+
+        {% if locale == 'en' %}
+        <section id="par-1"><h2><span>§ 1</span>{{ s[0] }}</h2><ol>
+            <li>This Privacy and Cookie Policy (hereinafter: Policy) sets out the rules for the processing of personal data and the use of cookies on the website https://hairandhair.pl/ and its subpages (hereinafter: Website) operated by {{ ctrl | safe }} (hereinafter: HAIR&amp;HAIR).</li>
+            <li>Personal data is information about an identified or identifiable natural person (‘data subject’). An identifiable natural person is one who can be identified, directly or indirectly, in particular by reference to an identifier such as a name, an identification number, location data, an online identifier or one or more factors specific to the physical, physiological, genetic, mental, economic, cultural or social identity of that natural person.</li>
+            <li>Personal data collected by HAIR&amp;HAIR through the Website is processed in accordance with Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) (hereinafter: GDPR).</li>
+            <li>HAIR&amp;HAIR makes every effort to protect privacy and the information provided therein. HAIR&amp;HAIR selects and applies appropriate technical measures, including programming and organisational measures, to ensure the protection of personal data being processed, in particular to protect data against unauthorised access, disclosure, loss and destruction, unauthorised modification and illegal processing.</li>
+            <li>HAIR&amp;HAIR informs that the use of the Website requires the use of the public Internet network. HAIR&amp;HAIR points out that the use of the Website may involve risks related to third-party interference in the transmission of data sent via the Internet between the Website and its user.</li>
+        </ol></section>
+
+        <section id="par-2"><h2><span>§ 2</span>{{ s[1] }}</h2><ol>
+            <li>The controller of personal data processed in connection with the use of the Website is {{ ctrl | safe }} (hereinafter: Administrator).</li>
+            <li>The Administrator has not appointed a Data Protection Officer. In matters related to the processing of personal data, you may contact the Administrator at the address of the registered office indicated in section 1 above or by e-mail at {{ mail | safe }}.</li>
+            <li>The Administrator processes personal data within the Website for the following purposes, scope and legal basis:
+                <ol>
+                    <li>in order to provide access to content posted on the Website – personal data related to activity on the Website, i.e. information about viewed content, data about device sessions, operating system, browser, location, unique ID, IP address – pursuant to Article 6(1)(b) of the GDPR;</li>
+                    <li>in order to respond to a request from a Website user in connection with their contact with the Administrator – personal data provided in the message content – pursuant to Article 6(1)(f) of the GDPR (the legitimate interest in this case is to ensure contact with persons interested in the activity and to maintain ongoing communication);</li>
+                    <li>in order to keep statistics on the use of individual functionalities of the Website, facilitate the use of the Website and ensure the IT security of the Website – personal data concerning activity on the Website and the amount of time spent on each subpage of the Website, search history, location, IP address, device identifier, data concerning the web browser and operating system – pursuant to Article 6(1)(f) of the GDPR;</li>
+                    <li>for the purpose of establishing and pursuing claims and defending against claims in court proceedings and before other enforcement authorities – personal data provided in connection with the use of the Website – pursuant to Article 6(1)(f) of the GDPR;</li>
+                    <li>for the purpose of marketing its own products and remarketing – e-mail address, data on activity on the Website, including activity recorded and stored using cookies, in particular activity history, services ordered, search history, activity history on the Website. For remarketing, the Administrator uses data about activity on the Website to deliver marketing messages outside the Website and uses the services of external providers for this purpose. These consist of displaying the Administrator's messages on websites other than the Website – pursuant to Article 6(1)(a) of the GDPR.</li>
+                </ol>
+            </li>
+            <li>Furthermore, the personal data of Website users may be processed for the purposes of administering and managing the page and groups on social media platforms (including Facebook and Instagram) in the case of data processing on these social media platforms. This data will only be processed if the user decides to like the account, join the group, select the “Follow” option or otherwise leave their data on the HAIR&amp;HAIR account on the above-mentioned portals, e.g. in the form of a post or comment.</li>
+            <li>The recipients of personal data may be entities cooperating with the Administrator in the scope of services provided to the Administrator (e.g. subcontractors) or supporting the Administrator's current business processes, such as entities providing operational and IT services, including hosting and e-mail services. These entities act on behalf of the Administrator or independently determine the purposes and means of data processing.</li>
+            <li>The entities referred to in section 5 above may operate within the EEA and in third countries, therefore it is possible to transfer personal data of Website users to third countries (outside the EEA), but only to recipients who guarantee data protection and security, including through:
+                <ol type="a">
+                    <li>cooperation with entities processing personal data in countries for which the European Commission has issued a decision confirming an adequate level of protection,</li>
+                    <li>the use of standard contractual clauses issued by the European Commission or by a supervisory authority and approved by the European Commission.</li>
+                </ol>
+            </li>
+            <li>Personal data will be stored:
+                <ol>
+                    <li>personal data collected in connection with the provision of services will be processed for the duration of the provision of services, and after that time for the lifetime of cookies in accordance with the information on cookies;</li>
+                    <li>data collected via the contact form – data contained in the message will be processed for the duration of the response period, and thereafter for a period of 3 years for evidentiary purposes and to defend against claims, subject to points 3 and 4 below;</li>
+                    <li>data processed on the basis of the Administrator's legitimate interest – will be processed until an objection is raised;</li>
+                    <li>data processed on the basis of consent – will be processed until consent is withdrawn.</li>
+                </ol>
+            </li>
+            <li>The rules relating to the page/fanpage/group are set by the Administrator, while the rules for using the social media portal on which the page/fanpage/group is placed are set by the entity managing that portal.</li>
+            <li>In accordance with the GDPR, the data subject has the right to:
+                <ol>
+                    <li>request access to their personal data;</li>
+                    <li>request the rectification of their personal data;</li>
+                    <li>request the deletion of their personal data;</li>
+                    <li>request restriction of processing of personal data;</li>
+                    <li>object to the processing of personal data;</li>
+                    <li>request the transfer of personal data.</li>
+                </ol>
+                The Administrator shall respond to the request of the data subject without undue delay, and in any case no later than one month after receiving the request. The one-month period referred to in the previous sentence may be extended if necessary due to the complexity or number of requests.
+            </li>
+            <li>In the case of personal data processing based on consent, the data subject may withdraw their consent to the processing of personal data. Withdrawal of consent does not affect the lawfulness of processing based on consent before its withdrawal.</li>
+            <li>If the data subject considers that the processing of their personal data infringes the GDPR, they have the right to lodge a complaint with a supervisory authority, in particular in the Member State of their habitual residence, place of work or place of the alleged infringement. In Poland, the supervisory authority within the meaning of the GDPR is the President of the Personal Data Protection Office.</li>
+            <li>Providing certain personal data is a prerequisite for using specific services and functionalities of the Website (mandatory data). The Administrator marks mandatory data. Failure to provide such data will result in the inability to provide specific services and functionalities. Apart from data marked as mandatory, providing other personal data is voluntary.</li>
+        </ol></section>
+
+        <section id="par-3"><h2><span>§ 3</span>{{ s[2] }}</h2><ol>
+            <li>In connection with the purchase of a gift voucher in the shop on the Website, the Administrator processes: the buyer’s e-mail address, the data entered in the voucher creator (the recipient’s name, who the voucher is from, the dedication), and – for delivery to an InPost parcel locker – the parcel recipient’s full name, e-mail address and phone number and the parcel locker code, as well as information about the order and payment (voucher number, amount, payment date, transaction identifier). The Administrator does not receive payment card details or online banking login details.</li>
+            <li>The data is processed for the following purposes and on the following legal bases:
+                <ol>
+                    <li>concluding and performing the voucher sale agreement, including sending the voucher by e-mail or to a parcel locker and redeeming the voucher at the clinic – Article 6(1)(b) of the GDPR;</li>
+                    <li>fulfilling obligations under tax and accounting law – Article 6(1)(c) of the GDPR;</li>
+                    <li>handling complaints and withdrawals from the agreement and establishing, pursuing and defending against claims – Article 6(1)(f) of the GDPR.</li>
+                </ol>
+            </li>
+            <li>Providing an e-mail address is necessary to conclude the agreement (the voucher is sent to this address); the parcel recipient’s full name, e-mail address and phone number are required only for delivery to a parcel locker. The recipient’s name, the sender and the dedication are optional.</li>
+            <li>To process the order, the data is passed to the following entities, which process it on behalf of the Administrator or – to the extent of their own services – as separate controllers:
+                <ol>
+                    <li>Stripe Payments Europe, Limited, Dublin, Ireland – payment processing; Stripe is a separate controller of payment data;</li>
+                    <li>Cloudflare, Inc., San Francisco, USA – the server handling orders and the voucher register;</li>
+                    <li>Plus Five Five, Inc. (operator of the Resend service), USA – sending e-mails with the voucher;</li>
+                    <li>InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków, Poland (KRS 0000543759) – delivery of the printed voucher to a parcel locker (recipient’s full name, e-mail address, phone number and parcel locker code);</li>
+                    <li>ImprovMX Incorporated, Dover, Delaware, USA – forwarding of e-mails sent to {{ site.email }} to the Administrator’s mailbox;</li>
+                    <li>Google Ireland Limited, Dublin, Ireland (Gmail) – the Administrator’s mailbox;</li>
+                    <li>GitHub, Inc., San Francisco, USA (GitHub Pages) – hosting of the Website.</li>
+                </ol>
+                Data is transferred outside the EEA on the terms described in § 2(6).
+            </li>
+            <li>Order data is stored for the period of validity of the voucher and until it is redeemed, and then until the limitation period for claims expires; accounting documents – for 5 years from the end of the calendar year in which the tax payment deadline expired.</li>
+            <li>E-mails sent in connection with an order are transactional. The Administrator does not use the e-mail address provided at purchase to send a newsletter without separate consent.</li>
+        </ol></section>
+
+        <section id="par-4"><h2><span>§ 4</span>{{ s[3] }}</h2><ol>
+            <li>HAIR&amp;HAIR maintains accounts on the social media platforms Facebook and Instagram.</li>
+            <li>The controllers of data processed for statistical purposes collected via Facebook and Instagram are {{ ctrl | safe }} (hereinafter: Administrator) and Meta Platforms Ireland Limited, with its registered office at 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Ireland (hereinafter: Joint Controller). These data are processed on the basis of joint controllership by the above-mentioned entities. Detailed rules regarding joint controllership, including information about your rights, are described at <a href="https://www.facebook.com/business/help/144825579583746?id=939256796236247" target="_blank" rel="noopener noreferrer">facebook.com/business/help</a>.</li>
+            <li>The Administrator processes data on its Facebook and Instagram accounts based on the Administrator's legitimate interest, i.e. pursuant to Article 6(1)(f) of the GDPR, consisting in analysing user activity and preferences in order to improve the functionalities used and services provided.</li>
+            <li>In matters relating to personal data, you may contact both the Administrator and the Joint Controller.</li>
+        </ol></section>
+
+        <section id="par-5"><h2><span>§ 5</span>{{ s[4] }}</h2><ol>
+            <li>Cookies are small packets of IT data, in particular small fragments of text, which are stored on the end devices (e.g. smartphones, computers) of Internet users by websites, including the Website, which they visit. Cookies contain a range of information that is often necessary for the proper functioning of websites (hereinafter: Cookies).</li>
+            <li>Cookies are used when browsing the Website.</li>
+            <li>The Cookies used by the Administrator are safe for the devices of the Website users.</li>
+            <li>The use of certain Cookies may require consent, which may be given by the Website user when first accessing the Website. Consent may be withdrawn at any time in the cookie settings available on the Website pages.</li>
+            <li>Every web browser allows you to disable Cookies for a specific website or for all websites.</li>
+            <li>Website users may change their cookie settings at any time in their web browser settings. Users may block automatic cookie handling completely or impose restrictions. Users may also browse the Website using the private browsing (incognito) option, in which Cookies are deleted when the browser window is closed.</li>
+            <li>The Administrator informs that restricting the use of Cookies may affect certain functions of the Website.</li>
+            <li>Declaration regarding the Cookies and similar technologies used on the Website:
+                <ol>
+                    <li><b>hah_cookie_consent</b> (browser storage – localStorage) – remembers the choice made in the cookie banner; necessary; kept until deleted in the browser settings;</li>
+                    <li><b>Google Analytics</b> (<code>_ga</code>, <code>_ga_*</code>) – visit statistics; set only after consent to analytical cookies is given in the banner; kept for up to 2 years; provider: Google Ireland Limited;</li>
+                    <li><b>Google Maps</b> – a map embedded on the home, contact and booking pages; when it is displayed, Google may save its own cookies;</li>
+                    <li><b>Booksy</b> – the online booking widget on the booking page; the provider of the booking system may save its own cookies;</li>
+                    <li><b>Stripe</b> – when a purchase is made in the shop, the payment takes place on the Stripe payment page (checkout.stripe.com), which uses cookies necessary for the payment and fraud prevention.</li>
+                </ol>
+            </li>
+        </ol></section>
+
+        <section id="par-6"><h2><span>§ 6</span>{{ s[5] }}</h2><ol>
+            <li>The Privacy Policy may be subject to change, of which the Administrator will inform users of the Website.</li>
+            <li>The Privacy Policy is effective from {{ site.legalFrom.en }}. The previous version was effective from 1 January 2026.</li>
+        </ol></section>
+
+        {% else %}
+        <section id="par-1"><h2><span>§ 1</span>{{ s[0] }}</h2><ol>
+            <li>Niniejsza Polityka prywatności i polityka cookies (dalej: Polityka) określa zasady przetwarzania danych osobowych oraz wykorzystywania plików cookies na stronie https://hairandhair.pl/ i jej podstronach (dalej: Strona internetowa) prowadzonej przez {{ ctrl | safe }} (dalej: HAIR&amp;HAIR).</li>
+            <li>Dane osobowe to informacje o zidentyfikowanej lub możliwej do zidentyfikowania osobie fizycznej („osobie, której dane dotyczą”). Możliwa do zidentyfikowania osoba fizyczna to osoba, którą można bezpośrednio lub pośrednio zidentyfikować, w szczególności na podstawie identyfikatora takiego jak imię i nazwisko, numer identyfikacyjny, dane o lokalizacji, identyfikator internetowy lub jeden bądź kilka szczególnych czynników określających fizyczną, fizjologiczną, genetyczną, psychiczną, ekonomiczną, kulturową lub społeczną tożsamość osoby fizycznej.</li>
+            <li>Dane osobowe zbierane przez HAIR&amp;HAIR z wykorzystaniem Strony internetowej przetwarzane są zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (ogólne rozporządzenie o ochronie danych) (dalej: RODO).</li>
+            <li>HAIR&amp;HAIR dokłada wszelkich starań w celu ochrony prywatności i informacji w nim podawanych. HAIR&amp;HAIR dobiera i stosuje odpowiednie środki techniczne, w tym środki programistyczne i organizacyjne, zapewniające ochronę przetwarzanych danych osobowych, w szczególności zabezpieczające dane przed ich udostępnieniem osobom nieuprawnionym, ujawnieniem, utratą i zniszczeniem, niedozwoloną modyfikacją, a także nielegalnym przetwarzaniem.</li>
+            <li>HAIR&amp;HAIR informuje, że korzystanie ze Strony internetowej wymaga pośrednictwa publicznej sieci Internet. HAIR&amp;HAIR zwraca uwagę, że korzystanie ze Strony internetowej może wiązać się z ryzykiem związanym z ingerencją osób trzecich w transmisję danych przesyłanych za pośrednictwem sieci Internet pomiędzy witryną Strony internetowej a jej użytkownikiem.</li>
+        </ol></section>
+
+        <section id="par-2"><h2><span>§ 2</span>{{ s[1] }}</h2><ol>
+            <li>Administratorem danych osobowych przetwarzanych w związku z korzystaniem ze Strony internetowej jest {{ ctrl | safe }} (dalej: Administrator).</li>
+            <li>Administrator nie wyznaczył Inspektora Ochrony Danych. W sprawach związanych z przetwarzaniem danych osobowych można kontaktować się z Administratorem na adres siedziby wskazany w ust. 1 powyżej albo mailowo na adres {{ mail | safe }}.</li>
+            <li>Administrator przetwarza w ramach Strony internetowej dane osobowe w następujących celach, zakresie i na podstawie prawnej:
+                <ol>
+                    <li>w celu świadczenia usług dostępu do treści zamieszczonych na Stronie internetowej – dane osobowe związane z aktywnością na Stronie internetowej, czyli informacje o przeglądanych treściach, dane o sesjach urządzenia, systemie operacyjnym, przeglądarce, lokalizacji, unikalnym ID, adresie IP – na podstawie art. 6 ust. 1 lit. b RODO;</li>
+                    <li>w celu udzielenia odpowiedzi na żądanie użytkownika Strony internetowej w związku z kontaktem przez niego z Administratorem – dane osobowe podane w treści wiadomości – na podstawie art. 6 ust. 1 lit. f RODO (uzasadnionym interesem w takim przypadku jest zapewnienie kontaktu osobom zainteresowanym działalnością oraz prowadzenie bieżącej komunikacji);</li>
+                    <li>w celu prowadzenia statystyk korzystania z poszczególnych funkcjonalności Strony internetowej, ułatwienia korzystania ze Strony internetowej oraz zapewnienia bezpieczeństwa informatycznego Strony internetowej – dane osobowe dotyczące aktywności na Stronie internetowej oraz ilości spędzanego czasu na każdej z podstron Strony internetowej, historię wyszukiwania, lokalizację, adres IP, identyfikator urządzenia, dane dotyczące przeglądarki internetowej oraz systemu operacyjnego – na podstawie art. 6 ust. 1 lit. f RODO;</li>
+                    <li>w celu ustalenia i dochodzenia roszczeń oraz obrony przed roszczeniami w postępowaniu sądowym oraz przed innymi organami egzekucyjnymi – dane osobowe podane w związku z korzystaniem ze Strony internetowej – na podstawie art. 6 ust. 1 lit. f RODO;</li>
+                    <li>w celu marketingu produktów własnych i remarketingu – adres mailowy, dane o aktywności na Stronie internetowej, w tym aktywności rejestrowane i przechowywane za pomocą plików cookies, w szczególności historia aktywności, zamówione usługi, historia wyszukiwania, historia aktywności na Stronie internetowej. Do remarketingu Administrator wykorzystuje dane o aktywności na Stronie internetowej, aby dotrzeć z komunikatami marketingowymi poza Stroną internetową, i w tym celu korzysta z usług dostawców zewnętrznych. Polegają one na wyświetlaniu komunikatów Administratora na innych stronach internetowych niż Strona internetowa – na podstawie art. 6 ust. 1 lit. a RODO.</li>
+                </ol>
+            </li>
+            <li>Ponadto dane osobowe użytkowników Strony internetowej mogą być przetwarzane w celach administrowania i zarządzania stroną i grupami na platformach społecznościowych (m.in. Facebook, Instagram) w przypadku przetwarzania danych na tych platformach społecznościowych. Dane te będą przetwarzane wyłącznie wtedy, gdy użytkownik zdecyduje się na polubienie konta, dołączenie do grupy, wybranie opcji „Obserwuj” lub w inny sposób zostawi swoje dane na koncie HAIR&amp;HAIR na ww. portalach, np. w formie umieszczenia wpisu lub komentarza.</li>
+            <li>Odbiorcami danych osobowych mogą być podmioty współpracujące z Administratorem w zakresie świadczonych na rzecz Administratora usług (np. podwykonawcy) lub wspierania bieżących procesów biznesowych Administratora, takie jak podmioty świadczące usługi operacyjne, IT, w tym usługi hostingu i poczty elektronicznej. Podmioty te działają w imieniu Administratora lub samodzielnie określają cele i sposoby przetwarzania danych.</li>
+            <li>Podmioty, o których mowa w ust. 5 powyżej, mogą działać na terenie EOG, jak i w państwach trzecich, w związku z tym istnieje możliwość przekazywania danych osobowych użytkowników Strony internetowej do państw trzecich (poza EOG), jednakże wyłącznie odbiorcom, którzy gwarantują ochronę i bezpieczeństwo danych m.in. poprzez:
+                <ol type="a">
+                    <li>współpracę z podmiotami przetwarzającymi dane osobowe w państwach, w odniesieniu do których została wydana decyzja Komisji Europejskiej stwierdzająca odpowiedni stopień ochrony,</li>
+                    <li>stosowanie standardowych klauzul umownych wydanych przez Komisję Europejską lub przez organ nadzorczy i zatwierdzonych przez Komisję Europejską.</li>
+                </ol>
+            </li>
+            <li>Dane osobowe będą przechowywane:
+                <ol>
+                    <li>dane osobowe zbierane w związku ze świadczeniem usług będą przetwarzane przez czas świadczenia usług, a po tym czasie przez czas żywotności plików cookies zgodnie z informacjami zawartymi w informacjach o plikach cookies;</li>
+                    <li>dane zebrane w ramach formularza kontaktowego – dane zawarte w treści wiadomości będą przetwarzane przez czas udzielania na nie odpowiedzi, a po tym czasie przez okres 3 lat dla celów dowodowych oraz w celu obrony przed roszczeniami, z zastrzeżeniem pkt 3 i 4 poniżej;</li>
+                    <li>dane przetwarzane na podstawie prawnie uzasadnionego interesu Administratora – będą przetwarzane do czasu zgłoszenia sprzeciwu;</li>
+                    <li>dane przetwarzane na podstawie zgody – będą przetwarzane do czasu wycofania zgody.</li>
+                </ol>
+            </li>
+            <li>Informuję, że zasady odnoszące się do strony/fanpage’a/grupy ustala Administrator, natomiast zasady korzystania z portalu społecznościowego, na którym umieszczona jest strona/fanpage/grupa, ustala podmiot zarządzający tymi portalami.</li>
+            <li>Zgodnie z RODO osoba, której dane dotyczą, ma prawo:
+                <ol>
+                    <li>żądać dostępu do swoich danych osobowych;</li>
+                    <li>żądać sprostowania swoich danych osobowych;</li>
+                    <li>żądać usunięcia swoich danych osobowych;</li>
+                    <li>żądać ograniczenia przetwarzania danych osobowych;</li>
+                    <li>wnieść sprzeciw wobec przetwarzania danych osobowych;</li>
+                    <li>żądać przenoszenia danych osobowych.</li>
+                </ol>
+                Administrator udzieli odpowiedzi na żądanie osoby, której dane dotyczą, bez zbędnej zwłoki – a w każdym przypadku nie później niż w terminie miesiąca od otrzymania żądania. Okres jednego miesiąca, o którym mowa w zdaniu poprzednim, może zostać w razie potrzeby przedłużony z uwagi na złożoność lub liczbę wniosków.
+            </li>
+            <li>W przypadku przetwarzania danych osobowych na podstawie zgody osoba, której dane dotyczą, może cofnąć zgodę na przetwarzanie danych osobowych. Cofnięcie zgody nie wpływa na zgodność z prawem przetwarzania, którego dokonano na podstawie zgody przed jej cofnięciem.</li>
+            <li>W przypadku gdy osoba, której dane dotyczą, uzna, że przetwarzanie jej danych osobowych narusza RODO, ma prawo wniesienia skargi do organu nadzorczego, w szczególności w państwie członkowskim swojego zwykłego pobytu, swojego miejsca pracy lub miejsca zarzucanego naruszenia. W Polsce organem nadzorczym w rozumieniu RODO jest Prezes Urzędu Ochrony Danych Osobowych.</li>
+            <li>Podanie niektórych danych osobowych jest warunkiem skorzystania z poszczególnych usług i funkcjonalności Strony internetowej (dane obligatoryjne). Administrator oznacza dane obligatoryjne. Konsekwencją niepodania tych danych jest brak możliwości świadczenia określonych usług i funkcjonalności. Poza danymi oznaczonymi jako obligatoryjne podanie innych danych osobowych jest dobrowolne.</li>
+        </ol></section>
+
+        <section id="par-3"><h2><span>§ 3</span>{{ s[2] }}</h2><ol>
+            <li>W związku z zakupem vouchera podarunkowego w sklepie na Stronie internetowej Administrator przetwarza: adres e-mail kupującego, dane wpisane w kreatorze vouchera (imię obdarowanego, od kogo, dedykacja), a przy wysyłce do Paczkomatu InPost – imię i nazwisko, adres e-mail i numer telefonu odbiorcy paczki oraz kod Paczkomatu, a także informacje o zamówieniu i płatności (numer vouchera, kwota, data płatności, identyfikator transakcji). Administrator nie otrzymuje danych karty płatniczej ani danych logowania do bankowości elektronicznej.</li>
+            <li>Dane przetwarzane są w następujących celach i na następujących podstawach prawnych:
+                <ol>
+                    <li>zawarcie i wykonanie umowy sprzedaży vouchera, w tym wysłanie vouchera e-mailem lub do Paczkomatu oraz realizacja vouchera w gabinecie – art. 6 ust. 1 lit. b RODO;</li>
+                    <li>wypełnienie obowiązków wynikających z przepisów podatkowych i rachunkowych – art. 6 ust. 1 lit. c RODO;</li>
+                    <li>rozpatrywanie reklamacji i odstąpień od umowy oraz ustalenie, dochodzenie i obrona przed roszczeniami – art. 6 ust. 1 lit. f RODO.</li>
+                </ol>
+            </li>
+            <li>Podanie adresu e-mail jest niezbędne do zawarcia umowy (na ten adres wysyłany jest voucher); imię i nazwisko, adres e-mail i numer telefonu odbiorcy paczki są wymagane wyłącznie przy wysyłce do Paczkomatu. Podanie imienia obdarowanego, nadawcy i dedykacji jest dobrowolne.</li>
+            <li>W celu realizacji zamówienia dane przekazywane są następującym podmiotom, które przetwarzają je w imieniu Administratora albo – w zakresie własnych usług – jako odrębni administratorzy:
+                <ol>
+                    <li>Stripe Payments Europe, Limited z siedzibą w Dublinie, Irlandia – obsługa płatności; Stripe jest odrębnym administratorem danych płatniczych;</li>
+                    <li>Cloudflare, Inc. z siedzibą w San Francisco, USA – serwer obsługujący zamówienia i rejestr voucherów;</li>
+                    <li>Plus Five Five, Inc. (operator usługi Resend), USA – wysyłka wiadomości e-mail z voucherem;</li>
+                    <li>InPost sp. z o.o. z siedzibą w Krakowie, ul. Pana Tadeusza 4, 30-727 Kraków (KRS 0000543759) – doręczenie papierowego vouchera do Paczkomatu (imię i nazwisko, adres e-mail i numer telefonu odbiorcy oraz kod Paczkomatu);</li>
+                    <li>ImprovMX Incorporated z siedzibą w Dover (Delaware), USA – przekazywanie wiadomości wysłanych na adres {{ site.email }} do skrzynki Administratora;</li>
+                    <li>Google Ireland Limited z siedzibą w Dublinie, Irlandia (Gmail) – skrzynka pocztowa Administratora;</li>
+                    <li>GitHub, Inc. z siedzibą w San Francisco, USA (GitHub Pages) – hosting Strony internetowej.</li>
+                </ol>
+                Przekazanie danych poza EOG odbywa się na zasadach opisanych w § 2 ust. 6.
+            </li>
+            <li>Dane zamówienia przechowywane są przez okres ważności vouchera i do czasu jego wykorzystania, a następnie do upływu okresu przedawnienia roszczeń; dokumenty księgowe – przez 5 lat od końca roku kalendarzowego, w którym upłynął termin płatności podatku.</li>
+            <li>Wiadomości e-mail wysyłane w związku z zamówieniem mają charakter transakcyjny. Administrator nie wykorzystuje adresu e-mail podanego przy zakupie do wysyłki newslettera bez odrębnej zgody.</li>
+        </ol></section>
+
+        <section id="par-4"><h2><span>§ 4</span>{{ s[3] }}</h2><ol>
+            <li>HAIR&amp;HAIR prowadzi swoje konta w portalach społecznościowych Facebook i Instagram.</li>
+            <li>Administratorem danych przetwarzanych na potrzeby statystyk zbieranych w ramach platformy Facebook i Instagram jest {{ ctrl | safe }} (dalej: Administrator) oraz Meta Platforms Ireland Limited z siedzibą pod adresem 4 Grand Canal Square, Grand Canal Harbour, Dublin 2, Irlandia (dalej: Współadministrator). Dane te są przetwarzane w oparciu o współadministrowanie przez ww. podmioty. Szczegółowe zasady dotyczące współadministrowania danymi, w tym informacje o przysługujących prawach, opisane zostały na stronie <a href="https://www.facebook.com/business/help/144825579583746?id=939256796236247" target="_blank" rel="noopener noreferrer">facebook.com/business/help</a>.</li>
+            <li>Administrator przetwarza dane na swoich kontach w portalach społecznościowych Facebook i Instagram w oparciu o uzasadniony interes Administratora, tj. na podstawie art. 6 ust. 1 lit. f RODO, polegający na prowadzeniu analiz aktywności użytkowników, a także ich preferencji, w celu poprawy stosowanych funkcjonalności i świadczonych usług.</li>
+            <li>W sprawach dotyczących danych osobowych można kontaktować się zarówno z Administratorem, jak i Współadministratorem.</li>
+        </ol></section>
+
+        <section id="par-5"><h2><span>§ 5</span>{{ s[4] }}</h2><ol>
+            <li>Pliki cookies (ciasteczka) stanowią niewielkie pakiety danych informatycznych, w szczególności małych fragmentów tekstu, które zapisywane są w urządzeniach końcowych (np. smartfonie, komputerze) użytkownika sieci Internet przez strony internetowe, w tym Stronę internetową, które osoba ta odwiedza. W plikach cookies zawartych jest szereg informacji, które są często niezbędne dla prawidłowego działania stron internetowych (dalej: Pliki Cookies).</li>
+            <li>Podczas przeglądania Strony internetowej stosowane są Pliki Cookies.</li>
+            <li>Stosowane przez Administratora Pliki Cookies są bezpieczne dla urządzeń użytkowników Strony internetowej.</li>
+            <li>Wykorzystywanie niektórych Plików Cookies może wymagać uzyskania zgody, która może zostać wyrażona przez użytkownika Strony internetowej w trakcie pierwszego wejścia na Stronę internetową. W dowolnej chwili zgoda może zostać wycofana w ustawieniach cookies dostępnych na stronach Strony internetowej.</li>
+            <li>Każda przeglądarka internetowa umożliwia wyłączenie Plików Cookies dla konkretnej witryny lub dla wszystkich witryn internetowych.</li>
+            <li>Użytkownicy Strony internetowej mogą dokonać w każdym czasie, w ustawieniach wykorzystywanej przez użytkownika przeglądarki internetowej, zmiany ustawień dotyczących Plików Cookies. Użytkownik może zablokować automatyczną obsługę Plików Cookies całkowicie bądź wprowadzić ograniczenia. Użytkownik może również przeglądać strony Strony internetowej z wykorzystaniem opcji przeglądania prywatnego (incognito), w której Pliki Cookies są usuwane po zamknięciu okna przeglądarki.</li>
+            <li>Administrator informuje, że wprowadzenie ograniczenia stosowania Plików Cookies może wpłynąć na niektóre funkcje Strony internetowej.</li>
+            <li>Deklaracja dotycząca stosowanych na Stronie internetowej Plików Cookies i podobnych technologii:
+                <ol>
+                    <li><b>hah_cookie_consent</b> (pamięć przeglądarki – localStorage) – zapamiętuje wybór dokonany w banerze cookies; niezbędny; przechowywany do czasu usunięcia w ustawieniach przeglądarki;</li>
+                    <li><b>Google Analytics</b> (<code>_ga</code>, <code>_ga_*</code>) – statystyki odwiedzin; zapisywane wyłącznie po wyrażeniu zgody na cookies analityczne w banerze; przechowywane do 2 lat; dostawca: Google Ireland Limited;</li>
+                    <li><b>Mapy Google</b> – mapa osadzona na stronie głównej, stronie kontaktu i stronie rezerwacji; przy jej wyświetleniu Google może zapisywać własne pliki cookies;</li>
+                    <li><b>Booksy</b> – moduł rezerwacji wizyt na stronie rezerwacji; dostawca systemu rezerwacji może zapisywać własne pliki cookies;</li>
+                    <li><b>Stripe</b> – przy zakupie w sklepie płatność odbywa się na stronie płatności Stripe (checkout.stripe.com), która wykorzystuje pliki cookies niezbędne do realizacji płatności i ochrony przed oszustwami.</li>
+                </ol>
+            </li>
+        </ol></section>
+
+        <section id="par-6"><h2><span>§ 6</span>{{ s[5] }}</h2><ol>
+            <li>Polityka Prywatności może ulec zmianie, o czym Administrator poinformuje użytkowników Strony internetowej.</li>
+            <li>Polityka Prywatności obowiązuje od {{ site.legalFrom.pl }} Poprzednia wersja obowiązywała od 01.01.2026 r.</li>
+        </ol></section>
+        {% endif %}
+        </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Spis treści: podświetla paragraf, który jest właśnie czytany (jak w regulaminie)
+    (() => {
+        const links = new Map([...document.querySelectorAll('.terms__toc a')].map((a) => [a.hash.slice(1), a]));
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            links.forEach((a) => a.classList.remove('is-active'));
+            links.get(e.target.id)?.classList.add('is-active');
+        }), { rootMargin: '-120px 0px -65% 0px' });
+        document.querySelectorAll('.terms__body > section').forEach((sec) => io.observe(sec));
+    })();
+</script>

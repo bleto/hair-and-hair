@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/consultations-online/{% else %}/consultations-online/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -12,7 +13,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/red_hair.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/red_hair.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -23,7 +24,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ 'consultationsOnline.breadcrumb.current' | t(locale) }}</li>
             </ul>
-            <h1 style="color: #fff">{{ 'consultationsOnline.title' | t(locale) }}</h1>
+            <h1 style="color: #fff">{{ 'consultationsOnline.h1' | t(locale) }}</h1>
         </div>
     </div> 
 </section>
@@ -71,7 +72,7 @@ eleventyComputed:
                 <div class="client-issues__left">
                     <div class="client-issues__img-box">
                         <div class="client-issues__img">
-                            <img src="/assets/images/resources/consultation-online.jpg" alt="{{ 'consultationsOnline.imageAlt' | t(locale) }}">
+                            <img src="/assets/images/resources/consultation-online.webp" alt="{{ 'consultationsOnline.imageAlt' | t(locale) }}">
                         </div>
                     </div>
                 </div>
@@ -128,6 +129,12 @@ eleventyComputed:
                     <br>
                     <p class="client-issues__text">{{ 'consultationsOnline.data.descriptionCd' | t(locale) | safe  }}</p>
                 </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                {% set priceItems = [services.consultations[2], services.consultations[3]] %}
+                {% include "price-box.njk" %}
             </div>
         </div>
     </div>

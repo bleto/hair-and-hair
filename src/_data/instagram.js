@@ -5,9 +5,10 @@
 // Obrazki są pobierane do dist/ przy buildzie, bo linki z CDN Instagrama wygasają po kilku dniach.
 
 import { mkdir, writeFile } from 'node:fs/promises';
+import site from './site.js';
 
 const IMG_DIR = 'dist/assets/instagram'; // musi pasować do output dir w .eleventy.js
-const PLACEHOLDER = '/assets/images/resources/instagram_1.jpg';
+const PLACEHOLDER = '/assets/images/resources/instagram_1.webp';
 
 async function saveLocally(post) {
   try {
@@ -34,14 +35,14 @@ export default async function () {
       posts: [
         {
           id: '1',
-          permalink: 'https://www.instagram.com/p/DCe5wOforMk/',
+          permalink: site.links.instagram,
           media_url: PLACEHOLDER,
           caption: 'Hair & Hair - Trychologia',
           media_type: 'IMAGE',
         },
         {
           id: '2',
-          permalink: 'https://www.instagram.com/hair.and.hair.trychologia/',
+          permalink: site.links.instagram,
           media_url: PLACEHOLDER,
           caption: 'Gabinet Hair & Hair Kraków',
           media_type: 'IMAGE',
@@ -96,7 +97,7 @@ export default async function () {
       posts: [
         {
           id: '1',
-          permalink: 'https://www.instagram.com/hair.and.hair.trychologia/',
+          permalink: site.links.instagram,
           media_url: PLACEHOLDER,
           caption: 'Hair & Hair',
           media_type: 'IMAGE',

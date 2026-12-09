@@ -1,0 +1,15 @@
+# Serwer voucherów Hair & Hair (Cloudflare Worker). Instrukcja uruchomienia: ../SHOP_SETUP.md
+name = "hair-and-hair-vouchers"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITE_URL = "https://hairandhair.pl"
+CLINIC_EMAIL = "info.hairandhair@gmail.com"
+# Nadawca maili – domena musi być zweryfikowana w Resend (rekordy DNS). Do testów: "Hair & Hair <onboarding@resend.dev>"
+FROM_EMAIL = "Hair & Hair <kontakt@hairandhair.pl>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vouchers"
+database_id = "3cc770b1-a749-4d84-9e82-3f710e7d3284"  # baza D1 utworzona 2026-12-08 (region EEUR)

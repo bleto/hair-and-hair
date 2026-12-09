@@ -1,0 +1,16 @@
+{
+  "name": "hair-and-hair-vouchers",
+  "private": true,
+  "type": "module",
+  "description": "Vouchery Hair & Hair: płatność Stripe, PDF, e-mail, rejestr (Cloudflare Worker). Instrukcja: ../SHOP_SETUP.md",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute vouchers --local --file schema.sql",
+    "db:init:remote": "wrangler d1 execute vouchers --remote --file schema.sql",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

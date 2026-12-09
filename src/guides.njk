@@ -1,0 +1,89 @@
+---
+# Sklep → dział „Materiały” (poradniki PDF, dane: src/_data/guides.js)
+pagination:
+  data: shop.materials.locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{% if locale == 'en' %}/en{% endif %}/shop/materials/"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ 'guides.title' | t(locale) }}"
+  description: "{{ 'guides.description' | t(locale) }}"
+---
+
+{% if not shop.materials.published %}{% set draftWhere = 'src/_data/shop.js (materials)' %}{% include "draft-banner.njk" %}{% endif %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);">
+    </div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li>
+                    <a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'guides.breadcrumb.home' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>
+                    <a href="{% if locale == 'en' %}/en/shop/{% else %}/shop/{% endif %}">{{ 'nav.shop' | t(locale) }}</a>
+                </li>
+                <li><span>/</span></li>
+                <li>{{ 'guides.breadcrumb.current' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'guides.breadcrumb.current' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<!--Guides Start-->
+<section class="services-page">
+    <div class="container">
+        <div class="section-title text-center">
+            <span class="section-title__tagline">{{ 'guides.tagline' | t(locale) }}</span>
+            <h2 class="section-title__title">{{ 'guides.heading' | t(locale) }}</h2>
+            <p class="section-title__text">{{ 'guides.intro' | t(locale) }}</p>
+        </div>
+        <div class="row justify-content-center">
+            {% for item in guides.items %}
+            {% set g = item[locale] %}
+            {% if g %}
+            {% set detailUrl = ('/en' if locale == 'en' else '') + '/shop/materials/' + item.slug + '/' %}
+            <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 100 }}ms">
+                <div class="services-one__single">{# cały kafelek linkuje do podstrony (stretched-link w tytule), „Kup” jest nad nim (z-index) #}
+                    <div class="services-one__single-inner">
+                        <div class="services-one__shape-1">
+                            <img loading="lazy" src="/assets/images/shapes/services-one-shape-1.png" alt="">
+                        </div>
+                        <div class="services-one__shape-2">
+                            <img loading="lazy" src="/assets/images/shapes/services-one-shape-2.png" alt="">
+                        </div>
+                        <div class="services-one__img-box">
+                            <div class="services-one__img">
+                                <img src="{{ item.cover }}" alt="{{ g.title }}" loading="lazy">
+                            </div>
+                        </div>
+                        <h3 class="services-one__title"><a href="{{ detailUrl }}" class="stretched-link">{{ g.title }}</a></h3>
+                        <p class="services-one__text">{{ g.description }}</p>
+                        <p class="services-one__text"><a href="{{ detailUrl }}">{{ 'guides.more' | t(locale) }} →</a></p>
+                        <p class="services-one__text"><strong>{{ g.price }} {{ 'guides.priceSuffix' | t(locale) }}</strong></p>
+                        <div class="services-one__btn-box">
+                            {% if g.paymentLink %}
+                            <a href="{{ g.paymentLink }}" class="services-one__btn" rel="noopener" style="z-index: 2;">{{ 'guides.buy' | t(locale) }}<i class="icon-right-arrow"></i></a>
+                            {% else %}
+                            <span class="services-one__btn" aria-disabled="true" style="cursor: default; opacity: .6;">{{ 'guides.soon' | t(locale) }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% if not (guides.items | selectattr(locale) | length) %}
+        <p class="text-center">{{ 'guides.empty' | t(locale) }}</p>
+        {% endif %}
+    </div>
+</section>
+<!--Guides End-->

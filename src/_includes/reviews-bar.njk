@@ -1,0 +1,16 @@
+{# Oceny z Google/Booksy – dane w src/_data/reviews.js #}
+<ul class="reviews-bar list-unstyled">
+    {% for r in reviews %}
+    {% set rating = r.rating.toFixed(1) | replace('.', ',') if locale == 'pl' else r.rating.toFixed(1) %}
+    {% set countLabel = ('reviewsBar.count' + ('Few' if locale == 'pl' and (r.count | plFew) else '')) | t(locale) %}
+    <li>
+        {% if r.url %}<a class="reviews-bar__item" href="{{ r.url }}" target="_blank" rel="noopener noreferrer">{% else %}<div class="reviews-bar__item">{% endif %}
+            <span class="reviews-bar__rating">{{ rating }}</span>
+            <span class="reviews-bar__details">
+                <span class="reviews-bar__stars" style="--fill: {{ (r.rating * 20) | round(1) }}%" role="img" aria-label="{{ rating }} / 5"></span>
+                <span class="reviews-bar__meta"><b>{{ r.name }}</b> · {{ r.count }} {{ countLabel }}</span>
+            </span>
+        {% if r.url %}</a>{% else %}</div>{% endif %}
+    </li>
+    {% endfor %}
+</ul>

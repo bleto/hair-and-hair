@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/404.html{% else %}/404.html{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -10,7 +11,7 @@ eleventyComputed:
 ---
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/bg_404.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/bg_404.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">

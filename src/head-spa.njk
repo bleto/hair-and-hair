@@ -3,6 +3,7 @@ pagination:
   data: translations.locales
   size: 1
   alias: locale
+  addAllPagesToCollections: true
 permalink: "{% if locale == 'en' %}/en/head-spa/{% else %}/head-spa/{% endif %}"
 layout: layout.njk
 eleventyComputed:
@@ -12,7 +13,7 @@ eleventyComputed:
 
 <!--Page Header Start-->
 <section class="page-header">
-    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/headSpa.jpg);">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/headSpa.webp);">
     </div>
     <div class="container">
         <div class="page-header__inner">
@@ -23,7 +24,7 @@ eleventyComputed:
                 <li><span>/</span></li>
                 <li>{{ 'headSpa.breadcrumb.current' | t(locale) }}</li>
             </ul>
-            <h1 style="color: #fff">{{ 'headSpa.title' | t(locale) }}</h1>
+            <h1 style="color: #fff">{{ 'headSpa.h1' | t(locale) }}</h1>
         </div>
     </div> 
 </section>
@@ -70,7 +71,7 @@ eleventyComputed:
                 <div class="client-issues__left">
                     <div class="client-issues__img-box">
                         <div class="client-issues__img">
-                            <img src="/assets/images/resources/head_spa2.jpg" alt="{{ 'headSpa.imageAlt' | t(locale) }}">
+                            <img src="/assets/images/resources/head_spa2.webp" alt="{{ 'headSpa.imageAlt' | t(locale) }}">
                         </div>
                     </div>
                 </div>
@@ -82,41 +83,29 @@ eleventyComputed:
                         <h2 class="section-title__title">{{ 'headSpa.data.title' | t(locale) }}</h2>
                     </div>
                     <p class="client-issues__text">{{ 'headSpa.data.description' | t(locale) | safe  }}</p>
+                    <h4 class="client-issues__small-title">{{ 'headSpa.data.listTitle' | t(locale) }}</h4>
+                    <p class="client-issues__text">{{ 'headSpa.data.listIntro' | t(locale) }}</p>
                     <ul class="client-issues__points list-unstyled">
+                        {% for i in range(1, 6) %}
                         <li>
                             <div class="icon">
                                 <span class="fa fa-check"></span>
                             </div>
                             <div class="text">
-                                <p>{{ 'headSpa.data.list.point1' | t(locale) }}</p>
+                                <p>{{ ('headSpa.data.list.point' + i) | t(locale) }}</p>
                             </div>
                         </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'headSpa.data.list.point2' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'headSpa.data.list.point3' | t(locale) }}</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon">
-                                <span class="fa fa-check"></span>
-                            </div>
-                            <div class="text">
-                                <p>{{ 'headSpa.data.list.point4' | t(locale) }}</p>
-                            </div>
-                        </li>
+                        {% endfor %}
                     </ul>
+                    <h4 class="client-issues__small-title">{{ 'headSpa.data.whyTitle' | t(locale) }}</h4>
+                    <p class="client-issues__text">{{ 'headSpa.data.why' | t(locale) | safe }}</p>
                 </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                {% set priceItems = services.headSpa %}
+                {% include "price-box.njk" %}
             </div>
         </div>
     </div>
@@ -135,3 +124,19 @@ eleventyComputed:
         </div>
     </div>
 </section>
+
+{# Informacja o szkoleniu Head Spa (tylko PL) → /shop/trainings/ #}
+{% if locale == 'pl' and shop.trainings.visible %}
+<section class="head-spa-training">
+    <div class="container">
+        <div class="head-spa-training__inner">
+            <div>
+                <span class="section-title__tagline">{{ 'headSpa.training.tagline' | t(locale) }}</span>
+                <h3 class="head-spa-training__title">{{ 'headSpa.training.title' | t(locale) }}</h3>
+                <p>{{ 'headSpa.training.text' | t(locale) }}</p>
+            </div>
+            <a href="/shop/trainings/" class="thm-btn">{{ 'headSpa.training.more' | t(locale) }}</a>
+        </div>
+    </div>
+</section>
+{% endif %}

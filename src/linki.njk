@@ -1,0 +1,33 @@
+---
+# Strona „link w bio” dla Instagrama (zamiast Linktree). W bio wpisz: https://hairandhair.pl/linki/?utm_source=instagram&utm_medium=bio
+permalink: /linki/
+layout: layout.njk
+locale: pl
+plOnly: true
+noindex: true
+eleventyExcludeFromCollections: true
+title: 'Hair & Hair – rezerwacja, vouchery, szkolenia'
+description: 'Najważniejsze linki gabinetu trychologicznego Hair & Hair w Krakowie.'
+---
+{% set links = [
+  { url: '/booking/', label: 'Zarezerwuj wizytę', show: true },
+  { url: '/shop/vouchers/', label: 'Voucher prezentowy', show: shop.vouchers.visible },
+  { url: '/head-spa/', label: 'Head Spa', show: true },
+  { url: '/consultations-online/', label: 'Konsultacja online', show: true },
+  { url: '/shop/trainings/', label: 'Szkolenie Head Spa dla profesjonalistów', show: shop.trainings.visible },
+  { url: '/problemy/', label: 'Problemy trychologiczne', show: problems.items.length },
+  { url: '/pricing/', label: 'Cennik', show: true }
+] %}
+
+<section class="links-page">
+    <div class="container">
+        <img class="links-page__logo" src="/assets/images/logo/logo_side.svg" alt="Hair & Hair – gabinet trychologiczny">
+        <p class="links-page__tagline">Trychologia · Head Spa · Szkolenia<br>Kraków, Ruczaj</p>
+        <ul class="list-unstyled links-page__list">
+            {% for l in links %}{% if l.show %}
+            <li><a href="{{ l.url }}" class="thm-btn">{{ l.label }}</a></li>
+            {% endif %}{% endfor %}
+        </ul>
+        <p class="links-page__contact"><a href="tel:{{ site.phone }}">571 092 150</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+    </div>
+</section>

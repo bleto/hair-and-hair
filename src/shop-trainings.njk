@@ -1,0 +1,117 @@
+---
+# Sklep → Szkolenia (tylko PL). Dane: src/_data/shop.js (trainings). Szkic → buduje się tylko w `npm run dev`.
+pagination:
+  data: shop.trainings.locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "/shop/trainings/"
+layout: layout.njk
+plOnly: true
+eleventyComputed:
+  title: "{{ 'shop.trainings.title' | t(locale) }}"
+  description: "{{ 'shop.trainings.description' | t(locale) }}"
+---
+
+{% if not shop.trainings.published %}{% set draftWhere = 'src/_data/shop.js (trainings)' %}{% include "draft-banner.njk" %}{% endif %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/consultation.webp);"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="/">{{ 'guides.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li><a href="/shop/">{{ 'nav.shop' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li>{{ 'nav.trainings' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'shop.trainings.h1' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="client-issues problem-page shop-trainings">
+    <div class="container">
+        {% set st = 'shop.trainings.' %}
+        <div class="row align-items-center shop-trainings__intro">
+            <div class="col-xl-5 col-lg-5">
+                <div class="our-intro__left">
+                    <div class="our-intro__img-box">
+                        <div class="our-intro__img">
+                            <img src="/assets/images/resources/natalia_3.webp" alt="{{ (st + 'leadImageAlt') | t(locale) }}" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-7 col-lg-7">
+                <div class="our-intro__right">
+                    <div class="section-title text-left">
+                        <span class="section-title__tagline">{{ (st + 'leadTagline') | t(locale) }}</span>
+                        <h2 class="section-title__title">{{ (st + 'leadName') | t(locale) }}</h2>
+                    </div>
+                    <p class="shop-trainings__role">{{ (st + 'leadRole') | t(locale) }}</p>
+                    {% for key in ['leadText1', 'leadText2', 'leadText3', 'leadText4'] %}
+                    <p>{{ (st + key) | t(locale) }}</p>
+                    {% endfor %}
+                    <h4 class="client-issues__small-title">{{ (st + 'orgTitle') | t(locale) }}</h4>
+                    <p>{{ (st + 'orgText1') | t(locale) }}</p>
+                    <p>{{ (st + 'orgText2') | t(locale) | safe }}</p>
+                    <ul class="our-intro__points list-unstyled">
+                        {% for key in ['point1', 'point2', 'point3', 'point4'] %}
+                        <li>
+                            <div class="icon"><span class="fa fa-check"></span></div>
+                            <div class="text"><p>{{ (st + key) | t(locale) }}</p></div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <a href="#kurs" class="thm-btn">{{ (st + 'leadCta') | t(locale) }}</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-xl-9 col-lg-10">
+                {% for tr in shop.trainings.items %}
+                <div class="price-box shop-training" id="kurs">
+                    <span class="section-title__tagline">{{ 'shop.trainings.tagline' | t(locale) }}</span>
+                    <h2 class="problem-page__heading shop-training__title">{{ tr.title }}</h2>
+                    <ul class="price-box__list list-unstyled">
+                        <li><span class="price-box__name">{{ 'shop.trainings.date' | t(locale) }}</span><span>{{ tr.date }}</span></li>
+                        <li><span class="price-box__name">{{ 'shop.trainings.place' | t(locale) }}</span><span>{{ tr.place }}</span></li>
+                        <li><span class="price-box__name">{{ 'shop.trainings.duration' | t(locale) }}</span><span>{{ tr.duration }}</span></li>
+                        <li><span class="price-box__name">{{ 'shop.trainings.price' | t(locale) }}</span><span class="price-box__price">{{ tr.price }}</span></li>
+                    </ul>
+                    <p style="margin-top: 20px;"><b>{{ 'shop.trainings.audience' | t(locale) }}</b> {{ tr.audience }}</p>
+                    {% if tr.program and tr.program.length %}
+                    <h4 class="client-issues__small-title">{{ 'shop.trainings.program' | t(locale) }}</h4>
+                    <ul class="our-intro__points list-unstyled">
+                        {% for line in tr.program %}
+                        <li>
+                            <div class="icon"><span class="fa fa-check"></span></div>
+                            <div class="text"><p>{{ line }}</p></div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                    <div class="price-box__actions">
+                        {% if tr.paymentLink %}
+                        <a href="{{ tr.paymentLink }}" class="thm-btn" rel="noopener">{{ 'shop.trainings.buy' | t(locale) }}</a>
+                        {% else %}
+                        <a href="mailto:{{ site.email }}?subject={{ ('shop.trainings.emailSubject' | t(locale)) + ': ' + tr.title | mailto }}" class="thm-btn">{{ 'shop.trainings.ask' | t(locale) }}</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+
+                <div class="shop-trainings__list">
+                    <h2 class="problem-page__heading">{{ 'shop.trainings.listTitle' | t(locale) }}</h2>
+                    <p>{{ 'shop.trainings.listText' | t(locale) }}</p>
+                    <p style="margin-top: 20px;"><a href="mailto:{{ site.email }}?subject={{ 'shop.trainings.listSubject' | t(locale) | mailto }}" class="thm-btn">{{ 'shop.trainings.listCta' | t(locale) }}</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

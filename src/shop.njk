@@ -1,0 +1,63 @@
+---
+# Sklep – kafelki działów (Materiały / Vouchery / Szkolenia). Działy-szkice pokazują się tylko w `npm run dev`.
+pagination:
+  data: translations.locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{% if locale == 'en' %}/en{% endif %}/shop/"
+layout: layout.njk
+eleventyComputed:
+  title: "{{ 'shop.title' | t(locale) }}"
+  description: "{{ 'shop.description' | t(locale) }}"
+---
+
+{% set base = '/en/shop/' if locale == 'en' else '/shop/' %}
+{% set tiles = [
+    { url: base + 'materials/', img: '/assets/images/resources/treatments.webp', key: 'materials', show: shop.materials.visible, draft: not shop.materials.published },
+    { url: base + 'vouchers/', img: '/assets/images/resources/vouchers.webp', key: 'vouchers', show: shop.vouchers.visible, draft: not shop.vouchers.published },
+    { url: '/shop/trainings/', img: '/assets/images/resources/consultation.webp', key: 'trainings', show: shop.trainings.visible and locale == 'pl', draft: not shop.trainings.published }
+] %}
+
+<!--Page Header Start-->
+<section class="page-header">
+    <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_3.webp);"></div>
+    <div class="container">
+        <div class="page-header__inner">
+            <ul class="thm-breadcrumb list-unstyled">
+                <li><a href="{% if locale == 'en' %}/en/{% else %}/{% endif %}">{{ 'guides.breadcrumb.home' | t(locale) }}</a></li>
+                <li><span>/</span></li>
+                <li>{{ 'nav.shop' | t(locale) }}</li>
+            </ul>
+            <h1 style="color: #fff">{{ 'shop.h1' | t(locale) }}</h1>
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<section class="services-page">
+    <div class="container">
+        <div class="section-title text-center">
+            <span class="section-title__tagline">{{ 'shop.tagline' | t(locale) }}</span>
+            <h2 class="section-title__title">{{ 'shop.heading' | t(locale) }}</h2>
+        </div>
+        <div class="row justify-content-center">
+            {% for tile in tiles | selectattr('show') %}
+            <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="{{ loop.index * 100 }}ms">
+                <div class="services-one__single">
+                    <div class="services-one__single-inner">
+                        <div class="services-one__img-box">
+                            <div class="services-one__img">
+                                <img src="{{ tile.img }}" alt="{{ ('nav.' + tile.key) | t(locale) }}" loading="lazy">
+                            </div>
+                        </div>
+                        <h3 class="services-one__title"><a href="{{ tile.url }}" class="stretched-link">{{ ('nav.' + tile.key) | t(locale) }}</a>{% if tile.draft %} <span class="draft-badge">SZKIC</span>{% endif %}</h3>
+                        <p class="services-one__text">{{ ('shop.tiles.' + tile.key) | t(locale) }}</p>
+                        <p class="services-one__text"><a href="{{ tile.url }}">{{ 'shop.enter' | t(locale) }} →</a></p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
