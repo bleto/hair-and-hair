@@ -11100,3 +11100,52 @@ a.reviews-bar__item:hover .reviews-bar__meta b {
   letter-spacing: .05em;
   vertical-align: middle;
 }
+
+/* Pasek kampanii voucherów (src/_includes/promo-bar.njk) */
+.promo-bar {
+  display: block;
+  padding: 9px 15px;
+  background-color: var(--mellis-base);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.promo-bar:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.promo-bar .fa-gift {
+  margin-right: 4px;
+}
+
+/* Strona główna, telefon/tablet: przykleja się po przewinięciu slidera (na desktopie robi to przyklejone menu) */
+.promo-bar--fixed {
+  position: fixed;
+  z-index: 991;
+  top: 0;
+  left: 0;
+  width: 100%;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 400ms ease, visibility 400ms ease;
+}
+
+.promo-bar--fixed.is-visible {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+@media (min-width: 1200px) {
+  .promo-bar--fixed {
+    display: none;
+  }
+}
+
+/* Slajd voucherów: zdjęcie pionowe – kadr na pudełko */
+.image-layer-two--voucher {
+  background-position: center 45% !important;
+}

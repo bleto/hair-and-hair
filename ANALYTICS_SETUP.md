@@ -2,6 +2,8 @@
 
 Włączone 2026-12-10: identyfikator `G-X7FFFQPDCN` w `src/_data/site.js` (pusty = skrypt Google w ogóle nie trafia na stronę).
 
+**Stan konfiguracji w GA (2026-12-10):** przechowywanie 14 mies., Google Signals wyłączone, 4 kluczowe zdarzenia (raz na sesję), `stripe.com` w niechcianych odesłaniach, połączone z Search Console (usługa `https://hairandhair.pl/`, sitemap przesłany). Własny ruch: bez filtra IP (zmienne IP) – na własnych urządzeniach „Odrzuć” w banerze. Linki z UTM w bio IG, wizytówce Google i Booksy. Kontener `GTM-WNCZKCWL` istnieje, ale nie jest na stronie – nie dodawać obok gtag (podwójne liczenie).
+
 ## Co już działa w kodzie
 
 - **Zgoda na cookies (Consent Mode v2)** – `src/_includes/layout.njk`. Bez kliknięcia „Akceptuj” w banerze GA nie zapisuje cookies (wysyła tylko anonimowe sygnały bez cookies). Reklamowe zgody są zawsze wyłączone.

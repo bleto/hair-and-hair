@@ -1,0 +1,2 @@
+{# Pasek kampanii voucherów (nie na stronach voucherów – tam jest zbędny). `promoMod` = dodatkowa klasa (np. promo-bar--fixed). Data końca: promoUntil w src/_data/shop.js #}
+{% if shop.vouchers.promoActive and not ('/shop/vouchers/' in page.url) %}<a class="promo-bar {{ promoMod }}" data-until="{{ shop.vouchers.promoUntil }}" href="{% if locale == 'en' %}/en{% endif %}/shop/vouchers/"><i class="fas fa-gift" aria-hidden="true"></i> {{ 'promoBar' | t(locale) }} <span aria-hidden="true">→</span></a>{% endif %}
