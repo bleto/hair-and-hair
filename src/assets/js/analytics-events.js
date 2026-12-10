@@ -4,12 +4,8 @@
       return;
     }
 
-    const language = document.documentElement.getAttribute('lang') || 'pl';
-    window.gtag('event', name, {
-      language,
-      page_path: window.hahPagePath || window.location.pathname,
-      ...params,
-    });
+    // Adres strony GA dokleja sam. Nie wysyłać parametru `language` – GA nadpisuje nim język przeglądarki.
+    window.gtag('event', name, params);
   };
 
   const isBookingLink = (href) => /\/booking(s)?\b/.test(href);

@@ -1,11 +1,11 @@
 # Google Analytics 4 – instrukcja włączenia
 
-Kod jest gotowy – brakuje tylko identyfikatora pomiaru. Dopóki `ga4MeasurementId` jest pusty, skrypt Google w ogóle nie trafia na stronę.
+Włączone 2026-12-10: identyfikator `G-X7FFFQPDCN` w `src/_data/site.js` (pusty = skrypt Google w ogóle nie trafia na stronę).
 
 ## Co już działa w kodzie
 
 - **Zgoda na cookies (Consent Mode v2)** – `src/_includes/layout.njk`. Bez kliknięcia „Akceptuj” w banerze GA nie zapisuje cookies (wysyła tylko anonimowe sygnały bez cookies). Reklamowe zgody są zawsze wyłączone.
-- **Odsłony** z parametrem `language` (pl/en).
+- **Odsłony** – wysyła je sam tag Google (1 na wejście). Nie dodawać własnego `gtag('event', 'page_view')` – liczyłoby podwójnie.
 - **Kliknięcia** – `src/assets/js/analytics-events.js`:
 
 | Zdarzenie | Kiedy |
@@ -17,7 +17,8 @@ Kod jest gotowy – brakuje tylko identyfikatora pomiaru. Dopóki `ga4Measuremen
 | `voucher_order_click` | przycisk „Zamów i zapłać” w kreatorze vouchera |
 | `training_signup_click` | link do zapisów na szkolenie (manualni.com) |
 
-- **Bez tajnych adresów** – do Google nie trafia część adresu po `#` (numer i klucz vouchera) ani token strony z podziękowaniem za poradnik (`/thanks-<token>/` → `/thanks/`).
+- **Bez tajnych adresów** – część adresu po `#` (numer i klucz vouchera) GA sam pomija; na stronach z tokenem w adresie (`/thanks-<token>/`, podziękowanie za poradnik) GA się nie ładuje. Uwaga: GA ignoruje `page_location` z `gtag('config')` – adresu nie da się „wyczyścić” w konfiguracji.
+- **Nie używać parametru `language`** w zdarzeniach – GA traktuje go jako język przeglądarki i nadpisuje dane.
 - **Polityka prywatności** (§ 5) już opisuje cookies `_ga`, `_ga_*`.
 
 ## Krok 1: Utwórz usługę GA4
@@ -32,7 +33,7 @@ Kod jest gotowy – brakuje tylko identyfikatora pomiaru. Dopóki `ga4Measuremen
 - **Administracja → Przechowywanie danych** → **14 miesięcy** (domyślne 2 miesiące to za mało na porównania rok do roku).
 - **Strumień danych → Pomiar zaawansowany** – zostaw włączony (przewijanie, kliknięcia w linki wychodzące, pobrania plików).
 - **Administracja → Ustawienia gromadzenia danych** – **Google Signals wyłączone** (polityka prywatności o nich nie mówi).
-- **Administracja → Definicje niestandardowe → Utwórz wymiar niestandardowy**: nazwa `Język`, zakres **Zdarzenie**, parametr `language`. Bez tego język nie pojawi się w raportach.
+- Wersję językową strony widać w **Strony i ekrany** – adresy EN zaczynają się od `/en/`. (Wbudowany wymiar „Język” to język przeglądarki.)
 
 ## Krok 3: Wpisz identyfikator w kodzie
 
@@ -57,6 +58,21 @@ Gdy zdarzenia pojawią się w **Administracja → Zdarzenia** (po pierwszym klik
 `booksy_click`, `contact_phone_click`, `voucher_order_click`, `training_signup_click`.
 
 Wtedy w raportach widać, które strony i źródła ruchu (Instagram, Google, Booksy) przynoszą rezerwacje.
+
+## Jak czytać statystyki
+
+**Czy zbiera poprawnie** (raz, po wdrożeniu):
+1. Incognito → strona → **Akceptuj** → GA **Raporty → Czas rzeczywisty**: 1 użytkownik, w „Liczba zdarzeń według nazwy zdarzenia” `page_view` rośnie o 1 na każdą otwartą stronę (nie o 2).
+2. Kliknij telefon / Booksy → pojawia się `contact_phone_click` / `booksy_click`.
+3. Liczby w GA będą **niższe niż realny ruch** – osoby, które nie kliknęły „Akceptuj”, liczą się tylko szacunkowo (modelowanie Google przy Consent Mode, przy małym ruchu zwykle wcale). To normalne; porównuj trendy, nie liczby bezwzględne.
+
+**Na co dzień** (Raporty, zakres dat w prawym górnym rogu, porównanie z poprzednim okresem):
+- **Pozyskanie → Pozyskanie ruchu** – skąd przychodzą ludzie: `google / organic` (wyszukiwarka), `instagram.com / referral`, `(direct)`, `booksy` itd.
+- **Zaangażowanie → Strony i ekrany** – które strony są czytane (problemy, cennik, Head Spa, sklep).
+- **Zaangażowanie → Zdarzenia** – ile było kliknięć w Booksy, telefon, voucher, szkolenie; kliknij nazwę zdarzenia → z jakich stron.
+- **Zaangażowanie → Strony docelowe** – na które strony ludzie wchodzą jako pierwsze (np. artykuły z Google).
+
+**Ruch z bio Instagrama**: link w bio może prowadzić na `https://hairandhair.pl/linki/?utm_source=instagram&utm_medium=bio` – wtedy w „Pozyskanie ruchu” widać osobno `instagram / bio`.
 
 ## Nowe zdarzenie
 
