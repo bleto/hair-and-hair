@@ -7,7 +7,7 @@
     const language = document.documentElement.getAttribute('lang') || 'pl';
     window.gtag('event', name, {
       language,
-      page_path: window.location.pathname,
+      page_path: window.hahPagePath || window.location.pathname,
       ...params,
     });
   };

@@ -1224,3 +1224,13 @@
 @media only screen and (min-width: 1300px) and (max-width: 1499px) {}
 
 @media only screen and (min-width: 1200px) and (max-width: 1299px) {}
+/* Telefony: długie napisy na przyciskach łamią się na 2 linie – bez tego interlinia 30px z body
+   i wyrównanie do lewej rozwalają przycisk. Wysokość jednowierszowego przycisku zostaje ~58px. */
+@media (max-width: 575px) {
+  .thm-btn {
+    padding: 22px 24px;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
