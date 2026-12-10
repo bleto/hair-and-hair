@@ -217,7 +217,9 @@
   }
   </script>
 
-  {% if site.ga4MeasurementId %}
+  {# Bez GA na stronach z tokenem w adresie (podziękowanie za poradnik) – Google wysyła prawdziwy adres i ignoruje page_location.
+     Część po # (numer.klucz vouchera) GA sam pomija. #}
+  {% if site.ga4MeasurementId and not ('/thanks-' in page.url) %}
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4MeasurementId }}"></script>
   <script>
@@ -235,18 +237,9 @@
     window.addEventListener('cookie-consent-change', function (e) {
       gtag('consent', 'update', { analytics_storage: e.detail.value === 'accepted' ? 'granted' : 'denied' });
     });
-    // Bez tajnych części adresu: #numer.klucz vouchera i token strony z podziękowaniem za poradnik.
-    window.hahPagePath = location.pathname.replace(/\/thanks-[^/]+/, '/thanks');
     gtag('js', new Date());
-    gtag('set', 'user_properties', { language: '{{ locale }}' });
-    gtag('config', '{{ site.ga4MeasurementId }}', {
-      send_page_view: false,
-      page_title: document.title,
-      page_location: location.origin + window.hahPagePath + location.search,
-      page_path: window.hahPagePath,
-      language: '{{ locale }}'
-    });
-    gtag('event', 'page_view', { language: '{{ locale }}' });
+    // Odsłonę wysyła sam tag Google – własny page_view liczyłby każde wejście podwójnie.
+    gtag('config', '{{ site.ga4MeasurementId }}');
   </script>
   {% endif %}
 </head>
