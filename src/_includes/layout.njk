@@ -235,13 +235,15 @@
     window.addEventListener('cookie-consent-change', function (e) {
       gtag('consent', 'update', { analytics_storage: e.detail.value === 'accepted' ? 'granted' : 'denied' });
     });
+    // Bez tajnych części adresu: #numer.klucz vouchera i token strony z podziękowaniem za poradnik.
+    window.hahPagePath = location.pathname.replace(/\/thanks-[^/]+/, '/thanks');
     gtag('js', new Date());
     gtag('set', 'user_properties', { language: '{{ locale }}' });
     gtag('config', '{{ site.ga4MeasurementId }}', {
       send_page_view: false,
       page_title: document.title,
-      page_location: window.location.href,
-      page_path: window.location.pathname,
+      page_location: location.origin + window.hahPagePath + location.search,
+      page_path: window.hahPagePath,
       language: '{{ locale }}'
     });
     gtag('event', 'page_view', { language: '{{ locale }}' });
