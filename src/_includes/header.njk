@@ -1,4 +1,5 @@
 <header class="main-header">
+  {% if not (page.url == '/' or page.url == '/en/') %}{% set promoMod = "" %}{% include "promo-bar.njk" %}{% endif %}
   <div class="main-header__top">
     <div class="main-header__top-wrapper">
       <div class="main-header__top-inner">
@@ -116,5 +117,8 @@
 </header>
 
 <div class="stricky-header stricked-menu main-menu">
+  {% set promoMod = "" %}{% include "promo-bar.njk" %}
   <div class="sticky-header__content"></div>
 </div>
+{# Telefon/tablet: motyw nie ma przyklejonego menu, więc na stronie głównej pasek przykleja się sam po przewinięciu slidera #}
+{% if (page.url == '/' or page.url == '/en/') %}{% set promoMod = "promo-bar--fixed" %}{% include "promo-bar.njk" %}{% endif %}

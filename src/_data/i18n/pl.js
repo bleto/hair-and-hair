@@ -14,6 +14,8 @@ export default {
   },
 
   // Navigation
+  promoBar: 'Vouchery prezentowe na Święta i Nowy\u00a0Rok – PDF na maila w kilka minut',
+
   nav: {
     home: 'O mnie',
     trichology: 'Trychologia',
@@ -692,6 +694,11 @@ export default {
       'Gabinet trychologiczny w Krakowie. Skuteczne leczenie wypadania włosów, łysienia, łupieżu. Head SPA, terapia skóry głowy. Doświadczony trycholog - umów wizytę.',
     h1: 'Trycholog Kraków – Hair & Hair',
     slider: {
+      promo: {
+        subtitle: 'Vouchery prezentowe',
+        title: 'Na Święta i Nowy&nbsp;Rok <br>podaruj chwilę dla siebie',
+        button: 'Wybierz voucher',
+      },
       slide1: {
         subtitle: 'Witaj w Hair & Hair',
         title: 'Otwórz Drzwi do Zdrowych <br>i Pięknych Włosów',

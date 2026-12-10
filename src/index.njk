@@ -31,6 +31,28 @@ eleventyComputed:
 }}'>
         <div class="swiper-wrapper">
 
+            {% if shop.vouchers.promoActive %}
+            {# Kampania voucherów – data końca i wyłączenie: promoUntil w src/_data/shop.js #}
+            <div class="swiper-slide" data-until="{{ shop.vouchers.promoUntil }}" data-swiper-autoplay="10000">
+                <div class="image-layer-two image-layer-two--voucher"
+                    style="background-image: url(/assets/images/resources/vouchers.webp);"></div>
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="main-slider-two__content">
+                                <p class="main-slider-two__sub-title">{{ 'home.slider.promo.subtitle' | t(locale) }}</p>
+                                <h2 class="main-slider-two__title">{{ 'home.slider.promo.title' | t(locale) | safe }}</h2>
+                                <div class="main-slider-two__btn-box">
+                                    <a href="{% if locale == 'en' %}/en{% endif %}/shop/vouchers/" class="thm-btn main-slider-two__btn">{{ 'home.slider.promo.button' | t(locale) }}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
             <div class="swiper-slide">
                 <div class="image-layer-two"
                     style="background-image: url(/assets/images/backgrounds/hah_1.webp);"></div>

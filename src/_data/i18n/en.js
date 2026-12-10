@@ -12,6 +12,8 @@ export default {
     message: 'We are working on a new version of the website. More content coming soon!',
   },
   // Navigation
+  promoBar: 'Gift vouchers for the Holidays and New\u00a0Year – PDF by email in minutes',
+
   nav: {
     home: 'About me',
     trichology: 'Trichology',
@@ -609,6 +611,11 @@ export default {
       'Professional trichology clinic in Krakow. Effective treatment for hair loss, alopecia, dandruff. Head SPA, scalp therapy. Experienced trichologist - book appointment.',
     h1: 'Trichologist in Krakow – Hair & Hair',
     slider: {
+      promo: {
+        subtitle: 'Gift vouchers',
+        title: 'For the Holidays and New&nbsp;Year <br>give a moment of calm',
+        button: 'Choose a voucher',
+      },
       slide1: {
         subtitle: 'Welcome to Hair & Hair',
         title: 'Open the Door to Healthy <br> and Beautiful Hair',

@@ -17,6 +17,9 @@ const materials = { published: false };
 
 const vouchers = {
   published: true,
+  // Kampania świąteczna do tej daty włącznie: pierwszy slajd na stronie głównej + pasek na górze stron.
+  // Po dacie znika sam (także bez nowego builda). '' = wyłączone.
+  promoUntil: '2027-01-06',
   // Kreator na /shop/vouchers/ – usługi i ceny z services.js. Warunki (ważność itd.) w i18n: shop.vouchers.*
   // Katalog, ważność i cena wysyłki: lib/voucher-catalog.js (wspólne z serwerem płatności w worker/)
   validMonths,
@@ -61,6 +64,7 @@ export default {
   vouchers: {
     ...vouchers,
     visible: visible(vouchers),
+    promoActive: vouchers.published && vouchers.promoUntil >= new Date().toISOString().slice(0, 10),
     locales: visible(vouchers) ? ['pl', 'en'] : [],
     catalog: voucherCatalog,
     minAmount,
