@@ -5,7 +5,7 @@ export default {
   // Meta
   siteTitle: 'Hair & Hair - Trycholog Kraków | Gabinet Trychologiczny',
   siteDescription:
-    'Profesjonalny gabinet trychologiczny Hair & Hair w Krakowie. Specjalistyczne konsultacje, zabiegi trychologiczne, leczenie wypadania włosów i problemów skóry głowy. Naturalne metody terapii.',
+    'Gabinet trychologiczny Hair & Hair w Krakowie. Konsultacje z trichoskopią, zabiegi trychologiczne, pielęgnacja skóry głowy i włosów przy wypadaniu włosów, łupieżu i podrażnieniach.',
 
   // Under Construction Banner
   underConstruction: {
@@ -429,6 +429,7 @@ export default {
     vouchers: {
       title: 'Voucher prezentowy – trycholog, Head SPA Kraków | Hair & Hair',
       description: 'Voucher prezentowy na konsultację trychologiczną, zabieg lub Head SPA w Krakowie. Kup online lub zamów mailem.',
+      xmasNote: 'Na Święta: voucher PDF dotrze na maila w kilka minut – także 24 grudnia. Wysyłka do Paczkomatu: zamów do 17 grudnia.',
       howTitle: 'Jak kupić voucher?',
       step1: 'Stwórz własny voucher w kreatorze poniżej: wybierz usługi albo dowolną kwotę, dopisz dla kogo i dedykację, wybierz formę (PDF, odbiór w gabinecie lub Paczkomat).',
       step2: 'Kliknij „Zamów i zapłać” – zapłacisz bezpiecznie BLIK-iem, kartą, Apple Pay lub Google Pay.',
@@ -687,11 +688,18 @@ export default {
     countFew: 'opinie',
   },
 
+  // Blok szybkiej rezerwacji pod nagłówkiem (src/_includes/quick-book.njk)
+  quickBook: {
+    booksy: 'Zarezerwuj w Booksy',
+    call: 'Zadzwoń',
+    from: 'od',
+  },
+
   // Home Page
   home: {
-    title: 'Trycholog Kraków - Profesjonalne Leczenie Włosów | Hair & Hair',
+    title: 'Trycholog Kraków – diagnostyka i pielęgnacja włosów | Hair & Hair',
     description:
-      'Gabinet trychologiczny w Krakowie. Skuteczne leczenie wypadania włosów, łysienia, łupieżu. Head SPA, terapia skóry głowy. Doświadczony trycholog - umów wizytę.',
+      'Gabinet trychologiczny w Krakowie (Ruczaj). Konsultacje z trichoskopią, zabiegi przy wypadaniu włosów, łupieżu i przetłuszczaniu skóry głowy, Head SPA. Umów wizytę.',
     h1: 'Trycholog Kraków – Hair & Hair',
     slider: {
       promo: {

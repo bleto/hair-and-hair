@@ -1,0 +1,12 @@
+{# Szybka rezerwacja zaraz pod nagłówkiem (strony docelowe reklam): usługa z ceną, Booksy, telefon, oceny.
+   qbTitle = „usługa · cena · czas” (ustawiane w szablonie strony). Kliknięcia Booksy/telefonu liczy analytics-events.js. #}
+<section class="quick-book">
+    <div class="container">
+        <p class="quick-book__title">{{ qbTitle }}</p>
+        <div class="quick-book__btns">
+            <a class="thm-btn" href="{{ site.links.booksy }}" target="_blank" rel="noopener">{{ 'quickBook.booksy' | t(locale) }}</a>
+            <a class="thm-btn quick-book__call" href="tel:{{ site.phone }}"><i class="fas fa-phone-alt" aria-hidden="true"></i> {{ 'quickBook.call' | t(locale) }}</a>
+        </div>
+        {% include "reviews-bar.njk" %}
+    </div>
+</section>

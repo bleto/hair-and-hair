@@ -114,10 +114,10 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "MedicalClinic",
+    "@type": "HealthAndBeautyBusiness",
     "@id": "{{ site.siteUrl }}#organization",
     "name": {{ site.businessName | dump | safe }},
-    "description": "{{ 'siteDescription' | t(locale) }}",
+    "description": {{ 'siteDescription' | t(locale) | dump | safe }},
     "url": "{{ site.siteUrl }}",
     "image": "{{ ldImage }}",
     "telephone": "{{ site.phone }}",

@@ -5,7 +5,7 @@ export default {
   // Meta
   siteTitle: 'Hair & Hair - Trichologist Krakow | Trichology Clinic',
   siteDescription:
-    'Professional trichology clinic Hair & Hair in Krakow, Poland. Expert consultations, trichological treatments, hair loss therapy, and scalp treatments. Natural healing methods.',
+    'Trichology clinic Hair & Hair in Krakow, Poland. Consultations with trichoscopy, trichological treatments, scalp and hair care for hair loss, dandruff and scalp irritation.',
   // Under Construction Banner
   underConstruction: {
     title: '🚧 Under Construction',
@@ -384,6 +384,7 @@ export default {
     vouchers: {
       title: 'Gift voucher – trichologist, Head SPA Kraków | Hair & Hair',
       description: 'Gift voucher for a trichology consultation, treatment or Head SPA in Kraków. Buy online or order by email.',
+      xmasNote: 'For the Holidays: the PDF voucher arrives by email within minutes – even on 24 December. Parcel locker delivery: order by 17 December.',
       howTitle: 'How to buy a voucher?',
       step1: 'Put your voucher together in the builder below: choose services or any amount, add the recipient and a message, pick the format (PDF, collect at the clinic or parcel locker).',
       step2: 'Click “Order and pay” – pay securely by BLIK, card, Apple Pay or Google Pay.',
@@ -604,11 +605,18 @@ export default {
     count: 'reviews',
   },
 
+  // Quick booking block under the page header (src/_includes/quick-book.njk)
+  quickBook: {
+    booksy: 'Book on Booksy',
+    call: 'Call',
+    from: 'from',
+  },
+
   // Home Page
   home: {
-    title: 'Trichologist Krakow - Professional Hair Treatment | Hair & Hair',
+    title: 'Trichologist Krakow – scalp & hair diagnostics and care | Hair & Hair',
     description:
-      'Professional trichology clinic in Krakow. Effective treatment for hair loss, alopecia, dandruff. Head SPA, scalp therapy. Experienced trichologist - book appointment.',
+      'Trichology clinic in Krakow (Ruczaj). Consultations with trichoscopy, treatments for hair loss, dandruff and oily scalp, Head SPA. Book your visit.',
     h1: 'Trichologist in Krakow – Hair & Hair',
     slider: {
       promo: {

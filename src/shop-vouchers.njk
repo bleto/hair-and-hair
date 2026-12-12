@@ -44,6 +44,8 @@ eleventyComputed:
                     <h2 class="section-title__title">{{ 'pricing.voucher.title' | t(locale) }}</h2>
                 </div>
                 <p>{{ 'pricing.voucher.description' | t(locale) }}</p>
+                {% if shop.vouchers.promoActive %}<p class="voucher-xmas" data-until="{{ shop.vouchers.promoUntil }}"><i class="fas fa-gift" aria-hidden="true"></i> {{ 'shop.vouchers.xmasNote' | t(locale) }}</p>{% endif %}
+                {% include "reviews-bar.njk" %}
                 <h4 class="client-issues__small-title">{{ 'shop.vouchers.howTitle' | t(locale) }}</h4>
                 <ol class="shop-steps">
                     <li>{{ 'shop.vouchers.step1' | t(locale) }}</li>
