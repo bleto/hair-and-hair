@@ -30,6 +30,10 @@ eleventyComputed:
 </section>
 <!--Page Header End-->
 
+{% set c = services.consultations[0] %}
+{% set qbTitle = (c.name | t(locale)) + ' · ' + c.price + ' · ' + (c.duration | replace('min', ' min')) %}
+{% include "quick-book.njk" %}
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

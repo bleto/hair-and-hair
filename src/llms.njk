@@ -1,0 +1,46 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- Podsumowanie gabinetu dla asystentów AI (standard llms.txt). Ceny i kontakt z src/_data – aktualizują się same. -#}
+{%- set L = 'pl' -%}
+# {{ site.businessName | safe }}
+
+> Gabinet trychologiczny w Krakowie (Ruczaj). Trycholog Natalia Kuklińska – absolwentka Collegium Medicum Uniwersytetu Jagiellońskiego – diagnozuje i pielęgnuje skórę głowy i włosy: wypadanie włosów, łupież, przetłuszczanie, swędzenie i podrażnienia skóry głowy. Trychologia to dziedzina kosmetologii, nie gabinet lekarski; trycholog współpracuje z dermatologiem i innymi specjalistami.
+
+- Adres: {{ site.address }} (Kraków-Dębniki, Ruczaj)
+- Telefon: {{ site.phone }}
+- E-mail: {{ site.email }}
+- Godziny: poniedziałek, wtorek, czwartek, piątek 9:00–18:00
+- Rezerwacja online: {{ site.links.booksy }}
+
+## Usługi
+
+- [Konsultacja trychologiczna z trichoskopią]({{ site.siteUrl }}/consultations/): diagnostyka skóry głowy i włosów, plan pielęgnacji
+- [Konsultacja online]({{ site.siteUrl }}/consultations-online/): dla osób spoza Krakowa
+- [Zabiegi trychologiczne]({{ site.siteUrl }}/treatments/): zabieg trychologiczny, infuzja tlenowa, mezoterapia mikroigłowa
+- [Head Spa]({{ site.siteUrl }}/head-spa/): relaksujący rytuał pielęgnacji skóry głowy i włosów
+- [Vouchery prezentowe]({{ site.siteUrl }}/shop/vouchers/): na kwotę lub usługę, PDF na e-mail od razu po zakupie
+- [Szkolenie Head Spa]({{ site.siteUrl }}/shop/trainings/): kurs dla kosmetologów, fryzjerów, trychologów i branży SPA
+
+## Cennik
+
+{% for group, title in [['consultations', 'pricingConsultations.title'], ['treatments', 'pricingTreatments.title'], ['headSpa', 'headSPA.title'], ['hairShaft', 'hairShaft.title'], ['packages', 'startingPacks.subtitle']] -%}
+{{ ('pricing.' + title) | t(L) }}:
+{% for s in services[group] -%}
+- {{ s.name | t(L) | safe }} – {{ s.price }}, {{ s.duration }}
+{% endfor %}
+{% endfor -%}
+Pełny cennik: {{ site.siteUrl }}/pricing/
+
+## Problemy skóry głowy i włosów
+
+{% for p in problems.items -%}
+- [{{ p.name }}]({{ site.siteUrl }}/problemy/{{ p.slug }}/)
+{% endfor %}
+## Więcej
+
+- [Najczęstsze pytania (FAQ)]({{ site.siteUrl }}/faq/)
+- [Artykuły]({{ site.siteUrl }}/artykuly/)
+- [Kontakt i dojazd]({{ site.siteUrl }}/contact/)
+- [English version]({{ site.siteUrl }}/en/)

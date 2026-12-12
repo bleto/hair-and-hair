@@ -30,6 +30,10 @@ eleventyComputed:
 </section>
 <!--Page Header End-->
 
+{# najtańszy wariant = Head Spa BASIC w src/_data/services.js #}
+{% set qbTitle = 'Head SPA · ' + ('quickBook.from' | t(locale)) + ' ' + services.headSpa[2].price + ' · 60–105 min' %}
+{% include "quick-book.njk" %}
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
