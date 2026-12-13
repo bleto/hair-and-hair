@@ -624,7 +624,7 @@ export default {
       a: 'Rekonstrukcja włosów BASIC',
       b: 'Rekonstrukcja włosów PREMIUM',
       c: 'Rekonstrukcja włosów + zabieg trychologiczny',
-      d: 'Botoks Spa',
+      d: 'Kuracja wygładzająca Spa',
     },
     startingPacks: {
       title: 'Pakiety',

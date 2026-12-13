@@ -542,7 +542,7 @@ export default {
       a: 'Hair reconstruction BASIC',
       b: 'Hair reconstruction PREMIUM',
       c: 'Hair reconstruction + trichology treatment',
-      d: 'Spa hair botox',
+      d: 'Smoothing spa hair treatment',
     },
     startingPacks: {
       title: 'Packages',
