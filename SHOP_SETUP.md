@@ -175,7 +175,7 @@ W drugim terminalu `npm run dev` w katalogu głównym – kreator w trybie dev w
 
 ### Uruchomienie produkcyjne
 
-> Stan 2026-12-10: działa produkcyjnie (Stripe live) – Worker `https://hair-and-hair-vouchers.hair-and-hair-vouchers.workers.dev` (panel: tajny adres z sekretu `ADMIN_PATH` – zapisany u gabinetu, nie w repo), baza D1 `vouchers`.
+> Stan 2026-12-10: działa produkcyjnie (Stripe live) – Worker `https://api.hairandhair.pl` (strona; od 2026-12, wcześniej i nadal dla webhooka Stripe: `https://hair-and-hair-vouchers.hair-and-hair-vouchers.workers.dev`) (panel: tajny adres z sekretu `ADMIN_PATH` – zapisany u gabinetu, nie w repo), baza D1 `vouchers`.
 
 **1. Stripe** (konto z kroków 1–3 wyżej – metody płatności i adres regulaminu są wymagane):
 1. https://dashboard.stripe.com/apikeys → **Secret key** (`sk_live_...`; do testów `sk_test_...` w trybie testowym).
