@@ -42,7 +42,7 @@ eleventyComputed:
                     <div class="services-one__single-inner">
                         <div class="services-one__img-box">
                             <div class="services-one__img card-photo">
-                                <img src="{{ a.cover or a.bg }}" alt="" loading="lazy">
+                                <img src="{{ a.cover or a.bg }}" alt="{{ a.name }}" loading="lazy">
                             </div>
                         </div>
                         <h3 class="services-one__title"><a href="/artykuly/{{ a.slug }}/" class="stretched-link">{{ a.name }}</a>{% if not a.published %} <span class="draft-badge">SZKIC</span>{% endif %}</h3>
