@@ -28,7 +28,7 @@ const vouchers = {
   lockerPrice,
   lockerPriceText: lockerPrice.toFixed(2).replace('.', ','), // „16,99” – do tekstów strony i regulaminu
   // Serwer płatności (worker/, Cloudflare). Lokalnie `cd worker && npm run dev`. Pusty = przycisk otwiera e-mail z zamówieniem.
-  api: DEV ? 'http://localhost:8787' : 'https://hair-and-hair-vouchers.hair-and-hair-vouchers.workers.dev',
+  api: DEV ? 'http://localhost:8787' : 'https://api.hairandhair.pl',
 };
 
 const trainings = {
