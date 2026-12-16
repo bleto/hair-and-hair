@@ -1,0 +1,14 @@
+{
+  "name": "hair-and-hair-instagram",
+  "private": true,
+  "type": "module",
+  "description": "Feed Instagrama Hair & Hair (Cloudflare Worker). Instrukcja: ../INSTAGRAM_SETUP.md",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "wrangler deploy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.1"
+  }
+}

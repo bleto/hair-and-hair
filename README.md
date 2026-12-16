@@ -6,8 +6,7 @@ Strona internetowa gabinetu trychologicznego Hair & Hair w Krakowie.
 
 - 🌍 **Dwujęzyczna** - Polski / English
 - 📱 **Responsywna** - działa na wszystkich urządzeniach
-- 📸 **Instagram Feed** - automatyczne posty z Instagram
-- 🔄 **Auto-refresh tokena** - token Instagram odświeża się sam co 14 dni
+- 📸 **Instagram Feed** - najnowsze posty (Behold.so → worker `ig.hairandhair.pl`)
 - ⚡ **Szybka** - statyczny HTML generowany przez 11ty
 - 🚀 **Auto-deploy** - każdy push → nowa wersja live
 
@@ -17,7 +16,7 @@ Strona internetowa gabinetu trychologicznego Hair & Hair w Krakowie.
 - [Nunjucks](https://mozilla.github.io/nunjucks/) - Templating
 - [Bootstrap 5](https://getbootstrap.com/) - CSS Framework
 - [Font Awesome](https://fontawesome.com/) - Ikony
-- [Instagram Basic Display API](https://developers.facebook.com/docs/instagram-basic-display-api) - Feed Instagram
+- [Behold.so](https://behold.so) + Cloudflare Worker - Feed Instagram
 - [GitHub Actions](https://github.com/features/actions) - CI/CD
 - [GitHub Pages](https://pages.github.com/) - Hosting
 
@@ -31,11 +30,8 @@ cd hair-and-hair
 # Zainstaluj zależności
 npm install
 
-# Skopiuj .env.example do .env
+# Skopiuj .env.example do .env (opcjonalnie – sklep z poradnikami)
 cp .env.example .env
-
-# Dodaj swój Instagram token do .env
-# INSTAGRAM_ACCESS_TOKEN=twój_token_tutaj
 
 # Uruchom dev server
 npm run dev
@@ -68,23 +64,11 @@ npm run format   # Prettier formatowanie
 
 ## 📸 Instagram Feed
 
-System automatycznie pobiera najnowsze posty z Instagram:
-
-- ✅ **Build-time fetch** - posty pobierane podczas buildu
-- ✅ **Auto-refresh tokena** - co 14 dni (GitHub Actions)
-- ✅ **Fallback** - placeholder gdy token nie jest dostępny
-
-### Konfiguracja Instagram API
+Posty serwuje osobny Cloudflare Worker (`instagram-worker/`, adres `ig.hairandhair.pl`): co godzinę pobiera
+6 najnowszych postów z feedu JSON Behold.so (Behold trzyma dostęp do Instagrama – bez tokenów Meta).
+Strona pokazuje posty z ostatniego buildu, a skrypt w przeglądarce podmienia je na najnowsze.
 
 Zobacz: [INSTAGRAM_SETUP.md](INSTAGRAM_SETUP.md)
-
-## 🔄 Automatyczne odświeżanie tokena
-
-Token Instagram automatycznie odświeża się co 14 dni (1. i 15. każdego miesiąca).
-
-**GitHub Actions workflow:** `.github/workflows/refresh-instagram-token.yml`
-
-Zobacz: [GITHUB_PAGES_SETUP.md](GITHUB_PAGES_SETUP.md)
 
 ## 🌍 Tłumaczenia
 
@@ -120,13 +104,14 @@ Użycie w template:
 ```
 hair-and-hair/
 ├── .github/workflows/      # GitHub Actions workflows
-│   ├── deploy-github-pages.yml
-│   └── refresh-instagram-token.yml
+│   └── deploy-github-pages.yml
+├── instagram-worker/       # Feed Instagrama (Cloudflare Worker, ig.hairandhair.pl)
+├── worker/                 # Vouchery (Cloudflare Worker, api.hairandhair.pl)
 ├── src/
 │   ├── _data/
 │   │   ├── i18n/          # Tłumaczenia (pl.js, en.js)
 │   │   ├── translations.js # Konfiguracja i18n
-│   │   └── instagram.js   # Instagram API fetch
+│   │   └── instagram.js   # Posty z workera ig.hairandhair.pl
 │   ├── _includes/
 │   │   ├── layout.njk     # Layout bazowy
 │   │   ├── header.njk     # Nagłówek z menu
@@ -152,28 +137,12 @@ hair-and-hair/
 
 ## 🔐 Zmienne środowiskowe
 
-### Lokalnie (.env)
-
-```bash
-INSTAGRAM_ACCESS_TOKEN=IGQ...
-INSTAGRAM_TOKEN_LAST_REFRESH=2026-01-26
-```
-
-### GitHub (Secrets)
-
-Settings → Secrets and variables → Actions:
-
-```
-INSTAGRAM_ACCESS_TOKEN      # Instagram API token
-PERSONAL_ACCESS_TOKEN       # GitHub PAT (dla auto-refresh)
-INSTAGRAM_TOKEN_LAST_REFRESH # Data ostatniego odświeżenia
-```
+GitHub (Settings → Secrets and variables → Actions): `GUIDES_SECRETS` – sklep z poradnikami (SHOP_SETUP.md).
+Adres feedu Instagrama jest sekretem workera (`INSTAGRAM_SETUP.md`), nie GitHuba.
 
 ## 📚 Dokumentacja
 
 - [INSTAGRAM_SETUP.md](INSTAGRAM_SETUP.md) - Konfiguracja Instagram API
-- [GITHUB_PAGES_SETUP.md](GITHUB_PAGES_SETUP.md) - Deploy i automatyzacja
-- [ENV_SETUP.md](ENV_SETUP.md) - Zmienne środowiskowe
 
 ## 🐛 Troubleshooting
 
@@ -187,9 +156,8 @@ npm run build
 
 ### Instagram posty się nie pokazują?
 
-1. Sprawdź czy `INSTAGRAM_ACCESS_TOKEN` jest w `.env`
-2. Sprawdź czy token nie wygasł
-3. Zobacz logi: `npm run build` powinno pokazać `✅ Instagram: Fetched X posts`
+1. Otwórz https://ig.hairandhair.pl/posts – powinna być lista postów
+2. Pusta lista lub stare posty → logi workera: `cd instagram-worker && npx wrangler tail` (INSTAGRAM_SETUP.md)
 
 ### GitHub Pages nie deployuje?
 
