@@ -554,6 +554,22 @@ eleventyComputed:
             {% endfor %}
         </div>
     </div>
+    {# Najnowsze posty na żywo – podmienia te z ostatniego buildu. Bez innerHTML: tekst z Instagrama nie wstrzyknie HTML-a. #}
+    <script>
+      fetch('{{ site.instagramFeed }}')
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (posts) {
+          document.querySelectorAll('.instagram .instagram__link').forEach(function (link, i) {
+            var p = posts[i];
+            if (!p || p.permalink.indexOf('https://www.instagram.com/') !== 0) return;
+            link.href = p.permalink;
+            var img = link.querySelector('img');
+            img.src = p.image;
+            img.alt = p.caption.slice(0, 50);
+          });
+        })
+        .catch(function () {});
+    </script>
 </section>
 <!--Instagram End-->
 

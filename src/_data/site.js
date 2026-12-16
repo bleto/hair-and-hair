@@ -8,6 +8,7 @@ export default {
   // Od kiedy obowiązują regulamin i polityka prywatności (po zmianie treści – nowa data)
   legalFrom: { pl: '09.12.2026 r.', en: '9 December 2026' },
   company: { owner: 'Natalia Kuklińska', address: 'ul. Ruczaj 17a lok. LU B, 30-409 Kraków', nip: '9452246247', regon: '389500445' },
+  instagramFeed: 'https://ig.hairandhair.pl/posts', // posty z Instagrama (instagram-worker/)
   googleCid: '14974353597104021963', // identyfikator wizytówki Google (z ramki mapy)
   // Link „Napisz opinię” z profilu firmy w Google (Poproś o opinie). Pusty = /opinia/ otwiera wizytówkę w Mapach.
   reviewUrl: '',

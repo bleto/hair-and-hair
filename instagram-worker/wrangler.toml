@@ -1,0 +1,16 @@
+# Feed Instagrama Hair & Hair (osobny Cloudflare Worker – nie ma dostępu do voucherów). Instrukcja: ../INSTAGRAM_SETUP.md
+name = "hair-and-hair-instagram"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "ig.hairandhair.pl", custom_domain = true }]
+
+[vars]
+SITE_URL = "https://hairandhair.pl"
+# Własny magazyn KV: ostatnie dobre posty. Utwórz: npx wrangler kv namespace create IG – i wklej id poniżej.
+[[kv_namespaces]]
+binding = "IG"
+id = "f5cfa6eb84044d8f94c467da17ecc5cd" # utworzony 2026-12-16
+
+[triggers]
+crons = ["0 * * * *"] # co godzinę = ~744 pobrania/mies. (limit darmowego Behold: 1 200)

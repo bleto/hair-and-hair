@@ -6,7 +6,7 @@ on:
     branches:
       - main # Zmień na master jeśli używasz master branch
 
-  # Automatyczne odświeżanie postów Instagram - co tydzień
+  # Cotygodniowy build – zapasowa wersja postów z Instagrama w HTML (na żywo podmienia je skrypt na stronie)
   schedule:
     - cron: '0 3 * * 1'  # Każdy poniedziałek o 3:00 UTC (4:00/5:00 czasu polskiego)
 
@@ -33,15 +33,12 @@ jobs:
       - name: 📥 Checkout
         uses: actions/checkout@v4
 
-      # GitHub wyłącza crony po 60 dniach bez aktywności w repo (tak padł Instagram w 2026).
-      # Ponowne włączenie przez API powinno resetować licznik (na tym opiera się akcja keepalive-workflow).
-      - name: ♻️ Keep scheduled workflows alive
+      # GitHub wyłącza crony po 60 dniach bez aktywności w repo. Ponowne włączenie przez API powinno resetować
+      # licznik (na tym opiera się akcja keepalive-workflow). Token Instagrama i tak odświeża worker (instagram-worker/).
+      - name: ♻️ Keep scheduled workflow alive
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          for wf in deploy-github-pages.yml refresh-instagram-token.yml; do
-            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable"
-          done
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy-github-pages.yml/enable"
 
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
@@ -54,7 +51,6 @@ jobs:
 
       - name: 🔨 Build site
         env:
-          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
           GUIDES_SECRETS: ${{ secrets.GUIDES_SECRETS }} # linki do PDF + tokeny stron z podziękowaniem (SHOP_SETUP.md)
         # Repo i logi Actions są publiczne. GitHub maskuje tylko cały sekret (cały JSON), a nie pojedyncze
         # tokeny – maskujemy każdą wartość osobno, zanim cokolwiek może ją wypisać (build i tak jest --quiet).
