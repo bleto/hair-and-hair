@@ -165,7 +165,7 @@ export default {
     h1: 'Najczęstsze pytania',
     subtitle: 'Najczęstsze pytania',
     heading: 'FAQ – odpowiedzi na pytania',
-    description: 'Zebraliśmy odpowiedzi na najczęstsze pytania dotyczące konsultacji i zabiegów trychologicznych.',
+    description: 'Na czym polega trichoskopia, ile trwa konsultacja, jak się przygotować i ile zabiegów potrzeba? Odpowiedzi trychologa z gabinetu w Krakowie.',
     breadcrumb: {
       home: 'Strona główna',
       current: 'FAQ',
@@ -264,7 +264,7 @@ export default {
     h1: 'Konsultacja trychologiczna',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
-      'Konsultacja trychologiczna i trichoskopia w Krakowie. Dokładna diagnoza skóry głowy i włosów oraz indywidualny plan terapii.',
+      'Konsultacja trychologiczna z trichoskopią w Krakowie (Ruczaj): 60 minut, 250 zł. Diagnoza skóry głowy i włosów oraz indywidualny Trichoplan po wizycie.',
     breadcrumb: {
       home: 'Strona główna',
       current: 'Konsultacje',
@@ -355,7 +355,7 @@ export default {
     h1: 'Head SPA',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
-      'Head SPA w Krakowie: relaksujący rytuał i terapia skóry głowy z elementami trychologii. Dla zdrowych, mocnych włosów.',
+      'Head SPA w Krakowie (Ruczaj): rytuał pielęgnacji skóry głowy z elementami trychologii. Warianty 60–105 min, także Head SPA MEN, od 380 zł.',
     breadcrumb: {
       home: 'Strona główna',
       current: 'Head SPA',
@@ -587,11 +587,12 @@ export default {
   },
 
   pricing: {
-    title: 'Cennik – Trycholog Kraków | Hair & Hair',
+    title: 'Cennik trychologa Kraków – trichoskopia, Head SPA | Hair & Hair',
     h1: 'Cennik',
     subtitle: 'Umów się na konsultację trychologiczną',
     description:
-      'Cennik konsultacji, zabiegów i Head SPA w gabinecie Hair & Hair. Sprawdź pakiety startowe oraz aktualne ceny usług.',
+      // Ceny w opisie = src/_data/services.js – przy zmianie cen popraw też tutaj i w opisie konsultacji/Head SPA.
+      'Konsultacja trychologiczna z trichoskopią 250 zł, kontrolna 150 zł, zabiegi od 220 zł, Head SPA od 380 zł. Pakiety startowe. Gabinet Hair & Hair, Kraków Ruczaj.',
     breadcrumb: {
       home: 'Strona główna',
       current: 'Cennik',
@@ -697,9 +698,9 @@ export default {
 
   // Home Page
   home: {
-    title: 'Trycholog Kraków – diagnostyka i pielęgnacja włosów | Hair & Hair',
+    title: 'Trycholog Kraków – gabinet trychologiczny Ruczaj | Hair & Hair',
     description:
-      'Gabinet trychologiczny w Krakowie (Ruczaj). Konsultacje z trichoskopią, zabiegi przy wypadaniu włosów, łupieżu i przetłuszczaniu skóry głowy, Head SPA. Umów wizytę.',
+      'Gabinet trychologiczny w Krakowie (Ruczaj). Konsultacja z trichoskopią, zabiegi przy wypadaniu włosów i łupieżu, Head SPA. Ponad 220 opinii 5,0. Umów wizytę.',
     h1: 'Trycholog Kraków – Hair & Hair',
     slider: {
       promo: {
