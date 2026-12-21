@@ -11,6 +11,13 @@ eleventyComputed:
   description: "{{ 'faqPage.description' | t(locale) }}"
 ---
 
+{% set sc = services.consultations %}
+{% set gA = [
+  'faqPage.general.a1' | t(locale),
+  'faqPage.general.a2' | t(locale),
+  'faqPage.general.a3' | t(locale) | replace('{c0}', sc[0].price) | replace('{c1}', sc[1].price) | replace('{c2}', sc[2].price)
+] %}
+
 <!--Page Header Start-->
 <section class="page-header">
   <div class="page-header__bg" style="background-image: url(/assets/images/backgrounds/hah_1.webp);">
@@ -35,7 +42,13 @@ eleventyComputed:
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+{% for i in [1, 2, 3] %}
     {
+      "@type": "Question",
+      "name": {{ ('faqPage.general.q' ~ i) | t(locale) | dump | safe }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ gA[i - 1] | striptags | dump | safe }} }
+    },
+{% endfor %}    {
       "@type": "Question",
       "name": "{{ 'treatments.faq.q1' | t(locale) }}",
       "acceptedAnswer": { "@type": "Answer", "text": "{{ 'treatments.faq.a1' | t(locale) }}" }
@@ -120,6 +133,18 @@ eleventyComputed:
       <span class="section-title__tagline">{{ 'faqPage.subtitle' | t(locale) }}</span>
       <h2 class="section-title__title">{{ 'faqPage.heading' | t(locale) }}</h2>
       <p class="section-title__text">{{ 'faqPage.description' | t(locale) }}</p>
+    </div>
+
+    <div class="section-title text-left faq-section-title" id="faq-general">
+      <h3 class="section-title__title">{{ 'faqPage.sections.general' | t(locale) }}</h3>
+    </div>
+    <div class="faq-one-accrodion accrodion-grp" data-grp-name="faq-accrodion-general">
+      {% for i in [1, 2, 3] %}
+      <div class="accrodion{% if loop.first %} active{% endif %}{% if loop.last %} last-child{% endif %}">
+        <div class="accrodion-title"><h4>{{ ('faqPage.general.q' ~ i) | t(locale) }}</h4></div>
+        <div class="accrodion-content"><div class="inner"><p>{{ gA[i - 1] | safe }}</p></div></div>
+      </div>
+      {% endfor %}
     </div>
 
     <div class="section-title text-left faq-section-title" id="faq-treatments">

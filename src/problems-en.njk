@@ -1,0 +1,15 @@
+---
+# English list (problemsEn.js). Pagination only so the page is not built without published entries.
+pagination:
+  data: problemsEn.items
+  size: 100
+  addAllPagesToCollections: true
+permalink: "/en/problems/"
+layout: layout.njk
+locale: en
+eleventyComputed:
+  title: "{{ 'problems.title' | t(locale) }}"
+  description: "{{ 'problems.description' | t(locale) }}"
+  altPl: "/problemy/"
+---
+{% include "problems-list.njk" %}

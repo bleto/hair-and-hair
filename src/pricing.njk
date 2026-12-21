@@ -54,8 +54,11 @@ eleventyComputed:
                     </div>
                     <div class="pricing-plan__bottom">
                         <p class="pricing-plan__per-day">
-                            <span class="pricing-plan__price pricing-plan__price--old">{{ pk.oldPrice }}</span>
+                            {# Bez przekreślonej ceny: pakiet nie był wcześniej droższy (art. 4 ust. 2 ustawy o informowaniu o cenach – Omnibus).
+                               Porównujemy z sumą cen usług kupowanych osobno i podajemy oszczędność. #}
+                            {% set save = (pk.oldPrice | replace(' zł', '') | int) - (pk.price | replace(' zł', '') | int) %}
                             <span class="pricing-plan__price">{{ pk.price }}</span><br>
+                            <span class="pricing-plan__save">{{ 'pricing.startingPacks.separately' | t(locale) }} {{ pk.oldPrice }} · {{ 'pricing.startingPacks.save' | t(locale) }} {{ save }} zł</span><br>
                             <span class="pricing-plan__time"><span class="fa fa-clock" aria-hidden="true"></span><span>{{ pk.duration }}</span></span>
                         </p>
                         <ul class="pricing-plan__points list-unstyled">

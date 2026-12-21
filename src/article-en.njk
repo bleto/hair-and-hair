@@ -1,0 +1,15 @@
+---
+pagination:
+  data: articlesEn.items
+  size: 1
+  alias: article
+  addAllPagesToCollections: true
+permalink: "/en/articles/{{ article.slug }}/"
+layout: layout.njk
+locale: en
+eleventyComputed:
+  title: "{{ article.title }}"
+  description: "{{ article.description }}"
+  altPl: "/artykuly/{{ article.pl }}/"
+---
+{% include "article-body.njk" %}

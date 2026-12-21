@@ -1,0 +1,15 @@
+---
+# English list (articlesEn.js). Pagination only so the page is not built without published entries.
+pagination:
+  data: articlesEn.items
+  size: 100
+  addAllPagesToCollections: true
+permalink: "/en/articles/"
+layout: layout.njk
+locale: en
+eleventyComputed:
+  title: "{{ 'articles.title' | t(locale) }}"
+  description: "{{ 'articles.description' | t(locale) }}"
+  altPl: "/artykuly/"
+---
+{% include "articles-list.njk" %}

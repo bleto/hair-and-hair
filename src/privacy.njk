@@ -10,7 +10,7 @@ eleventyComputed:
   title: "{{ 'privacy.title' | t(locale) }}"
   description: "{{ 'privacy.description' | t(locale) }}"
 ---
-{# Polityka prywatności i cookies – przepisana z PDF (dawne src/assets/files/privacy_*.pdf z 01.01.2026; data obecnej wersji: site.legalFrom).
+{# Polityka prywatności i cookies – przepisana z PDF (dawne src/assets/files/privacy_*.pdf z 01.01.2026; data obecnej wersji: site.privacyFrom).
    Zmiany względem PDF: adres e-mail z site.email, poprawione literówki i numeracja w wersji EN,
    uzupełniony pusty punkt „Deklaracja dotycząca plików cookies” (§ 5 ust. 8) na podstawie tego, czego strona faktycznie używa,
    dodany § 3 „Sklep internetowy – vouchery” (2026-12-09; do weryfikacji prawnej). Odbiorcy danych muszą się zgadzać z regulaminem § 8.
@@ -147,14 +147,15 @@ eleventyComputed:
             <li>Cookies are small packets of IT data, in particular small fragments of text, which are stored on the end devices (e.g. smartphones, computers) of Internet users by websites, including the Website, which they visit. Cookies contain a range of information that is often necessary for the proper functioning of websites (hereinafter: Cookies).</li>
             <li>Cookies are used when browsing the Website.</li>
             <li>The Cookies used by the Administrator are safe for the devices of the Website users.</li>
-            <li>The use of certain Cookies may require consent, which may be given by the Website user when first accessing the Website. Consent may be withdrawn at any time in the cookie settings available on the Website pages.</li>
+            <li>The use of certain Cookies may require consent, which may be given by the Website user when first accessing the Website. Consent may be withdrawn or changed at any time using the “Cookie settings” link at the bottom of every page of the Website.</li>
             <li>Every web browser allows you to disable Cookies for a specific website or for all websites.</li>
             <li>Website users may change their cookie settings at any time in their web browser settings. Users may block automatic cookie handling completely or impose restrictions. Users may also browse the Website using the private browsing (incognito) option, in which Cookies are deleted when the browser window is closed.</li>
             <li>The Administrator informs that restricting the use of Cookies may affect certain functions of the Website.</li>
             <li>Declaration regarding the Cookies and similar technologies used on the Website:
                 <ol>
                     <li><b>hah_cookie_consent</b> (browser storage – localStorage) – remembers the choice made in the cookie banner; necessary; kept until deleted in the browser settings;</li>
-                    <li><b>Google Analytics</b> (<code>_ga</code>, <code>_ga_*</code>) – visit statistics; set only after consent to analytical cookies is given in the banner; kept for up to 2 years; provider: Google Ireland Limited;</li>
+                    <li><b>Google Analytics</b> (<code>_ga</code>, <code>_ga_*</code>) – visit statistics; set only after consent is given in the banner; kept for up to 2 years; provider: Google Ireland Limited;</li>
+                    <li><b>Google Ads</b> (<code>_gcl_au</code>, <code>_gcl_aw</code>) – measuring the effectiveness of the Administrator’s ads in the Google search engine, i.e. whether a visit from an ad ended with a booking, a phone call or a voucher purchase (conversion); set only after consent is given in the banner; kept for up to 90 days; provider: Google Ireland Limited. The data is not used to personalize ads (remarketing) – this option is always switched off;</li>
                     <li><b>Google Maps</b> – a map embedded on the home, contact and booking pages; when it is displayed, Google may save its own cookies;</li>
                     <li><b>Booksy</b> – the online booking widget on the booking page; the provider of the booking system may save its own cookies;</li>
                     <li><b>Stripe</b> – when a purchase is made in the shop, the payment takes place on the Stripe payment page (checkout.stripe.com), which uses cookies necessary for the payment and fraud prevention.</li>
@@ -164,7 +165,7 @@ eleventyComputed:
 
         <section id="par-6"><h2><span>§ 6</span>{{ s[5] }}</h2><ol>
             <li>The Privacy Policy may be subject to change, of which the Administrator will inform users of the Website.</li>
-            <li>The Privacy Policy is effective from {{ site.legalFrom.en }}. The previous version was effective from 1 January 2026.</li>
+            <li>The Privacy Policy is effective from {{ site.privacyFrom.en }}. The previous version was effective from 9 December 2026.</li>
         </ol></section>
 
         {% else %}
@@ -258,14 +259,15 @@ eleventyComputed:
             <li>Pliki cookies (ciasteczka) stanowią niewielkie pakiety danych informatycznych, w szczególności małych fragmentów tekstu, które zapisywane są w urządzeniach końcowych (np. smartfonie, komputerze) użytkownika sieci Internet przez strony internetowe, w tym Stronę internetową, które osoba ta odwiedza. W plikach cookies zawartych jest szereg informacji, które są często niezbędne dla prawidłowego działania stron internetowych (dalej: Pliki Cookies).</li>
             <li>Podczas przeglądania Strony internetowej stosowane są Pliki Cookies.</li>
             <li>Stosowane przez Administratora Pliki Cookies są bezpieczne dla urządzeń użytkowników Strony internetowej.</li>
-            <li>Wykorzystywanie niektórych Plików Cookies może wymagać uzyskania zgody, która może zostać wyrażona przez użytkownika Strony internetowej w trakcie pierwszego wejścia na Stronę internetową. W dowolnej chwili zgoda może zostać wycofana w ustawieniach cookies dostępnych na stronach Strony internetowej.</li>
+            <li>Wykorzystywanie niektórych Plików Cookies może wymagać uzyskania zgody, która może zostać wyrażona przez użytkownika Strony internetowej w trakcie pierwszego wejścia na Stronę internetową. W dowolnej chwili zgodę można wycofać lub zmienić za pomocą linku „Ustawienia cookies” na dole każdej strony Strony internetowej.</li>
             <li>Każda przeglądarka internetowa umożliwia wyłączenie Plików Cookies dla konkretnej witryny lub dla wszystkich witryn internetowych.</li>
             <li>Użytkownicy Strony internetowej mogą dokonać w każdym czasie, w ustawieniach wykorzystywanej przez użytkownika przeglądarki internetowej, zmiany ustawień dotyczących Plików Cookies. Użytkownik może zablokować automatyczną obsługę Plików Cookies całkowicie bądź wprowadzić ograniczenia. Użytkownik może również przeglądać strony Strony internetowej z wykorzystaniem opcji przeglądania prywatnego (incognito), w której Pliki Cookies są usuwane po zamknięciu okna przeglądarki.</li>
             <li>Administrator informuje, że wprowadzenie ograniczenia stosowania Plików Cookies może wpłynąć na niektóre funkcje Strony internetowej.</li>
             <li>Deklaracja dotycząca stosowanych na Stronie internetowej Plików Cookies i podobnych technologii:
                 <ol>
                     <li><b>hah_cookie_consent</b> (pamięć przeglądarki – localStorage) – zapamiętuje wybór dokonany w banerze cookies; niezbędny; przechowywany do czasu usunięcia w ustawieniach przeglądarki;</li>
-                    <li><b>Google Analytics</b> (<code>_ga</code>, <code>_ga_*</code>) – statystyki odwiedzin; zapisywane wyłącznie po wyrażeniu zgody na cookies analityczne w banerze; przechowywane do 2 lat; dostawca: Google Ireland Limited;</li>
+                    <li><b>Google Analytics</b> (<code>_ga</code>, <code>_ga_*</code>) – statystyki odwiedzin; zapisywane wyłącznie po wyrażeniu zgody w banerze; przechowywane do 2 lat; dostawca: Google Ireland Limited;</li>
+                    <li><b>Google Ads</b> (<code>_gcl_au</code>, <code>_gcl_aw</code>) – pomiar skuteczności reklam Administratora w wyszukiwarce Google, tj. czy wizyta z reklamy zakończyła się rezerwacją, telefonem lub zakupem vouchera (konwersja); zapisywane wyłącznie po wyrażeniu zgody w banerze; przechowywane do 90 dni; dostawca: Google Ireland Limited. Dane nie są wykorzystywane do personalizacji reklam (remarketingu) – ta opcja jest zawsze wyłączona;</li>
                     <li><b>Mapy Google</b> – mapa osadzona na stronie głównej, stronie kontaktu i stronie rezerwacji; przy jej wyświetleniu Google może zapisywać własne pliki cookies;</li>
                     <li><b>Booksy</b> – moduł rezerwacji wizyt na stronie rezerwacji; dostawca systemu rezerwacji może zapisywać własne pliki cookies;</li>
                     <li><b>Stripe</b> – przy zakupie w sklepie płatność odbywa się na stronie płatności Stripe (checkout.stripe.com), która wykorzystuje pliki cookies niezbędne do realizacji płatności i ochrony przed oszustwami.</li>
@@ -275,7 +277,7 @@ eleventyComputed:
 
         <section id="par-6"><h2><span>§ 6</span>{{ s[5] }}</h2><ol>
             <li>Polityka Prywatności może ulec zmianie, o czym Administrator poinformuje użytkowników Strony internetowej.</li>
-            <li>Polityka Prywatności obowiązuje od {{ site.legalFrom.pl }} Poprzednia wersja obowiązywała od 01.01.2026 r.</li>
+            <li>Polityka Prywatności obowiązuje od {{ site.privacyFrom.pl }} Poprzednia wersja obowiązywała od 09.12.2026 r.</li>
         </ol></section>
         {% endif %}
         </div>

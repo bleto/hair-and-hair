@@ -6,7 +6,8 @@ export default {
   businessName: 'HAIR&HAIR Gabinet Trychologiczny Natalia Kuklińska',
   // Dane firmy do regulaminu i polityki prywatności (z polityki prywatności PDF, 01.01.2026)
   // Od kiedy obowiązują regulamin i polityka prywatności (po zmianie treści – nowa data)
-  legalFrom: { pl: '09.12.2026 r.', en: '9 December 2026' },
+  legalFrom: { pl: '09.12.2026 r.', en: '9 December 2026' }, // regulamin
+  privacyFrom: { pl: '22.12.2026 r.', en: '22 December 2026' }, // polityka prywatności: + pomiar Google Ads – ustaw datę wdrożenia
   company: { owner: 'Natalia Kuklińska', address: 'ul. Ruczaj 17a lok. LU B, 30-409 Kraków', nip: '9452246247', regon: '389500445' },
   instagramFeed: 'https://ig.hairandhair.pl/posts', // posty z Instagrama (instagram-worker/)
   googleCid: '14974353597104021963', // identyfikator wizytówki Google (z ramki mapy)

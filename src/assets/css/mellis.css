@@ -7581,10 +7581,12 @@ ul {
   display: inline-block;
 }
 
-.pricing-plan__price--old {
-  margin-right: 10px;
-  text-decoration: line-through;
-  opacity: 0.55;
+.pricing-plan__save {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--mellis-gray);
 }
 
 .pricing-plan__time {
@@ -11198,4 +11200,9 @@ a.reviews-bar__item:hover .reviews-bar__meta b {
 .voucher-xmas .fa-gift {
   color: var(--mellis-base);
   margin-right: 6px;
+}
+
+.voucher-builder__mode .voucher-builder__warn {
+  color: #b04a3a;
+  font-weight: 600;
 }

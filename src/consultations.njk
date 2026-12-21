@@ -140,6 +140,13 @@ eleventyComputed:
                     </ul>
                     <br>
                     <p class="client-issues__text">{{ 'consultations.data.descriptionCd' | t(locale) | safe  }}</p>
+                    {% set pData = problemsEn if locale == 'en' else problems %}
+                    {% if pData.items.length %}
+                    <h3 class="problem-page__heading">{{ 'problems.tagline' | t(locale) }}</h3>
+                    <ul class="problem-page__related list-unstyled">
+                        {% for p in pData.items %}<li><a href="{{ 'paths.problems' | t(locale) }}{{ p.slug }}/">{{ p.name }} →</a>{% if not p.published %} <span class="draft-badge">SZKIC</span>{% endif %}</li>{% endfor %}
+                    </ul>
+                    {% endif %}
                 </div>
             </div>
         </div>

@@ -1,5 +1,7 @@
 (() => {
   const STORAGE_KEY = 'hah_cookie_consent';
+  // 'accepted-v2' = statystyki + pomiar reklam (layout.njk). Starsze 'accepted' obejmowało tylko statystyki – pytamy ponownie.
+  const CHOICES = ['accepted-v2', 'rejected'];
 
   const init = () => {
     const banner = document.querySelector('[data-cookie-banner]');
@@ -46,19 +48,27 @@
 
     const currentConsent = getConsent();
 
-    if (!currentConsent) {
+    if (!CHOICES.includes(currentConsent)) {
       showBanner();
     } else {
       document.documentElement.dataset.cookieConsent = currentConsent;
     }
 
     if (acceptButton) {
-      acceptButton.addEventListener('click', () => setConsent('accepted'));
+      acceptButton.addEventListener('click', () => setConsent('accepted-v2'));
     }
 
     if (rejectButton) {
       rejectButton.addEventListener('click', () => setConsent('rejected'));
     }
+
+    // Link „Ustawienia cookies” w stopce – ponownie pokazuje baner, żeby można było zmienić lub wycofać zgodę.
+    document.querySelectorAll('[data-cookie-settings]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        showBanner();
+      });
+    });
   };
 
   if (document.readyState === 'loading') {

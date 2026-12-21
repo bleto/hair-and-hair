@@ -48,7 +48,7 @@
             <ul class="footer-widget__links-list list-unstyled">
               <li><a href="{% if locale == 'en' %}/en/pricing/{% else %}/pricing/{% endif %}">{{ 'footer.pricing' | t(locale) }}</a></li>
               <li><a href="{% if locale == 'en' %}/en/faq/{% else %}/faq/{% endif %}">{{ 'footer.faq' | t(locale) }}</a></li>
-              {% if locale == 'pl' and problems.items.length %}<li><a href="/problemy/">{{ 'nav.problems' | t(locale) }}</a></li>{% endif %}
+              {% if (problemsEn if locale == 'en' else problems).items.length %}<li><a href="{{ 'paths.problems' | t(locale) }}">{{ 'nav.problems' | t(locale) }}</a></li>{% endif %}
               <li><a href="{% if locale == 'en' %}/en/contact/{% else %}/contact/{% endif %}">{{ 'nav.contact' | t(locale) }}</a></li>
               <li><a href="{% if locale == 'en' %}/en/booking/{% else %}/booking/{% endif %}">{{ 'nav.booking' | t(locale) }}</a></li>
             </ul>
@@ -70,6 +70,9 @@
               </li>
               <li>
                 <a href="{% if locale == 'en' %}/en/terms/{% else %}/terms/{% endif %}">{{ 'footer.terms' | t(locale) }}</a>
+              </li>
+              <li>
+                <a href="#" role="button" data-cookie-settings>{{ 'footer.cookieSettings' | t(locale) }}</a>
               </li>
             </ul>
           </div>

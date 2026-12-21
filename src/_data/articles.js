@@ -26,7 +26,7 @@ const items = [
     sections: [
       {
         h: 'Ile włosów wypada zdrowej osobie?',
-        html: `<p>Utrata <b>od 50 do 100 włosów dziennie</b> to norma. Każdy włos przechodzi cykl: kilka lat rośnie, potem przez kilka tygodni odpoczywa i wypada, a na jego miejscu rośnie nowy. W każdej chwili część włosów jest w fazie spoczynku – to właśnie one wypadają przy czesaniu i myciu.</p>`,
+        html: `<p>Utrata <b>od 50 do 100 włosów dziennie</b> to norma. Każdy włos przechodzi cykl: kilka lat rośnie, potem przestaje rosnąć, przez około 3 miesiące odpoczywa i wypada, a na jego miejscu rośnie nowy. W każdej chwili część włosów jest w fazie spoczynku – to właśnie one wypadają przy czesaniu i myciu.</p>`,
       },
       {
         h: 'Dlaczego czasem wydaje się, że wypada więcej?',
@@ -89,13 +89,13 @@ const items = [
     sections: [
       {
         h: 'Co pokazały badania?',
-        html: `<p>W japońskim badaniu z 2016 roku dziewięciu zdrowych mężczyzn przez <b>24 tygodnie masowało jedną stronę głowy po 4 minuty dziennie</b>, druga strona służyła do porównania. Po pół roku włosy po stronie masowanej były <b>grubsze</b> (średnio 0,092 mm wobec 0,085 mm na początku), choć ich liczba się nie zmieniła.</p>
-<p>Autorzy tłumaczą to mechanicznie: masaż rozciąga tkanki skóry głowy, a komórki brodawki włosa reagują na ten bodziec zmianą aktywności genów związanych ze wzrostem włosa.</p>`,
+        html: `<p>W japońskim badaniu z 2016 roku dziewięciu zdrowych mężczyzn przez <b>24 tygodnie masowało skórę głowy urządzeniem do masażu po 4 minuty dziennie</b>. Po pół roku ich włosy były <b>grubsze</b> (średnio 0,092 mm wobec 0,085 mm na początku), choć ich liczba nie wzrosła.</p>
+<p>Autorzy tłumaczą to mechanicznie: masaż rozciąga tkanki pod skórą głowy, a w badaniach laboratoryjnych rozciągane komórki brodawki włosa (sterującej wzrostem włosa) zmieniały aktywność genów związanych z cyklem wzrostu włosa.</p>`,
       },
       {
         h: 'A co z łysieniem?',
-        html: `<p>W ankiecie z 2019 roku wzięło udział 340 osób z łysieniem androgenowym, którzy masowali skórę głowy według instrukcji (dwa razy dziennie po 20 minut). Około 69% zauważyło <b>stabilizację lub odrost</b>, a efekt był tym lepszy, im dłużej i regularniej masowali (średnio przez ok. 7 miesięcy).</p>
-<p>To jednak ocena samych uczestników, a nie pomiar w gabinecie. Ankieta nie miała grupy kontrolnej, a wielu badanych równocześnie stosowało leczenie.</p>`,
+        html: `<p>W ankiecie z 2019 roku wzięło udział 340 osób, które uważały, że mają łysienie androgenowe (nie wszystkie miały diagnozę), i masowały skórę głowy według instrukcji (dwa razy dziennie po 20 minut). Około 69% zauważyło <b>stabilizację lub odrost</b>, a efekt był tym lepszy, im dłużej i regularniej masowały (średnio przez ok. 7 miesięcy).</p>
+<p>To jednak ocena samych uczestników, a nie pomiar w gabinecie. Ankieta nie miała grupy kontrolnej, a część badanych równocześnie stosowała inne leczenie.</p>`,
       },
       {
         h: 'Jak to rozumieć?',
@@ -118,9 +118,9 @@ const items = [
         items: [
           { value: '4 min', label: 'masażu dziennie' },
           { value: '24 tyg.', label: 'regularnego masażu' },
-          { value: '+8%', label: 'grubsze włosy po stronie masowanej' },
+          { value: '+8%', label: 'grubsze włosy po 24 tygodniach masażu' },
         ],
-        note: 'Koyama i wsp., 2016 – 9 zdrowych mężczyzn.',
+        note: 'Koyama i wsp., 2016 – 9 zdrowych mężczyzn, masaż urządzeniem, wynik przed i po.',
       },
       {
         after: 1,
@@ -419,4 +419,5 @@ const items = [
 
 const visible = items.filter((a) => a.published || DEV).sort((a, b) => b.date.localeCompare(a.date));
 
-export default { items: visible };
+// all – wszystkie wpisy ze szkicami, tylko do testów (test/en-content.test.js); szablony używają items
+export default { items: visible, all: items };
