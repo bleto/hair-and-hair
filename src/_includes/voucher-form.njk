@@ -89,6 +89,7 @@
                 <input type="radio" name="delivery" value="locker">
                 <b>{{ (vb + 'deliveryLocker') | t(locale) }}</b>
                 <small>{{ (vb + 'deliveryLockerHint') | t(locale) | replace('{price}', shop.vouchers.lockerPriceText) }}</small>
+                <small class="voucher-builder__warn" data-until="{{ shop.vouchers.xmasShippingUntil }}">{{ (vb + 'deliveryLockerXmas') | t(locale) }}</small>
             </label>
         </div>
 

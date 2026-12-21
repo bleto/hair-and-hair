@@ -35,7 +35,7 @@ export default {
     { name: 'pricing.hairShaft.c', duration: '105min', price: '400 zł' },
     { name: 'pricing.hairShaft.d', duration: '90min', price: 'zmienna' }, // w cenniku: pricing.variablePrice
   ],
-  // Pakiety startowe (cennik + voucher) – ceny z Booksy; oldPrice = suma cen usług kupowanych osobno.
+  // Pakiety startowe (cennik + voucher) – ceny z Booksy; oldPrice = suma cen usług kupowanych osobno (na stronie: „osobno X zł · oszczędzasz Y zł”, bez przekreślania).
   packages: [
     { name: 'pricing.startingPacks.package1.name', icon: 'icon-spa-candles', duration: '120min', price: '450 zł', oldPrice: '470 zł' },
     { name: 'pricing.startingPacks.package2.name', icon: 'icon-flower', duration: '120min', price: '440 zł', oldPrice: '470 zł' },

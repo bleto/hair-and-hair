@@ -256,6 +256,38 @@ eleventyComputed:
 </section>
 <!--Process One End-->
 
+{% set aData = articlesEn if locale == 'en' else articles %}
+{% if aData.items.length %}
+<!--Latest Articles Start-->
+<section class="services-page">
+    <div class="container">
+        <div class="section-title text-center">
+            <span class="section-title__tagline">{{ 'articles.h1' | t(locale) }}</span>
+            <h2 class="section-title__title">{{ 'articles.heading' | t(locale) }}</h2>
+        </div>
+        <div class="row justify-content-center">
+            {% for a in aData.items %}{% if loop.index <= 3 %}
+            <div class="col-xl-4 col-lg-4 col-md-6">
+                <div class="services-one__single">
+                    <div class="services-one__single-inner">
+                        <div class="services-one__img-box">
+                            <div class="services-one__img card-photo">
+                                <img src="{{ a.cover or a.bg }}" alt="{{ a.name }}" loading="lazy">
+                            </div>
+                        </div>
+                        <h3 class="services-one__title"><a href="{{ 'paths.articles' | t(locale) }}{{ a.slug }}/" class="stretched-link">{{ a.name }}</a>{% if not a.published %} <span class="draft-badge">SZKIC</span>{% endif %}</h3>
+                        <p class="services-one__text">{{ a.lead }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}{% endfor %}
+        </div>
+        <div class="text-center"><a href="{{ 'paths.articles' | t(locale) }}" class="thm-btn">{{ 'articles.all' | t(locale) }}</a></div>
+    </div>
+</section>
+<!--Latest Articles End-->
+{% endif %}
+
 <!--Spa Center Start-->
 <section class="spa-center">
     <div class="spa-center__bg jarallax" data-jarallax data-speed="0.2" data-imgPosition="50% 0%"

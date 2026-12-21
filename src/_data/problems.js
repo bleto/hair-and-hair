@@ -500,4 +500,5 @@ const items = [
 
 const visible = items.filter((p) => p.published || DEV);
 
-export default { items: visible };
+// all – wszystkie wpisy ze szkicami, tylko do testów (test/en-content.test.js); szablony używają items
+export default { items: visible, all: items };

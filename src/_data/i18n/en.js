@@ -14,6 +14,9 @@ export default {
   // Navigation
   promoBar: 'Gift vouchers for the Holidays and New\u00a0Year – PDF by email in minutes',
 
+  // Adresy stron, których szablony są wspólne dla PL i EN (problemy, artykuły)
+  paths: { home: '/en/', problems: '/en/problems/', articles: '/en/articles/' },
+
   nav: {
     home: 'About me',
     trichology: 'Trichology',
@@ -28,12 +31,50 @@ export default {
     materials: 'Materials',
     vouchers: 'Gift vouchers',
     trainings: 'Training',
+    problems: 'Scalp & hair problems',
     pricing: 'Pricing',
   },
 
   // Header
   header: {
     bookNow: 'Book Now',
+  },
+
+  // Problem pages (src/_data/problemsEn.js)
+  problems: {
+    title: 'Scalp and Hair Problems – Trichologist Kraków | Hair & Hair',
+    description:
+      'Hair loss, dandruff, seborrheic dermatitis – causes, symptoms and how a trichologist can help. Hair & Hair trichology clinic in Kraków.',
+    h1: 'Scalp & hair problems',
+    tagline: 'What clients come to me with',
+    heading: 'Do you recognize your problem?',
+    intro: 'I describe the most common problems my clients come to me with. If you notice similar symptoms – book a consultation and together we will find the cause.',
+    more: 'Read more',
+    faq: 'Frequently asked questions',
+    related: 'Other problems',
+    disclaimer: 'This content is for information only and does not replace medical advice.',
+    breadcrumb: {
+      home: 'Home',
+      current: 'Scalp & hair problems',
+    },
+  },
+
+  // "What science says" articles (src/_data/articlesEn.js)
+  articles: {
+    title: 'What Science Says – Articles on Hair and Scalp | Hair & Hair',
+    description:
+      'Scientific research on hair and scalp translated into plain language and practical advice. Written by trichologist Natalia Kuklińska from Kraków.',
+    h1: 'What science says',
+    tagline: 'Knowledge, not promises',
+    heading: 'Hair research in plain language',
+    intro: 'I read scientific publications and turn them into practical advice. No myths, no marketing promises.',
+    more: 'Read the article',
+    author: 'Author',
+    authorRole: 'trichologist, founder of the Hair & Hair clinic',
+    sources: 'Sources',
+    breadcrumb: 'What science says',
+    related: 'Read also',
+    all: 'All articles',
   },
 
   // Footer
@@ -45,13 +86,14 @@ export default {
     faq: 'FAQ',
     privacy: 'Privacy Policy',
     terms: 'Terms',
+    cookieSettings: 'Cookie settings',
     copyright: '© Copyright',
   },
 
   // Cookie Banner
   cookieBanner: {
     title: 'We use cookies',
-    text: 'We use cookies to improve the website and measure traffic. You can accept analytics cookies or keep only essential ones.',
+    text: 'We use cookies to improve the website, measure traffic and check how well our Google ads work. We do not use them to personalize ads. You can accept them or keep only essential ones.',
     accept: 'Accept',
     reject: 'Reject',
     privacy: 'Privacy Policy',
@@ -132,7 +174,17 @@ export default {
       home: 'Home',
       current: 'FAQ',
     },
+    // Questions from Search Console (NFZ, "is a trichologist a doctor", prices). {c0}/{c1}/{c2} – prices from services.js (filled in by faq.njk).
+    general: {
+      q1: 'Is a trichologist a doctor?',
+      a1: 'No. A trichologist specializes in scalp and hair health but is not a medical doctor – I don’t make medical diagnoses or prescribe medication. I graduated from Jagiellonian University Medical College in Kraków, where I defended a diploma thesis in trichology. During a consultation I assess your scalp and hair, look for possible causes of the problem and choose the right care and treatments. When medication or further medical tests are needed, I recommend seeing a dermatologist or another doctor – I work together with a dermatologist.',
+      q2: 'Is a trichology consultation covered by the NFZ (Polish public health insurance)?',
+      a2: 'No. Trichology consultations and treatments are not covered by the NFZ – HAIR & HAIR is a private clinic. Under the NFZ you can see a dermatologist (you need a referral from your GP). A trichology consultation complements dermatological treatment well by helping you choose the right care and supporting treatments.',
+      q3: 'How much does a trichology consultation with trichoscopy cost?',
+      a3: 'A trichology consultation with trichoscopy takes about 60 minutes and costs {c0}. A follow-up consultation costs {c1}, and an online consultation {c2}. Current prices for all services are in the <a href="/en/pricing/">price list</a>.',
+    },
     sections: {
+      general: 'Trichologist and your visit',
       treatments: 'Trichological treatments',
       consultations: 'Trichological consultations',
       consultationsOnline: 'Online consultations',
@@ -384,7 +436,7 @@ export default {
     vouchers: {
       title: 'Gift voucher – trichologist, Head SPA Kraków | Hair & Hair',
       description: 'Gift voucher for a trichology consultation, treatment or Head SPA in Kraków. Buy online or order by email.',
-      xmasNote: 'For the Holidays: the PDF voucher arrives by email within minutes – even on 24 December. Parcel locker delivery: order by 17 December.',
+      xmasNote: 'For the Holidays: the PDF voucher arrives by email within minutes – even on 24 December. Parcel locker: we can’t guarantee delivery before Christmas – if the voucher needs to be under the tree, choose PDF and print it at home.',
       howTitle: 'How to buy a voucher?',
       step1: 'Put your voucher together in the builder below: choose services or any amount, add the recipient and a message, pick the format (PDF, collect at the clinic or parcel locker).',
       step2: 'Click “Order and pay” – pay securely by BLIK, card, Apple Pay or Google Pay.',
@@ -432,6 +484,7 @@ export default {
         deliveryPaper: 'PDF + collect at the clinic',
         deliveryPaperHint: 'Printed voucher in gift packaging to collect at ul. Ruczaj 17A · free',
         deliveryLocker: 'PDF + InPost Paczkomat',
+        deliveryLockerXmas: 'We can’t guarantee delivery before Christmas.',
         deliveryLockerHint: 'Printed voucher in gift packaging (free), shipped within 2 business days · +{price} zł',
         pickupNote: 'After placing the order, please contact the clinic to arrange when to collect the voucher:',
         pickupNoteOr: ' or',
@@ -549,6 +602,8 @@ export default {
       subtitle: 'Starter packages',
       description: 'Recommended for those starting trichological therapy',
       cta: 'Book Now',
+      separately: 'Separately',
+      save: 'you save',
       package1: {
         name: 'Consultation with trichoscopy + trichological treatment',
         option1: 'interview + trichoscopy',

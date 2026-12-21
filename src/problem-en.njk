@@ -1,0 +1,15 @@
+---
+pagination:
+  data: problemsEn.items
+  size: 1
+  alias: problem
+  addAllPagesToCollections: true
+permalink: "/en/problems/{{ problem.slug }}/"
+layout: layout.njk
+locale: en
+eleventyComputed:
+  title: "{{ problem.title }}"
+  description: "{{ problem.description }}"
+  altPl: "/problemy/{{ problem.pl }}/"
+---
+{% include "problem-body.njk" %}

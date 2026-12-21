@@ -34,11 +34,13 @@
   
   <!-- Alternate language versions -->
   {% if not noindex %}
-  <link rel="alternate" hreflang="pl" href="{{ site.siteUrl }}{{ page.url | alternateUrl('pl') }}" />
-  {% if not plOnly %}
-  <link rel="alternate" hreflang="en" href="{{ site.siteUrl }}{{ page.url | alternateUrl('en') }}" />
+  {# altPl / altEn: adres odpowiednika, gdy różni się od schematu /en/ + ta sama ścieżka (problemy, artykuły) #}
+  {% set urlPl = altPl or (page.url | alternateUrl('pl')) %}
+  <link rel="alternate" hreflang="pl" href="{{ site.siteUrl }}{{ urlPl }}" />
+  {% if altEn or not plOnly %}
+  <link rel="alternate" hreflang="en" href="{{ site.siteUrl }}{{ altEn or (page.url | alternateUrl('en')) }}" />
   {% endif %}
-  <link rel="alternate" hreflang="x-default" href="{{ site.siteUrl }}{{ page.url | alternateUrl('pl') }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site.siteUrl }}{{ urlPl }}" />
   {% endif %}
 
   <!-- Open Graph / Facebook -->
@@ -231,17 +233,18 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    // Consent Mode v2: bez zgody z banera (cookie-consent.js) GA nie zapisuje cookies.
+    // Consent Mode v2: bez zgody z banera (cookie-consent.js) Google nie zapisuje cookies.
+    // Zgoda = statystyki + pomiar skuteczności reklam Google Ads (konwersje). Personalizacja reklam
+    // (remarketing) zawsze wyłączona – gabinet zdrowotny. 'accepted-v2': zgoda na ten zakres (stare 'accepted' = sama analityka → baner pyta ponownie).
     var hahConsent = null;
     try { hahConsent = localStorage.getItem('hah_cookie_consent'); } catch (e) {}
-    gtag('consent', 'default', {
-      analytics_storage: hahConsent === 'accepted' ? 'granted' : 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
-    });
+    function hahConsentState(value) {
+      var ok = value === 'accepted-v2' ? 'granted' : 'denied';
+      return { analytics_storage: ok, ad_storage: ok, ad_user_data: ok, ad_personalization: 'denied' };
+    }
+    gtag('consent', 'default', hahConsentState(hahConsent));
     window.addEventListener('cookie-consent-change', function (e) {
-      gtag('consent', 'update', { analytics_storage: e.detail.value === 'accepted' ? 'granted' : 'denied' });
+      gtag('consent', 'update', hahConsentState(e.detail.value));
     });
     gtag('js', new Date());
     // Odsłonę wysyła sam tag Google – własny page_view liczyłby każde wejście podwójnie.

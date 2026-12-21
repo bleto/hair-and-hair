@@ -16,6 +16,9 @@ export default {
   // Navigation
   promoBar: 'Vouchery prezentowe na Święta i Nowy\u00a0Rok – PDF na maila w kilka minut',
 
+  // Adresy stron, których szablony są wspólne dla PL i EN (problemy, artykuły)
+  paths: { home: '/', problems: '/problemy/', articles: '/artykuly/' },
+
   nav: {
     home: 'O mnie',
     trichology: 'Trychologia',
@@ -58,7 +61,7 @@ export default {
     },
   },
 
-  // Artykuły „Co mówi nauka” (src/_data/articles.js, tylko PL)
+  // Artykuły „Co mówi nauka” (src/_data/articles.js; EN: en.js)
   articles: {
     title: 'Co mówi nauka – artykuły o włosach i skórze głowy | Hair & Hair',
     description:
@@ -72,6 +75,8 @@ export default {
     authorRole: 'trycholog, założycielka gabinetu Hair & Hair',
     sources: 'Źródła',
     breadcrumb: 'Co mówi nauka',
+    related: 'Przeczytaj też',
+    all: 'Wszystkie artykuły',
   },
 
   // Footer
@@ -83,13 +88,14 @@ export default {
     faq: 'FAQ',
     privacy: 'Polityka prywatności',
     terms: 'Regulamin',
+    cookieSettings: 'Ustawienia cookies',
     copyright: '© Copyright',
   },
 
   // Cookie Banner
   cookieBanner: {
     title: 'Używamy cookies',
-    text: 'Używamy cookies, aby ulepszać stronę i mierzyć ruch. Możesz zaakceptować cookies analityczne albo pozostać przy niezbędnych.',
+    text: 'Używamy cookies, aby ulepszać stronę, mierzyć ruch i sprawdzać skuteczność naszych reklam w Google. Nie używamy ich do personalizowania reklam. Możesz je zaakceptować albo pozostać przy niezbędnych.',
     accept: 'Akceptuję',
     reject: 'Odrzucam',
     privacy: 'Polityka prywatności',
@@ -170,7 +176,17 @@ export default {
       home: 'Strona główna',
       current: 'FAQ',
     },
+    // Pytania z Search Console (NFZ, „czy trycholog to lekarz”, ceny). {c0}/{c1}/{c2} – ceny z services.js (wstawia faq.njk).
+    general: {
+      q1: 'Czy trycholog to lekarz?',
+      a1: 'Nie. Trycholog to specjalista od zdrowia skóry głowy i włosów, ale nie jest lekarzem – nie stawia diagnoz lekarskich i nie przepisuje leków. Jestem absolwentką Collegium Medicum Uniwersytetu Jagiellońskiego, gdzie obroniłam pracę dyplomową z zakresu trychologii. Podczas konsultacji oceniam skórę głowy i włosy, szukam możliwych przyczyn problemu i dobieram pielęgnację oraz zabiegi. Gdy potrzebne jest leczenie farmakologiczne lub dalsza diagnostyka, zalecam wizytę u dermatologa lub innego lekarza – współpracuję z dermatologiem.',
+      q2: 'Czy wizyta u trychologa jest refundowana przez NFZ?',
+      a2: 'Nie. Konsultacje i zabiegi trychologiczne nie są refundowane przez NFZ – HAIR & HAIR to gabinet prywatny. W ramach NFZ możesz skorzystać z wizyty u dermatologa (potrzebne jest skierowanie od lekarza rodzinnego). Konsultacja trychologiczna dobrze uzupełnia leczenie dermatologiczne: pomaga dobrać pielęgnację i zabiegi wspierające.',
+      q3: 'Ile kosztuje konsultacja trychologiczna z trichoskopią?',
+      a3: 'Konsultacja trychologiczna z trichoskopią trwa około 60 minut i kosztuje {c0}. Konsultacja kontrolna kosztuje {c1}, a konsultacja online {c2}. Aktualne ceny wszystkich usług znajdziesz w <a href="/pricing/">cenniku</a>.',
+    },
     sections: {
+      general: 'Trycholog i wizyta',
       treatments: 'Zabiegi trychologiczne',
       consultations: 'Konsultacje trychologiczne',
       consultationsOnline: 'Konsultacje online',
@@ -429,7 +445,7 @@ export default {
     vouchers: {
       title: 'Voucher prezentowy – trycholog, Head SPA Kraków | Hair & Hair',
       description: 'Voucher prezentowy na konsultację trychologiczną, zabieg lub Head SPA w Krakowie. Kup online lub zamów mailem.',
-      xmasNote: 'Na Święta: voucher PDF dotrze na maila w kilka minut – także 24 grudnia. Wysyłka do Paczkomatu: zamów do 17 grudnia.',
+      xmasNote: 'Na Święta: voucher PDF dotrze na maila w kilka minut – także 24 grudnia. Paczkomat: nie gwarantujemy dostawy przed Świętami – jeśli voucher ma trafić pod choinkę, wybierz PDF i wydrukuj go w domu.',
       howTitle: 'Jak kupić voucher?',
       step1: 'Stwórz własny voucher w kreatorze poniżej: wybierz usługi albo dowolną kwotę, dopisz dla kogo i dedykację, wybierz formę (PDF, odbiór w gabinecie lub Paczkomat).',
       step2: 'Kliknij „Zamów i zapłać” – zapłacisz bezpiecznie BLIK-iem, kartą, Apple Pay lub Google Pay.',
@@ -478,6 +494,7 @@ export default {
         deliveryPaper: 'PDF + odbiór w gabinecie',
         deliveryPaperHint: 'Papierowy voucher w opakowaniu prezentowym do odbioru przy ul. Ruczaj 17A · gratis',
         deliveryLocker: 'PDF + Paczkomat InPost',
+        deliveryLockerXmas: 'Nie gwarantujemy dostawy przed Świętami.',
         deliveryLockerHint: 'Papierowy voucher w opakowaniu prezentowym (gratis), wysyłka w ciągu 2 dni roboczych · +{price} zł',
         pickupNote: 'Po złożeniu zamówienia skontaktuj się z gabinetem, aby ustalić termin odbioru vouchera:',
         pickupNoteOr: ' lub',
@@ -632,6 +649,8 @@ export default {
       subtitle: 'Pakiety startowe',
       description: 'Rekomendowane dla osób rozpoczynających terapię trychologiczną',
       cta: 'Zarezerwuj teraz',
+      separately: 'Osobno',
+      save: 'oszczędzasz',
       package1: {
         name: 'Konsultacja z trichoskopią + zabieg trychologiczny',
         option1: 'wywiad + trichoskopia',
