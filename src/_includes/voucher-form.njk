@@ -89,7 +89,7 @@
                 <input type="radio" name="delivery" value="locker">
                 <b>{{ (vb + 'deliveryLocker') | t(locale) }}</b>
                 <small>{{ (vb + 'deliveryLockerHint') | t(locale) | replace('{price}', shop.vouchers.lockerPriceText) }}</small>
-                <small class="voucher-builder__warn" data-until="{{ shop.vouchers.xmasShippingUntil }}">{{ (vb + 'deliveryLockerXmas') | t(locale) }}</small>
+                {% if shop.vouchers.lockerWarnActive %}<small class="voucher-builder__warn" {{ shop.vouchers.lockerWarnAttrs | safe }}>{{ (vb + 'deliveryLockerPromo') | t(locale) }}</small>{% endif %}
             </label>
         </div>
 

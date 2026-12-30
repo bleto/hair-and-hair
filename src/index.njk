@@ -32,8 +32,8 @@ eleventyComputed:
         <div class="swiper-wrapper">
 
             {% if shop.vouchers.promoActive %}
-            {# Kampania voucherów – data końca i wyłączenie: promoUntil w src/_data/shop.js #}
-            <div class="swiper-slide" data-until="{{ shop.vouchers.promoUntil }}" data-swiper-autoplay="10000">
+            {# Kampania voucherów – daty i wyłączenie: promoFrom/promoUntil w src/_data/shop.js #}
+            <div class="swiper-slide" {{ shop.vouchers.promoAttrs | safe }} data-swiper-autoplay="10000">
                 <div class="image-layer-two image-layer-two--voucher"
                     style="background-image: url(/assets/images/resources/vouchers.webp);"></div>
 

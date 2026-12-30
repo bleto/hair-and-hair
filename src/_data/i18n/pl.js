@@ -14,7 +14,7 @@ export default {
   },
 
   // Navigation
-  promoBar: 'Vouchery prezentowe na Święta i Nowy\u00a0Rok – PDF na maila w kilka minut',
+  promoBar: 'Voucher na Walentynki – PDF z\u00a0dedykacją na maila w kilka minut',
 
   // Adresy stron, których szablony są wspólne dla PL i EN (problemy, artykuły)
   paths: { home: '/', problems: '/problemy/', articles: '/artykuly/' },
@@ -443,9 +443,9 @@ export default {
       trainings: 'Kurs Head Spa w ujęciu trychologicznym – 2 dni praktyki w grupie maksymalnie 2 osób, z certyfikatem.',
     },
     vouchers: {
-      title: 'Voucher prezentowy – trycholog, Head SPA Kraków | Hair & Hair',
-      description: 'Voucher prezentowy na konsultację trychologiczną, zabieg lub Head SPA w Krakowie. Kup online lub zamów mailem.',
-      xmasNote: 'Na Święta: voucher PDF dotrze na maila w kilka minut – także 24 grudnia. Paczkomat: nie gwarantujemy dostawy przed Świętami – jeśli voucher ma trafić pod choinkę, wybierz PDF i wydrukuj go w domu.',
+      title: 'Voucher i bon podarunkowy – Head SPA, trycholog Kraków | Hair & Hair',
+      description: 'Voucher prezentowy (bon podarunkowy) na Head SPA z masażem głowy, zabieg lub konsultację trychologiczną w Krakowie. PDF z dedykacją na maila w kilka minut.',
+      promoNote: 'Na Walentynki: voucher PDF z dedykacją dotrze na maila w kilka minut – także 14 lutego. Wersję papierową w Paczkomacie zamów do 8 lutego.',
       howTitle: 'Jak kupić voucher?',
       step1: 'Stwórz własny voucher w kreatorze poniżej: wybierz usługi albo dowolną kwotę, dopisz dla kogo i dedykację, wybierz formę (PDF, odbiór w gabinecie lub Paczkomat).',
       step2: 'Kliknij „Zamów i zapłać” – zapłacisz bezpiecznie BLIK-iem, kartą, Apple Pay lub Google Pay.',
@@ -494,7 +494,7 @@ export default {
         deliveryPaper: 'PDF + odbiór w gabinecie',
         deliveryPaperHint: 'Papierowy voucher w opakowaniu prezentowym do odbioru przy ul. Ruczaj 17A · gratis',
         deliveryLocker: 'PDF + Paczkomat InPost',
-        deliveryLockerXmas: 'Nie gwarantujemy dostawy przed Świętami.',
+        deliveryLockerPromo: 'Nie gwarantujemy dostawy przed Walentynkami.',
         deliveryLockerHint: 'Papierowy voucher w opakowaniu prezentowym (gratis), wysyłka w ciągu 2 dni roboczych · +{price} zł',
         pickupNote: 'Po złożeniu zamówienia skontaktuj się z gabinetem, aby ustalić termin odbioru vouchera:',
         pickupNoteOr: ' lub',
@@ -688,7 +688,7 @@ export default {
     voucher: {
       subtitle: 'Voucher podarunkowy',
       title: 'Obdaruj bliskich wyjątkowym prezentem',
-      description: 'Szukasz idealnego prezentu dla bliskiej osoby? Podaruj voucher na konsultację trychologiczną lub zabieg w gabinecie Hair & Hair! To doskonały sposób, aby zadbać o zdrowie skóry głowy i włosów oraz sprawić radość komuś wyjątkowemu.',
+      description: 'Szukasz prezentu dla bliskiej osoby? Podaruj voucher – bon podarunkowy na rytuał Head SPA z masażem głowy, zabieg na skórę głowy albo konsultację trychologiczną w gabinecie Hair & Hair w Krakowie. Wybierz usługi albo dowolną kwotę i dopisz własną dedykację. To prezent dla niej i dla niego, który pozwala odpocząć i zadbać o skórę głowy i włosy.',
       imageAlt: 'Voucher podarunkowy Hair & Hair',
       cta: 'Zamów voucher',
       email: {
@@ -723,8 +723,8 @@ export default {
     h1: 'Trycholog Kraków – Hair & Hair',
     slider: {
       promo: {
-        subtitle: 'Vouchery prezentowe',
-        title: 'Na Święta i Nowy&nbsp;Rok <br>podaruj chwilę dla siebie',
+        subtitle: 'Vouchery na Walentynki',
+        title: 'Na Walentynki <br>podaruj chwilę relaksu',
         button: 'Wybierz voucher',
       },
       slide1: {
