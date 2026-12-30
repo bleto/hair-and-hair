@@ -11189,15 +11189,20 @@ a.reviews-bar__item:hover .reviews-bar__meta b {
   margin: 30px 0 0;
 }
 
-/* Vouchery: terminy na Święta (znika razem z kampanią – promoUntil w src/_data/shop.js) */
-.voucher-xmas {
+/* Element z datami (data-from) przed startem – `hidden` musi wygrać z display: block itp. */
+[data-from][hidden] {
+  display: none !important;
+}
+
+/* Vouchery: notka kampanii okazjonalnej (daty: promoFrom/promoUntil w src/_data/shop.js) */
+.voucher-promo {
   padding: 12px 16px;
   border-left: 3px solid var(--mellis-base);
   background: rgba(var(--mellis-base-rgb), 0.12);
   color: var(--mellis-black);
 }
 
-.voucher-xmas .fa-gift {
+.voucher-promo .fa-gift {
   color: var(--mellis-base);
   margin-right: 6px;
 }

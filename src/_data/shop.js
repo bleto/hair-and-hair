@@ -11,17 +11,26 @@ import { catalog as voucherCatalog, minAmount, validMonths, lockerPrice } from '
 const DEV = ['serve', 'watch'].includes(process.env.ELEVENTY_RUN_MODE);
 const plMonths = (n) => (n === 1 ? 'miesiąc' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'miesiące' : 'miesięcy');
 const visible = (section) => section.published || DEV;
+const today = new Date().toISOString().slice(0, 10);
+// Atrybuty elementu widocznego tylko od–do (włącznie). Przed startem w chwili builda – `hidden`;
+// skrypt w footer.njk usuwa element poza oknem dat i odkrywa go w oknie.
+const dateAttrs = (from, until) => `data-from="${from}" data-until="${until}"${from > today ? ' hidden' : ''}`;
 
 // Materiały (poradniki PDF, dane: guides.js) – ukryte do czasu publikacji poradników (decyzja 2026-12-09).
 const materials = { published: false };
 
 const vouchers = {
   published: true,
-  // Kampania świąteczna do tej daty włącznie: pierwszy slajd na stronie głównej + pasek na górze stron.
-  // Po dacie znika sam (także bez nowego builda). '' = wyłączone.
-  promoUntil: '2027-01-06',
-  // Do tej daty włącznie przy opcji Paczkomat: „nie gwarantujemy dostawy przed Świętami” (znika sama, jak promoUntil).
-  xmasShippingUntil: '2026-12-24',
+  // Kampania okazjonalna (teraz: Walentynki) od `promoFrom` do `promoUntil` włącznie: pierwszy slajd na stronie
+  // głównej, pasek na górze stron i notka na /shop/vouchers/. Pojawia się i znika sama, także bez nowego builda
+  // (skrypt w footer.njk). Teksty: promoBar, home.slider.promo, shop.vouchers.promoNote. '' = wyłączone.
+  // Następna okazja: zmień daty i te teksty.
+  promoFrom: '2027-01-26',
+  promoUntil: '2027-02-14',
+  // Przy opcji Paczkomat w tych dniach: „nie gwarantujemy dostawy przed okazją” (builder.deliveryLockerPromo).
+  // Wysyłka do 2 dni roboczych + dostawa – zamówienia po 8.02 mogą nie zdążyć na 14.02 (niedziela).
+  lockerWarnFrom: '2027-02-09',
+  lockerWarnUntil: '2027-02-14',
   // Kreator na /shop/vouchers/ – usługi i ceny z services.js. Warunki (ważność itd.) w i18n: shop.vouchers.*
   // Katalog, ważność i cena wysyłki: lib/voucher-catalog.js (wspólne z serwerem płatności w worker/)
   validMonths,
@@ -66,7 +75,10 @@ export default {
   vouchers: {
     ...vouchers,
     visible: visible(vouchers),
-    promoActive: vouchers.published && vouchers.promoUntil >= new Date().toISOString().slice(0, 10),
+    promoActive: vouchers.published && Boolean(vouchers.promoFrom) && vouchers.promoUntil >= today,
+    promoAttrs: dateAttrs(vouchers.promoFrom, vouchers.promoUntil),
+    lockerWarnActive: Boolean(vouchers.lockerWarnFrom) && vouchers.lockerWarnUntil >= today,
+    lockerWarnAttrs: dateAttrs(vouchers.lockerWarnFrom, vouchers.lockerWarnUntil),
     locales: visible(vouchers) ? ['pl', 'en'] : [],
     catalog: voucherCatalog,
     minAmount,

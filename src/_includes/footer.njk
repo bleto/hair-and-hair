@@ -117,11 +117,15 @@
 <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="fa fa-angle-up"></i></a>
 
 <script>
-  // Kampania voucherów (promoUntil w src/_data/shop.js): po dacie znika bez nowego builda.
-  // Musi działać przed swiperem (mellis.js), żeby slajd zniknął przed startem slidera.
+  // Elementy z datami (kampania voucherów: promoFrom/promoUntil w src/_data/shop.js): poza oknem dat znikają,
+  // w oknie się odkrywają – bez nowego builda. Musi działać przed swiperem (mellis.js), żeby slajd zniknął przed startem slidera.
   (() => {
     const now = new Date();
-    document.querySelectorAll('[data-until]').forEach((el) => { if (now > new Date(el.dataset.until + 'T23:59:59')) el.remove(); });
+    document.querySelectorAll('[data-from], [data-until]').forEach((el) => {
+      const { from, until } = el.dataset;
+      if ((from && now < new Date(from + 'T00:00:00')) || (until && now > new Date(until + 'T23:59:59'))) el.remove();
+      else el.hidden = false;
+    });
     const bar = document.querySelector('.promo-bar--fixed');
     if (bar) addEventListener('scroll', () => bar.classList.toggle('is-visible', scrollY > 130), { passive: true });
   })();

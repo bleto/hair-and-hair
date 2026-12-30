@@ -12,7 +12,7 @@ export default {
     message: 'We are working on a new version of the website. More content coming soon!',
   },
   // Navigation
-  promoBar: 'Gift vouchers for the Holidays and New\u00a0Year – PDF by email in minutes',
+  promoBar: 'Valentine’s Day gift vouchers – PDF by email in minutes',
 
   // Adresy stron, których szablony są wspólne dla PL i EN (problemy, artykuły)
   paths: { home: '/en/', problems: '/en/problems/', articles: '/en/articles/' },
@@ -434,9 +434,9 @@ export default {
       trainings: 'Trichology training for cosmetologists, hairdressers and anyone who wants to grow in the field.',
     },
     vouchers: {
-      title: 'Gift voucher – trichologist, Head SPA Kraków | Hair & Hair',
-      description: 'Gift voucher for a trichology consultation, treatment or Head SPA in Kraków. Buy online or order by email.',
-      xmasNote: 'For the Holidays: the PDF voucher arrives by email within minutes – even on 24 December. Parcel locker: we can’t guarantee delivery before Christmas – if the voucher needs to be under the tree, choose PDF and print it at home.',
+      title: 'Gift voucher & gift card – Head SPA, trichologist Kraków | Hair & Hair',
+      description: 'Gift voucher (gift card) for Head SPA with a scalp massage, a treatment or a trichology consultation in Kraków. PDF with your message by email in minutes.',
+      promoNote: 'For Valentine’s Day: the PDF voucher with your message arrives by email within minutes – even on 14 February. For a paper voucher by parcel locker, order by 8 February.',
       howTitle: 'How to buy a voucher?',
       step1: 'Put your voucher together in the builder below: choose services or any amount, add the recipient and a message, pick the format (PDF, collect at the clinic or parcel locker).',
       step2: 'Click “Order and pay” – pay securely by BLIK, card, Apple Pay or Google Pay.',
@@ -484,7 +484,7 @@ export default {
         deliveryPaper: 'PDF + collect at the clinic',
         deliveryPaperHint: 'Printed voucher in gift packaging to collect at ul. Ruczaj 17A · free',
         deliveryLocker: 'PDF + InPost Paczkomat',
-        deliveryLockerXmas: 'We can’t guarantee delivery before Christmas.',
+        deliveryLockerPromo: 'We can’t guarantee delivery before Valentine’s Day.',
         deliveryLockerHint: 'Printed voucher in gift packaging (free), shipped within 2 business days · +{price} zł',
         pickupNote: 'After placing the order, please contact the clinic to arrange when to collect the voucher:',
         pickupNoteOr: ' or',
@@ -641,7 +641,7 @@ export default {
     voucher: {
       subtitle: 'Gift Voucher',
       title: 'Give Your Loved Ones a Unique Gift',
-      description: 'Looking for the perfect gift for a loved one? Give a voucher for a trichological consultation or treatment at the Hair & Hair clinic! It\'s a great way to care for the health of the scalp and hair and bring joy to someone special.',
+      description: 'Looking for a gift for someone close? Give a gift voucher for a Head SPA ritual with a scalp massage, a scalp treatment or a trichology consultation at the Hair & Hair clinic in Kraków. Choose services or any amount and add your own message. A gift for her or him – a moment to relax and care for the scalp and hair.',
       imageAlt: 'Hair & Hair gift voucher',
       cta: 'Order Voucher',
       email: {
@@ -675,8 +675,8 @@ export default {
     h1: 'Trichologist in Krakow – Hair & Hair',
     slider: {
       promo: {
-        subtitle: 'Gift vouchers',
-        title: 'For the Holidays and New&nbsp;Year <br>give a moment of calm',
+        subtitle: 'Valentine’s gift vouchers',
+        title: 'For Valentine’s Day <br>give a moment of calm',
         button: 'Choose a voucher',
       },
       slide1: {
